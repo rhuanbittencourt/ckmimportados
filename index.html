@@ -819,6 +819,217 @@
       text-transform: uppercase;
     }
 
+    .badge-promo {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background-color: #ffffff;
+      color: #09090b;
+      border: 1px solid #09090b;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
+
+    html.dark .badge-promo {
+      background-color: #fafafa;
+      color: #09090b;
+      border-color: #fafafa;
+    }
+
+    /* Seção em destaque: Promoções (logo acima do catálogo) */
+    .promo-section {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+    }
+
+    .promo-banner-wrap {
+      margin-bottom: 22px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-card);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .promo-banner-img {
+      display: block;
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .promo-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background-color: var(--primary);
+      color: var(--primary-text);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .promo-carousel-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .promo-carousel-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .promo-arrow-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s ease, background-color 0.2s ease, opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .promo-arrow-btn:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background-color: var(--primary);
+      color: var(--primary-text);
+      transform: scale(1.04);
+    }
+
+    .promo-arrow-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .promo-carousel-track {
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding-bottom: 4px;
+    }
+
+    .promo-carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .promo-carousel-track > .product-card {
+      flex: 0 0 calc((100% - 48px) / 3);
+      min-width: 0;
+      scroll-snap-align: start;
+    }
+
+    /* Faixa deslizante lenta de parcelamento */
+    .installment-marquee {
+      margin-top: 14px;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      background-color: var(--primary);
+      color: var(--primary-text);
+      border: 1px solid var(--border-color);
+      padding: 10px 0;
+      user-select: none;
+    }
+
+    .installment-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee-scroll 34s linear infinite;
+    }
+
+    .installment-marquee:hover .installment-marquee-track {
+      animation-play-state: paused;
+    }
+
+    .installment-marquee-group {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .installment-marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 28px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .installment-marquee-dot {
+      opacity: 0.45;
+      font-size: 0.65rem;
+    }
+
+    @keyframes marquee-scroll {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .installment-marquee-track {
+        animation: none;
+      }
+    }
+
+    .promo-banner-preview {
+      position: relative;
+      width: 100%;
+      height: 140px;
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--border-color);
+      background-color: var(--bg-subtle);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .promo-banner-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .promo-toggle-btn {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+
+    .promo-toggle-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .promo-toggle-btn.is-active {
+      background-color: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+
     .badge-concentration {
       position: absolute;
       bottom: 12px;
@@ -1842,7 +2053,33 @@
       }
     }
 
+    @media (max-width: 960px) {
+      .promo-carousel-track {
+        gap: 20px;
+      }
+
+      .promo-carousel-track > .product-card {
+        flex: 0 0 calc((100% - 20px) / 2);
+      }
+    }
+
     @media (max-width: 680px) {
+      .promo-section {
+        padding: 20px 16px;
+      }
+
+      .promo-carousel-track {
+        gap: 16px;
+      }
+
+      .promo-carousel-track > .product-card {
+        flex: 0 0 100%;
+      }
+
+      .installment-marquee-item {
+        font-size: 0.72rem;
+        padding: 0 18px;
+      }
       .announcement-sep {
         display: none;
       }
@@ -2050,7 +2287,7 @@
         <!-- Barra de boas-vindas e CTAs discretos abaixo do banner -->
         <div class="hero-subbar">
           <div class="hero-subbar-text">
-            <h1 class="hero-subbar-title">Perfumes importados originais com curadoria exclusiva</h1>
+            <h1 class="hero-subbar-title">Perfumes importados originais, sua essência deixa marca</h1>
             <p class="hero-subbar-desc">Fragrâncias masculinas, femininas, árabes e de nicho lacradas — pronta entrega e sob encomenda.</p>
           </div>
           <div class="hero-subbar-actions">
@@ -2086,8 +2323,26 @@
             </div>
             <div>
               <span class="highlight-label">Vendas no Atacado</span>
-              <p class="highlight-title">Valores diferenciados no atacado a partir de 10 perfumes.</p>
+              <p class="highlight-title">Valores diferenciados no atacado a partir de 5 perfumes.</p>
               <p class="highlight-note">Condições especiais para pedidos em quantidade.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Faixa animada lenta de parcelamento -->
+        <div class="installment-marquee" aria-label="Parcelamos em até 10 vezes no cartão">
+          <div class="installment-marquee-track">
+            <div class="installment-marquee-group">
+              <span class="installment-marquee-item">Parcelamos em até 10 vezes no cartão <span class="installment-marquee-dot" aria-hidden="true">✦</span></span>
+              <span class="installment-marquee-item">Parcelamos em até 10 vezes no cartão <span class="installment-marquee-dot" aria-hidden="true">✦</span></span>
+              <span class="installment-marquee-item">Parcelamos em até 10 vezes no cartão <span class="installment-marquee-dot" aria-hidden="true">✦</span></span>
+              <span class="installment-marquee-item">Parcelamos em até 10 vezes no cartão <span class="installment-marquee-dot" aria-hidden="true">✦</span></span>
+            </div>
+            <div class="installment-marquee-group" aria-hidden="true">
+              <span class="installment-marquee-item">Parcelamos em até 10 vezes no cartão <span class="installment-marquee-dot" aria-hidden="true">✦</span></span>
+              <span class="installment-marquee-item">Parcelamos em até 10 vezes no cartão <span class="installment-marquee-dot" aria-hidden="true">✦</span></span>
+              <span class="installment-marquee-item">Parcelamos em até 10 vezes no cartão <span class="installment-marquee-dot" aria-hidden="true">✦</span></span>
+              <span class="installment-marquee-item">Parcelamos em até 10 vezes no cartão <span class="installment-marquee-dot" aria-hidden="true">✦</span></span>
             </div>
           </div>
         </div>
@@ -2096,6 +2351,31 @@
 
     <!-- 3.4. Conteúdo Principal: Catálogo + Atendimento / Encomendas -->
     <main class="container main-content">
+
+      <!-- SEÇÃO EM DESTAQUE: PROMOÇÕES (CARROSSEL LOGO ACIMA DO CATÁLOGO) -->
+      <section id="promocoes" class="promo-section hidden">
+        <div id="promo-banner-wrap" class="promo-banner-wrap hidden">
+          <img id="promo-banner-img" src="" alt="Banner da promoção" class="promo-banner-img" onerror="this.parentElement.classList.add('hidden')" />
+        </div>
+        <div class="section-heading-row" style="margin-bottom: 18px; align-items: center;">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+            <span class="promo-tag font-mono">DESTAQUE</span>
+            <h2 id="promo-section-title" class="section-title">Promoções</h2>
+          </div>
+          <div class="promo-carousel-controls">
+            <span id="promo-count-label" class="section-count font-mono">0 ofertas</span>
+            <div id="promo-carousel-nav" class="promo-carousel-nav hidden">
+              <button type="button" id="promo-prev-btn" onclick="scrollPromoCarousel(-1)" class="promo-arrow-btn" aria-label="Produtos anteriores em promoção" title="Anterior">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              <button type="button" id="promo-next-btn" onclick="scrollPromoCarousel(1)" class="promo-arrow-btn" aria-label="Próximos produtos em promoção" title="Próximo">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div id="promo-products-grid" class="promo-carousel-track" onscroll="updatePromoCarouselArrows()"></div>
+      </section>
 
       <!-- SEÇÃO A: CATÁLOGO DE PERFUMES -->
       <section id="catalogo">
@@ -2349,6 +2629,42 @@
         <button type="submit" class="btn btn-primary w-full">Salvar Configurações</button>
       </form>
 
+      <!-- Seção para personalizar título e banner da categoria de Promoções -->
+      <form onsubmit="savePromoSettings(event)" class="panel-box" style="display: flex; flex-direction: column; gap: 14px;">
+        <div>
+          <h3 style="font-size: 1rem; font-weight: 700;">Categoria de Promoções (Título &amp; Banner)</h3>
+          <p style="font-size: 0.76rem; color: var(--text-muted); margin-top: 4px;">
+            Defina o nome da promoção exibido na tela inicial (ex.: Promoção de Natal, Promoção de Páscoa) e adicione opcionalmente um banner de destaque.
+          </p>
+        </div>
+
+        <div>
+          <label for="cfg-promo-title" style="display: block; font-size: 0.78rem; font-weight: 600; margin-bottom: 4px;">Nome / Frase do Topo da Promoção</label>
+          <input type="text" id="cfg-promo-title" placeholder="Ex.: Promoção de Natal" class="input-field" />
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <span style="font-size: 0.78rem; font-weight: 600;">Banner da Promoção (Opcional)</span>
+          <div class="promo-banner-preview">
+            <img id="cfg-promo-banner-preview" src="" alt="Pré-visualização do banner de promoção" class="hidden" />
+            <span id="cfg-promo-banner-placeholder" style="font-size: 0.76rem; color: var(--text-muted);">Nenhum banner selecionado</span>
+            <button type="button" id="cfg-promo-banner-clear" onclick="clearPromoBanner()" class="gallery-clear-btn hidden" title="Remover banner">✕</button>
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+            <label for="cfg-promo-banner-file" class="editor-upload-btn">
+              <span>Enviar Foto do Banner</span>
+              <input type="file" id="cfg-promo-banner-file" accept="image/*" onchange="handlePromoBannerUpload(event)" class="hidden" />
+            </label>
+            <input type="url" id="cfg-promo-banner-url" oninput="handlePromoBannerUrlInput(event)" placeholder="Ou cole a URL da imagem (https://...)" class="input-field" style="flex: 1; min-width: 180px; padding: 8px 10px; font-size: 0.76rem;" />
+          </div>
+          <p id="cfg-promo-banner-status" style="font-size: 0.7rem; color: var(--text-muted);">
+            Recomendado: imagem horizontal (ex.: 1200×360px). As fotos enviadas são otimizadas automaticamente.
+          </p>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-full">Salvar Promoção</button>
+      </form>
+
       <!-- Seção separada para criar e excluir categorias dos produtos -->
       <div class="panel-box" style="display: flex; flex-direction: column; gap: 14px;">
         <div>
@@ -2593,6 +2909,14 @@
                 <span style="display: block; font-size: 0.7rem; color: var(--text-muted);">Desmarque se o perfume for trazido apenas sob encomenda.</span>
               </div>
               <input type="checkbox" id="edit-prod-ready" checked />
+            </label>
+
+            <label class="ready-toggle-card">
+              <div>
+                <span style="display: block; font-size: 0.8rem; font-weight: 700;">Em Promoção</span>
+                <span style="display: block; font-size: 0.7rem; color: var(--text-muted);">Exibe este produto automaticamente na categoria de Promoções em destaque na tela inicial.</span>
+              </div>
+              <input type="checkbox" id="edit-prod-promo" />
             </label>
           </div>
 
@@ -2918,7 +3242,9 @@
         whatsapp: '5522999999999',
         pixKey: '',
         pixName: '',
-        pixBank: ''
+        pixBank: '',
+        promoTitle: 'Promoções',
+        promoBannerImage: ''
       },
 
       products: [...defaultProductsSeed],
@@ -3102,6 +3428,7 @@
             renderCategoryPills();
             populateCategorySelect();
             renderSettingsCategoriesList();
+            renderPromoProducts();
             filterAndRenderProducts();
             renderAdminProductsList();
           },
@@ -3120,6 +3447,10 @@
             if (docSnap.exists()) {
               const data = docSnap.data();
               Object.assign(appState.settings, data);
+              renderPromoProducts();
+              if (appState.currentAdminSubTab === 'settings') {
+                syncPromoSettingsForm();
+              }
               if (Array.isArray(data.categories) && data.categories.length > 0) {
                 appState.categories = data.categories.slice();
                 renderCategoryPills();
@@ -3430,6 +3761,108 @@
       filterAndRenderProducts();
     }
 
+    function buildProductCardHtml(prod) {
+      const formattedPrice = formatBRL(prod.price);
+      const readyBadge = prod.readyToShip ? '<span class="badge-ready">Pronta Entrega</span>' : '';
+      const promoBadge = prod.isPromo ? '<span class="badge-promo">Promoção</span>' : '';
+      const concBadge = prod.material ? '<span class="badge-concentration">' + escapeHtml(prod.material) + '</span>' : '';
+
+      return (
+        '<article class="product-card" onclick="openProductDetail(\'' + escapeHtml(prod.id) + '\')">' +
+          '<div class="product-thumb">' +
+            '<img src="' + escapeHtml(prod.image) + '" alt="' + escapeHtml(prod.name) + '" onerror="this.onerror=null;this.src=\'https://placehold.co/600x600/f4f4f5/09090b?text=CKM+Importados\';" />' +
+            readyBadge +
+            promoBadge +
+            concBadge +
+          '</div>' +
+          '<div class="product-body">' +
+            '<span class="product-cat">' + escapeHtml(prod.category) + '</span>' +
+            '<h3 class="product-title">' + escapeHtml(prod.name) + '</h3>' +
+            '<p class="product-specs-pill">' + escapeHtml(prod.specs || '') + '</p>' +
+            '<p class="product-desc">' + escapeHtml(prod.description) + '</p>' +
+            '<div class="product-footer">' +
+              '<div class="product-price-stack">' +
+                '<span class="product-price font-mono">R$ ' + formattedPrice + '</span>' +
+              '</div>' +
+              '<button type="button" onclick="event.stopPropagation(); addToCart(\'' + escapeHtml(prod.id) + '\')" class="btn btn-sm btn-primary">Adicionar</button>' +
+            '</div>' +
+          '</div>' +
+        '</article>'
+      );
+    }
+
+    function updatePromoCarouselArrows() {
+      const track = document.getElementById('promo-products-grid');
+      const nav = document.getElementById('promo-carousel-nav');
+      const prevBtn = document.getElementById('promo-prev-btn');
+      const nextBtn = document.getElementById('promo-next-btn');
+      if (!track || !nav || !prevBtn || !nextBtn) return;
+
+      const maxScrollLeft = track.scrollWidth - track.clientWidth;
+      if (maxScrollLeft <= 4) {
+        nav.classList.add('hidden');
+        return;
+      }
+
+      nav.classList.remove('hidden');
+      prevBtn.disabled = track.scrollLeft <= 4;
+      nextBtn.disabled = track.scrollLeft >= maxScrollLeft - 4;
+    }
+
+    function scrollPromoCarousel(direction) {
+      const track = document.getElementById('promo-products-grid');
+      if (!track) return;
+      const firstCard = track.querySelector('.product-card');
+      const gap = parseFloat(window.getComputedStyle(track).columnGap || window.getComputedStyle(track).gap || '24') || 24;
+      const step = firstCard ? (firstCard.getBoundingClientRect().width + gap) : track.clientWidth;
+      track.scrollBy({ left: direction * step, behavior: 'smooth' });
+      setTimeout(updatePromoCarouselArrows, 320);
+    }
+
+    function renderPromoProducts() {
+      const section = document.getElementById('promocoes');
+      const grid = document.getElementById('promo-products-grid');
+      const countLabel = document.getElementById('promo-count-label');
+      const titleEl = document.getElementById('promo-section-title');
+      const bannerWrap = document.getElementById('promo-banner-wrap');
+      const bannerImg = document.getElementById('promo-banner-img');
+      if (!section || !grid) return;
+
+      const promoTitle = (appState.settings.promoTitle || '').trim() || 'Promoções';
+      if (titleEl) titleEl.textContent = promoTitle;
+
+      const promoBanner = (appState.settings.promoBannerImage || '').trim();
+      if (bannerWrap && bannerImg) {
+        if (promoBanner) {
+          bannerImg.src = promoBanner;
+          bannerImg.alt = promoTitle;
+          bannerWrap.classList.remove('hidden');
+        } else {
+          bannerImg.src = '';
+          bannerWrap.classList.add('hidden');
+        }
+      }
+
+      const promoProducts = appState.products.filter(function (prod) {
+        return Boolean(prod.isPromo);
+      });
+
+      if (promoProducts.length === 0) {
+        section.classList.add('hidden');
+        grid.innerHTML = '';
+        if (countLabel) countLabel.textContent = '0 ofertas';
+        updatePromoCarouselArrows();
+        return;
+      }
+
+      section.classList.remove('hidden');
+      if (countLabel) {
+        countLabel.textContent = promoProducts.length + (promoProducts.length === 1 ? ' oferta' : ' ofertas');
+      }
+      grid.innerHTML = promoProducts.map(buildProductCardHtml).join('');
+      requestAnimationFrame(updatePromoCarouselArrows);
+    }
+
     function filterAndRenderProducts() {
       const searchText = (document.getElementById('search-input').value || '').toLowerCase().trim();
       const readyOnly = document.getElementById('filter-ready-only').checked;
@@ -3461,34 +3894,7 @@
       }
 
       emptyBox.classList.add('hidden');
-      grid.innerHTML = filteredProducts.map(function (prod) {
-        const formattedPrice = formatBRL(prod.price);
-        const formattedCash = formatBRL(getCashPrice(prod.price));
-        const readyBadge = prod.readyToShip ? '<span class="badge-ready">Pronta Entrega</span>' : '';
-        const concBadge = prod.material ? '<span class="badge-concentration">' + escapeHtml(prod.material) + '</span>' : '';
-
-        return (
-          '<article class="product-card" onclick="openProductDetail(\'' + escapeHtml(prod.id) + '\')">' +
-            '<div class="product-thumb">' +
-              '<img src="' + escapeHtml(prod.image) + '" alt="' + escapeHtml(prod.name) + '" onerror="this.onerror=null;this.src=\'https://placehold.co/600x600/f4f4f5/09090b?text=CKM+Importados\';" />' +
-              readyBadge +
-              concBadge +
-            '</div>' +
-            '<div class="product-body">' +
-              '<span class="product-cat">' + escapeHtml(prod.category) + '</span>' +
-              '<h3 class="product-title">' + escapeHtml(prod.name) + '</h3>' +
-              '<p class="product-specs-pill">' + escapeHtml(prod.specs || '') + '</p>' +
-              '<p class="product-desc">' + escapeHtml(prod.description) + '</p>' +
-              '<div class="product-footer">' +
-                '<div class="product-price-stack">' +
-                  '<span class="product-price font-mono">R$ ' + formattedPrice + '</span>' +
-                '</div>' +
-                '<button type="button" onclick="event.stopPropagation(); addToCart(\'' + escapeHtml(prod.id) + '\')" class="btn btn-sm btn-primary">Adicionar</button>' +
-              '</div>' +
-            '</div>' +
-          '</article>'
-        );
-      }).join('');
+      grid.innerHTML = filteredProducts.map(buildProductCardHtml).join('');
     }
 
     /* =========================================================================
@@ -4124,6 +4530,7 @@
         if (pixKeyInput) pixKeyInput.value = appState.settings.pixKey || '';
         if (pixNameInput) pixNameInput.value = appState.settings.pixName || '';
         if (pixBankInput) pixBankInput.value = appState.settings.pixBank || '';
+        syncPromoSettingsForm();
         renderSettingsCategoriesList();
       }
     }
@@ -4155,6 +4562,7 @@
         document.getElementById('edit-prod-material').value = prod.material;
         document.getElementById('edit-prod-specs').value = prod.specs;
         document.getElementById('edit-prod-ready').checked = prod.readyToShip;
+        document.getElementById('edit-prod-promo').checked = Boolean(prod.isPromo);
         document.getElementById('edit-prod-desc').value = prod.description;
 
         const existingImages = getProductImages(prod);
@@ -4169,6 +4577,7 @@
       } else {
         document.getElementById('editor-modal-title').textContent = 'Cadastrar Novo Perfume';
         document.getElementById('edit-prod-id').value = '';
+        document.getElementById('edit-prod-promo').checked = false;
         document.getElementById('edit-prod-img-status').textContent = 'Envie até 3 fotos do seu celular/PC (otimizadas automaticamente) ou cole links diretos.';
       }
 
@@ -4224,6 +4633,7 @@
       const material = document.getElementById('edit-prod-material').value.trim() || 'Eau de Parfum (EDP)';
       const specs = document.getElementById('edit-prod-specs').value.trim() || '100ml • Fragrância Importada Original';
       const readyToShip = document.getElementById('edit-prod-ready').checked;
+      const isPromo = document.getElementById('edit-prod-promo').checked;
       const description = document.getElementById('edit-prod-desc').value.trim() || 'Fragrância importada original lacrada com excelente projeção e fixação.';
 
       const collectedImages = [0, 1, 2].map(function (idx) {
@@ -4244,6 +4654,7 @@
         material: material,
         specs: specs,
         readyToShip: readyToShip,
+        isPromo: isPromo,
         image: collectedImages[0],
         images: collectedImages,
         description: description,
@@ -4269,6 +4680,7 @@
         }
         saveLocalStoreSnapshot();
         renderCategoryPills();
+        renderPromoProducts();
         filterAndRenderProducts();
         renderAdminProductsList();
         showToast(existingIdx >= 0 ? 'Perfume atualizado.' : 'Novo perfume salvo no catálogo.');
@@ -4295,6 +4707,7 @@
         }
         appState.products = appState.products.filter(function (p) { return p.id !== productId; });
         saveLocalStoreSnapshot();
+        renderPromoProducts();
         filterAndRenderProducts();
         renderAdminProductsList();
         closeModal('confirm-modal');
@@ -4310,6 +4723,30 @@
       input.value = '';
       renderAdminProductsList();
       input.focus();
+    }
+
+    async function toggleProductPromo(productId) {
+      const prod = appState.products.find(function (p) { return p.id === productId; });
+      if (!prod) return;
+
+      const nextPromoState = !Boolean(prod.isPromo);
+      prod.isPromo = nextPromoState;
+      saveLocalStoreSnapshot();
+
+      if (db && currentUser && !isLocalAdminSession) {
+        try {
+          await setDoc(getPublicDoc('products', productId), { isPromo: nextPromoState }, { merge: true });
+        } catch (err) {
+          console.warn('Promoção atualizada localmente:', err.code || err);
+        }
+      }
+
+      renderPromoProducts();
+      filterAndRenderProducts();
+      renderAdminProductsList();
+      showToast(nextPromoState
+        ? '"' + prod.name + '" adicionado às Promoções.'
+        : '"' + prod.name + '" removido das Promoções.');
     }
 
     function renderAdminProductsList() {
@@ -4358,6 +4795,12 @@
           ? 'background: var(--primary); color: var(--primary-text);'
           : 'background: var(--bg-subtle); color: var(--text-muted); border: 1px solid var(--border-color);';
         const badgeText = prod.readyToShip ? 'Pronta Entrega' : 'Sob Encomenda';
+        const isPromo = Boolean(prod.isPromo);
+        const promoBadgeHtml = isPromo
+          ? '<span style="padding: 2px 8px; border-radius: 5px; font-size: 0.65rem; font-weight: 700; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-strong);">Promoção</span>'
+          : '';
+        const promoBtnClass = isPromo ? 'btn btn-sm promo-toggle-btn is-active' : 'btn btn-sm promo-toggle-btn';
+        const promoBtnLabel = isPromo ? 'Em Promoção ✓' : 'Promoção';
         const formattedPrice = formatBRL(prod.price);
 
         return (
@@ -4368,13 +4811,15 @@
                 '<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">' +
                   '<strong style="font-size: 0.92rem;">' + escapeHtml(prod.name) + '</strong>' +
                   '<span style="padding: 2px 8px; border-radius: 5px; font-size: 0.65rem; font-weight: 600; ' + badgeStyle + '">' + badgeText + '</span>' +
+                  promoBadgeHtml +
                 '</div>' +
                 '<p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;">' +
                   escapeHtml(prod.category) + ' • ' + escapeHtml(prod.material) + ' • <strong class="font-mono" style="color: var(--text-main);">R$ ' + formattedPrice + '</strong>' +
                 '</p>' +
               '</div>' +
             '</div>' +
-            '<div style="display: flex; gap: 8px; flex-shrink: 0;">' +
+            '<div style="display: flex; flex-wrap: wrap; gap: 8px; flex-shrink: 0;">' +
+              '<button type="button" onclick="toggleProductPromo(\'' + escapeHtml(prod.id) + '\')" class="' + promoBtnClass + '" title="Ativar ou remover das Promoções com 1 clique">' + promoBtnLabel + '</button>' +
               '<button type="button" onclick="openProductEditorModal(\'' + escapeHtml(prod.id) + '\')" class="btn btn-sm btn-secondary">Editar</button>' +
               '<button type="button" onclick="confirmDeleteProduct(\'' + escapeHtml(prod.id) + '\')" class="btn btn-sm btn-danger">Excluir</button>' +
             '</div>' +
@@ -4571,6 +5016,120 @@
       }
     }
 
+    let pendingPromoBannerImage = null;
+
+    function updatePromoBannerPreview(src) {
+      const preview = document.getElementById('cfg-promo-banner-preview');
+      const placeholder = document.getElementById('cfg-promo-banner-placeholder');
+      const clearBtn = document.getElementById('cfg-promo-banner-clear');
+      if (!preview || !placeholder || !clearBtn) return;
+
+      const cleanSrc = (src || '').trim();
+      if (cleanSrc) {
+        preview.src = cleanSrc;
+        preview.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+        clearBtn.classList.remove('hidden');
+      } else {
+        preview.src = '';
+        preview.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+        clearBtn.classList.add('hidden');
+      }
+    }
+
+    function syncPromoSettingsForm() {
+      const titleInput = document.getElementById('cfg-promo-title');
+      const urlInput = document.getElementById('cfg-promo-banner-url');
+      const statusEl = document.getElementById('cfg-promo-banner-status');
+      const currentBanner = (appState.settings.promoBannerImage || '').trim();
+
+      if (titleInput) titleInput.value = appState.settings.promoTitle || 'Promoções';
+      if (urlInput) urlInput.value = currentBanner.indexOf('data:') === 0 ? '' : currentBanner;
+      pendingPromoBannerImage = currentBanner;
+      updatePromoBannerPreview(currentBanner);
+      if (statusEl) {
+        statusEl.textContent = currentBanner
+          ? 'Banner atual carregado. Você pode substituir enviando outra foto ou remover acima.'
+          : 'Recomendado: imagem horizontal (ex.: 1200×360px). As fotos enviadas são otimizadas automaticamente.';
+      }
+    }
+
+    async function handlePromoBannerUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const statusEl = document.getElementById('cfg-promo-banner-status');
+      if (statusEl) statusEl.textContent = 'Otimizando imagem do banner...';
+
+      try {
+        const result = await compressSmartphoneImage(file, 1280, 0.78);
+        pendingPromoBannerImage = result.dataUrl;
+        const urlInput = document.getElementById('cfg-promo-banner-url');
+        if (urlInput) urlInput.value = '';
+        updatePromoBannerPreview(result.dataUrl);
+        if (statusEl) {
+          statusEl.textContent = 'Banner otimizado (' + result.width + 'x' + result.height + 'px): ' +
+            result.originalKb + ' KB → ' + result.compressedKb + ' KB. Clique em "Salvar Promoção" para aplicar.';
+        }
+        showToast('Banner otimizado. Clique em "Salvar Promoção" para aplicar.');
+      } catch (err) {
+        console.error(err);
+        if (statusEl) statusEl.textContent = 'Não foi possível otimizar esta imagem. Tente outro arquivo.';
+        showToast('Erro ao processar o banner.');
+      }
+    }
+
+    function handlePromoBannerUrlInput(event) {
+      const url = event.target.value.trim();
+      pendingPromoBannerImage = url;
+      updatePromoBannerPreview(url);
+      const statusEl = document.getElementById('cfg-promo-banner-status');
+      if (statusEl && url) {
+        statusEl.textContent = 'Usando URL externa para o banner. Clique em "Salvar Promoção" para aplicar.';
+      }
+    }
+
+    function clearPromoBanner() {
+      pendingPromoBannerImage = '';
+      const fileInput = document.getElementById('cfg-promo-banner-file');
+      const urlInput = document.getElementById('cfg-promo-banner-url');
+      const statusEl = document.getElementById('cfg-promo-banner-status');
+      if (fileInput) fileInput.value = '';
+      if (urlInput) urlInput.value = '';
+      updatePromoBannerPreview('');
+      if (statusEl) statusEl.textContent = 'Banner removido. Clique em "Salvar Promoção" para confirmar.';
+    }
+
+    async function savePromoSettings(event) {
+      event.preventDefault();
+      const titleInput = document.getElementById('cfg-promo-title');
+      const urlInput = document.getElementById('cfg-promo-banner-url');
+
+      const newTitle = titleInput ? (titleInput.value.trim() || 'Promoções') : 'Promoções';
+      const newBanner = pendingPromoBannerImage !== null
+        ? pendingPromoBannerImage
+        : (urlInput ? urlInput.value.trim() : '');
+
+      appState.settings.promoTitle = newTitle;
+      appState.settings.promoBannerImage = newBanner;
+      saveLocalStoreSnapshot();
+
+      if (db && currentUser && !isLocalAdminSession) {
+        try {
+          await setDoc(getPublicDoc('settings', 'main'), {
+            promoTitle: newTitle,
+            promoBannerImage: newBanner
+          }, { merge: true });
+        } catch (err) {
+          console.warn('Promoção salva localmente:', err.code || err);
+        }
+      }
+
+      renderPromoProducts();
+      showToast('Configurações de Promoção salvas.');
+    }
+
     async function saveStoreSettings(event) {
       event.preventDefault();
       appState.settings.whatsapp = document.getElementById('cfg-whatsapp').value.trim();
@@ -4638,6 +5197,13 @@
     window.addToCart = addToCart;
     window.updateCartItemQty = updateCartItemQty;
     window.confirmDeleteProduct = confirmDeleteProduct;
+    window.toggleProductPromo = toggleProductPromo;
+    window.scrollPromoCarousel = scrollPromoCarousel;
+    window.updatePromoCarouselArrows = updatePromoCarouselArrows;
+    window.handlePromoBannerUpload = handlePromoBannerUpload;
+    window.handlePromoBannerUrlInput = handlePromoBannerUrlInput;
+    window.clearPromoBanner = clearPromoBanner;
+    window.savePromoSettings = savePromoSettings;
     window.confirmDeleteInboxItem = confirmDeleteInboxItem;
     window.renderAdminProductsList = renderAdminProductsList;
     window.clearAdminProductSearch = clearAdminProductSearch;
@@ -4661,9 +5227,11 @@
       renderCategoryPills();
       renderSettingsCategoriesList();
       updateCartBadge();
+      renderPromoProducts();
       filterAndRenderProducts();
       renderAdminProductsList();
       renderAdminInbox();
+      window.addEventListener('resize', updatePromoCarouselArrows);
       initCloudDatabase();
     }
 
