@@ -6,80 +6,101 @@
   <!-- ===================================================================== -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CKM Importados | Perfumes Importados Originais, Árabes &amp; Alta Perfumaria</title>
-  <meta name="description" content="Fragrâncias marcantes que definem sua presença. Confira nosso catálogo oficial de perfumes importados masculinos, femininos, árabes e de nicho." />
-  <meta name="theme-color" content="#faf8f5" />
+  <title>CKM Importados | Clisse Martins Perfumes — Catálogo Oficial</title>
+  <meta name="description" content="CKM Importados — Clisse Martins Perfumes. Fragrâncias importadas originais, masculinas, femininas, árabes e de nicho. 5% de desconto no pagamento a vista e valores diferenciados no atacado a partir de 10 perfumes." />
+  <meta name="theme-color" content="#ffffff" />
 
-  <!-- Ícone SVG embutido com monograma CKM em Dourado Champagne -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Crect x='4' y='4' width='56' height='56' rx='13' fill='none' stroke='%23C6A355' stroke-width='2'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23D4AF37' font-family='Georgia,serif' font-weight='bold' font-size='22'%3ECKM%3C/text%3E%3C/svg%3E" />
+  <!-- Ícone SVG minimalista em preto e branco com monograma CKM -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2309090b'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Georgia,serif' font-weight='400' font-size='22' letter-spacing='1'%3ECKM%3C/text%3E%3C/svg%3E" />
 
   <!-- Tags Open Graph para compartilhamento no Instagram ou WhatsApp -->
-  <meta property="og:title" content="CKM Importados | Catálogo Oficial de Perfumes Importados" />
-  <meta property="og:description" content="Perfumes importados originais à pronta entrega e encomendas VIP." />
+  <meta property="og:title" content="CKM Importados | Clisse Martins Perfumes" />
+  <meta property="og:description" content="Perfumes importados originais. 5% de desconto no pagamento a vista e atacado a partir de 10 perfumes." />
   <meta property="og:type" content="website" />
 
-  <!-- Tipografia Editorial de Luxo (Cormorant Garamond + Plus Jakarta Sans) -->
+  <!-- Tipografia Minimalista Editorial (Cinzel - fonte da logo + Cormorant Garamond + Inter) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- ===================================================================== -->
-  <!-- 2. ESTILOS CSS COMPLETOS (IDENTIDADE ALTA PERFUMARIA / CKM IMPORTADOS) -->
+  <!-- 2. ESTILOS CSS COMPLETOS (IDENTIDADE PRETO & BRANCO MINIMALISTA)      -->
   <!-- ===================================================================== -->
   <style>
     /* ---------------------------------------------------------------------
-       2.1. VARIÁVEIS DE CORES E TEMAS (MARFIM CLARO & OBSIDIANA ESCURO)
+       2.1. VARIÁVEIS DE CORES E TEMAS (BRANCO PURO & PRETO PROFUNDO)
        --------------------------------------------------------------------- */
     :root {
-      --bg-page: #faf8f5;          /* Fundo principal Marfim / Alabastro */
+      --bg-page: #ffffff;          /* Fundo principal branco limpo */
       --bg-card: #ffffff;          /* Fundo dos cartões e modais */
-      --bg-subtle: #f3efe8;        /* Fundo de campos de formulário e botões secundários */
-      --bg-header: rgba(250, 248, 245, 0.90);
-      --text-main: #111111;        /* Carvão profundo para leitura nítida */
-      --text-muted: #66615b;       /* Cinza quente para notas olfativas e descrições */
-      --border-color: #e6dfd5;     /* Borda dourado-champagne sutil */
+      --bg-subtle: #f4f4f5;        /* Cinza arquitetônico sutil */
+      --bg-header: rgba(255, 255, 255, 0.94);
+      --text-main: #09090b;        /* Preto profundo para leitura nítida */
+      --text-muted: #52525b;       /* Cinza chumbo elegante */
+      --text-soft: #71717a;        /* Cinza secundário */
+      --border-color: #e4e4e7;     /* Linha divisória fina e discreta */
+      --border-strong: #18181b;    /* Borda preta de destaque */
 
-      /* Cores de destaque da marca CKM Importados */
-      --primary: #b8903d;          /* Dourado Champagne Metálico */
-      --primary-hover: #9a752b;    /* Dourado Âmbar ao passar o mouse */
-      --primary-soft: rgba(198, 163, 85, 0.14);
-      --primary-text: #ffffff;     /* Texto branco nítido sobre botão dourado */
-      --luxury-dark: #141416;      /* Preto Obsidiana para selos e contrastes */
-      --luxury-gold: #d4af37;      /* Ouro Clássico para detalhes */
-      --success: #1f8f4e;          /* Verde Esmeralda sofisticado (WhatsApp) */
-      --success-hover: #17723d;
-      --danger: #dc2626;           /* Vermelho (Excluir / Sair) */
-      --warning: #d97706;          /* Âmbar (Sob encomenda) */
-      --shadow-sm: 0 4px 14px rgba(17, 17, 17, 0.04);
-      --shadow-md: 0 14px 32px rgba(17, 17, 17, 0.09);
-      --shadow-lg: 0 24px 48px rgba(17, 17, 17, 0.18);
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --radius-xl: 22px;
-      --font-serif: "Cormorant Garamond", Georgia, serif;
-      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      /* Paleta Monocromática da Marca (Fidelidade total à logo CKM) */
+      --primary: #09090b;          /* Preto puro */
+      --primary-hover: #27272a;    /* Grafite escuro ao passar o mouse */
+      --primary-soft: rgba(9, 9, 11, 0.06);
+      --primary-text: #ffffff;     /* Texto branco sobre botão preto */
+      --announcement-bg: #09090b;  /* Faixa superior de avisos */
+      --announcement-text: #ffffff;
+
+      /* Cores funcionais discretas (apenas para segurança de ação no painel) */
+      --danger: #b91c1c;
+      --danger-soft: rgba(185, 28, 28, 0.08);
+      --danger-border: rgba(185, 28, 28, 0.24);
+      --warning: #52525b;
+      --success: #09090b;
+
+      --shadow-xs: 0 2px 8px rgba(9, 9, 11, 0.04);
+      --shadow-sm: 0 6px 20px rgba(9, 9, 11, 0.05);
+      --shadow-md: 0 16px 36px rgba(9, 9, 11, 0.09);
+      --shadow-lg: 0 24px 54px rgba(9, 9, 11, 0.16);
+      --radius-sm: 8px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-xl: 18px;
+      --font-serif: "Cinzel", "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
-    /* Sobrescreve as variáveis acima quando a classe .dark está ativa no <html> */
+    /* Modo Escuro Monocromático (Preto & Branco invertido) */
     html.dark {
-      --bg-page: #09090b;          /* Preto Obsidiana profundo */
-      --bg-card: #121215;          /* Cartões Grafite Aveludado */
-      --bg-subtle: #1b1b20;        /* Campos e superfícies secundárias */
-      --bg-header: rgba(9, 9, 11, 0.90);
-      --text-main: #f7f4ef;        /* Branco Marfim suave */
-      --text-muted: #a39e95;       /* Cinza Champagne */
-      --border-color: #26252b;     /* Borda escura refinada */
-      --primary: #d4af37;          /* Ouro Champagne luminoso no escuro */
-      --primary-hover: #e3c256;
-      --primary-soft: rgba(212, 175, 55, 0.14);
-      --primary-text: #09090b;     /* Texto escuro de alto contraste sobre ouro */
-      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
-      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.50);
-      --shadow-lg: 0 24px 48px rgba(0, 0, 0, 0.70);
+      --bg-page: #09090b;
+      --bg-card: #111113;
+      --bg-subtle: #18181b;
+      --bg-header: rgba(9, 9, 11, 0.94);
+      --text-main: #fafafa;
+      --text-muted: #a1a1aa;
+      --text-soft: #71717a;
+      --border-color: #27272a;
+      --border-strong: #fafafa;
+
+      --primary: #fafafa;
+      --primary-hover: #e4e4e7;
+      --primary-soft: rgba(250, 250, 250, 0.08);
+      --primary-text: #09090b;
+      --announcement-bg: #fafafa;
+      --announcement-text: #09090b;
+
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.12);
+      --danger-border: rgba(248, 113, 113, 0.28);
+      --warning: #a1a1aa;
+      --success: #fafafa;
+
+      --shadow-xs: 0 2px 8px rgba(0, 0, 0, 0.35);
+      --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.45);
+      --shadow-md: 0 16px 36px rgba(0, 0, 0, 0.55);
+      --shadow-lg: 0 24px 54px rgba(0, 0, 0, 0.72);
     }
 
     /* ---------------------------------------------------------------------
-       2.2. RESET BÁSICO E TIPOGRAFIA EDITORIAL
+       2.2. RESET BÁSICO E TIPOGRAFIA
        --------------------------------------------------------------------- */
     * {
       box-sizing: border-box;
@@ -90,12 +111,14 @@
     html {
       scroll-behavior: smooth;
       font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     body {
       background-color: var(--bg-page);
       color: var(--text-main);
-      line-height: 1.55;
+      line-height: 1.5;
       transition: background-color 0.25s ease, color 0.25s ease;
       overflow-x: hidden;
     }
@@ -116,12 +139,12 @@
       background: none;
     }
 
-    .hidden {
-      display: none !important;
+    img {
+      max-width: 100%;
     }
 
-    .font-serif-editorial {
-      font-family: var(--font-serif);
+    .hidden {
+      display: none !important;
     }
 
     .font-mono {
@@ -131,7 +154,7 @@
     @keyframes fadeUp {
       from {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(10px);
       }
       to {
         opacity: 1;
@@ -140,18 +163,56 @@
     }
 
     .animate-fade-up {
-      animation: fadeUp 0.3s ease-out forwards;
+      animation: fadeUp 0.28s ease-out forwards;
     }
 
     .container {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
     /* ---------------------------------------------------------------------
-       2.3. CABEÇALHO (HEADER) DA VITRINE DE ALTA PERFUMARIA
+       2.3. FAIXA SUPERIOR DE DESTAQUE (ATACADO + 5% À VISTA)
+       --------------------------------------------------------------------- */
+    .announcement-bar {
+      background-color: var(--announcement-bg);
+      color: var(--announcement-text);
+      padding: 9px 16px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    .announcement-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 20px;
+      text-align: center;
+    }
+
+    .announcement-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .announcement-item strong {
+      font-weight: 700;
+    }
+
+    .announcement-sep {
+      width: 1px;
+      height: 12px;
+      background-color: currentColor;
+      opacity: 0.3;
+    }
+
+    /* ---------------------------------------------------------------------
+       2.4. CABEÇALHO (HEADER) MINIMALISTA
        --------------------------------------------------------------------- */
     .site-header {
       position: sticky;
@@ -164,7 +225,7 @@
     }
 
     .header-inner {
-      height: 82px;
+      height: 78px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -175,109 +236,93 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      min-width: 0;
     }
 
-    .brand-monogram {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: linear-gradient(145deg, #18181b, #09090b);
-      border: 1.5px solid #c6a355;
+    /* Imagem oficial logo-ckm.jpeg com recorte limpo automático nos dois temas */
+    .brand-logo-img {
+      height: 54px;
+      width: auto;
+      max-width: 190px;
+      object-fit: contain;
+      display: block;
+      mix-blend-mode: multiply;
+      filter: contrast(1.12);
+      transition: filter 0.25s ease;
+    }
+
+    html.dark .brand-logo-img {
+      filter: invert(1) contrast(1.15);
+      mix-blend-mode: screen;
+    }
+
+    /* Fallback tipográfico SVG fiel à logo caso o arquivo local não seja encontrado */
+    .brand-logo-fallback {
       display: flex;
       align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 6px 18px rgba(198, 163, 85, 0.25);
-    }
-
-    .brand-monogram span {
-      font-family: var(--font-serif);
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: 0.06em;
-      background: linear-gradient(135deg, #f3dca2 0%, #c6a355 55%, #a37d32 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .brand-text-stack {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.1;
-    }
-
-    .brand-title {
-      font-family: var(--font-serif);
-      font-size: 1.42rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-
-    .brand-subtitle {
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--primary);
-      margin-top: 2px;
+      gap: 10px;
+      color: var(--text-main);
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     .nav-link {
       padding: 8px 12px;
       font-size: 0.84rem;
-      font-weight: 600;
+      font-weight: 500;
       color: var(--text-muted);
       transition: color 0.2s;
     }
 
     .nav-link:hover {
-      color: var(--primary);
+      color: var(--text-main);
     }
 
     .icon-btn {
       position: relative;
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: var(--radius-md);
-      background-color: var(--bg-subtle);
+      background-color: var(--bg-page);
       border: 1px solid var(--border-color);
-      display: flex;
+      color: var(--text-main);
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.15s, border-color 0.2s;
+      transition: background-color 0.2s, border-color 0.2s, transform 0.15s;
     }
 
     .icon-btn:hover {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-strong);
       transform: translateY(-1px);
-      border-color: var(--primary);
     }
 
     .cart-badge {
       position: absolute;
-      top: -6px;
-      right: -6px;
-      min-width: 20px;
-      height: 20px;
+      top: -5px;
+      right: -5px;
+      min-width: 19px;
+      height: 19px;
       padding: 0 5px;
       border-radius: 999px;
       background-color: var(--primary);
       color: var(--primary-text);
-      font-size: 0.7rem;
-      font-weight: 800;
+      font-size: 0.68rem;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      border: 2px solid var(--bg-page);
     }
 
     /* ---------------------------------------------------------------------
-       2.4. BOTÕES PADRONIZADOS
+       2.5. BOTÕES PADRONIZADOS (MINIMALISMO PRETO & BRANCO)
        --------------------------------------------------------------------- */
     .btn {
       display: inline-flex;
@@ -285,55 +330,51 @@
       justify-content: center;
       gap: 8px;
       padding: 12px 24px;
-      border-radius: var(--radius-lg);
-      font-size: 0.86rem;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      transition: all 0.22s ease;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: all 0.2s ease;
     }
 
     .btn-sm {
       padding: 9px 16px;
-      border-radius: var(--radius-md);
-      font-size: 0.8rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
     }
 
     .btn-primary {
       background-color: var(--primary);
       color: var(--primary-text);
-      box-shadow: 0 8px 20px rgba(184, 144, 61, 0.26);
+      border: 1px solid var(--primary);
     }
 
     .btn-primary:hover {
       background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
       transform: translateY(-1px);
     }
 
     .btn-success {
-      background-color: var(--success);
-      color: #ffffff;
-      box-shadow: 0 6px 18px rgba(31, 143, 78, 0.24);
+      background-color: var(--primary);
+      color: var(--primary-text);
+      border: 1px solid var(--primary);
     }
 
     .btn-success:hover {
-      background-color: var(--success-hover);
-      color: #ffffff;
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
     }
 
     .btn-secondary {
-      background-color: rgba(255, 255, 255, 0.75);
-      backdrop-filter: blur(8px);
+      background-color: transparent;
       color: var(--text-main);
       border: 1px solid var(--border-color);
     }
 
-    html.dark .btn-secondary {
-      background-color: rgba(18, 18, 21, 0.75);
-    }
-
     .btn-secondary:hover {
-      border-color: var(--primary);
-      color: var(--primary);
+      border-color: var(--border-strong);
+      background-color: var(--bg-subtle);
     }
 
     .btn-subtle {
@@ -347,14 +388,15 @@
     }
 
     .btn-danger {
-      background-color: rgba(220, 38, 38, 0.12);
+      background-color: var(--danger-soft);
       color: var(--danger);
-      border: 1px solid rgba(220, 38, 38, 0.25);
+      border: 1px solid var(--danger-border);
     }
 
     .btn-danger:hover {
       background-color: var(--danger);
       color: #ffffff;
+      border-color: var(--danger);
     }
 
     .w-full {
@@ -362,192 +404,252 @@
     }
 
     /* ---------------------------------------------------------------------
-       2.5. SEÇÃO HERO (FOTOGRAFIA MINIMALISTA DE ALTA PERFUMARIA + VÉU LUXO)
+       2.6. SEÇÃO HERO (BANNER OFICIAL NITIDEZ MÁXIMA + AÇÕES MINIMALISTAS)
        --------------------------------------------------------------------- */
     .hero-section {
-      text-align: center;
-      padding: 78px 20px 64px;
-      position: relative;
-      overflow: hidden;
-      border-bottom: 1px solid var(--border-color);
+      padding: 28px 0 0;
       background-color: var(--bg-page);
     }
 
-    /* Imagem fotográfica minimalista de frascos de perfume ao fundo */
-    .hero-bg-photo {
-      position: absolute;
-      inset: 0;
+    .hero-frame {
+      position: relative;
+      width: 100%;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background-color: #f6f5f1;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Imagem principal hero-banner.jpeg com tratamento de contraste e nitidez */
+    .hero-banner-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 8.8;
+      object-fit: cover;
+      object-position: center;
+      filter: contrast(1.05) brightness(1.01) saturate(0.95);
+      image-rendering: -webkit-optimize-contrast;
+      transform: translateZ(0);
+    }
+
+    /* Palco fallback elegante (caso hero-banner.jpeg não esteja no mesmo diretório) */
+    .hero-fallback-stage {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      min-height: 410px;
+      background-color: #f5f4f0;
+      color: #09090b;
+      position: relative;
+    }
+
+    .hero-fallback-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 28px;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .hero-fallback-caption {
+      margin-top: 22px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #09090b;
+    }
+
+    .hero-fallback-sub {
+      margin-top: 4px;
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #52525b;
+    }
+
+    .hero-fallback-right {
+      position: relative;
+      overflow: hidden;
+      background-color: #e9e7e2;
+    }
+
+    .hero-fallback-right img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 42%;
-      opacity: 0.34;
-      filter: saturate(0.88) contrast(1.04);
-      pointer-events: none;
-      transform: scale(1.02);
-      transition: opacity 0.35s ease;
+      object-position: center;
+      filter: contrast(1.06) saturate(0.88);
     }
 
-    html.dark .hero-bg-photo {
-      opacity: 0.36;
-      filter: saturate(0.95) contrast(1.08);
-    }
-
-    /* Véu editorial em degradê suave para legibilidade absoluta e minimalismo */
-    .hero-bg-overlay {
+    .hero-fallback-right::before {
+      content: "";
       position: absolute;
       inset: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse 70% 60% at 50% 42%, rgba(250, 248, 245, 0.68) 0%, rgba(250, 248, 245, 0.88) 68%, var(--bg-page) 100%),
-        linear-gradient(180deg, rgba(250, 248, 245, 0.55) 0%, rgba(250, 248, 245, 0.35) 45%, var(--bg-page) 100%);
-    }
-
-    html.dark .hero-bg-overlay {
-      background:
-        radial-gradient(ellipse 70% 60% at 50% 42%, rgba(9, 9, 11, 0.52) 0%, rgba(9, 9, 11, 0.84) 68%, var(--bg-page) 100%),
-        linear-gradient(180deg, rgba(9, 9, 11, 0.50) 0%, rgba(9, 9, 11, 0.32) 45%, var(--bg-page) 100%);
-    }
-
-    /* Moldura arquitetônica minimalista em fio dourado champagne */
-    .hero-decor-frame {
-      position: absolute;
-      top: 20px;
-      bottom: 20px;
-      left: 50%;
-      width: min(94%, 1040px);
-      transform: translateX(-50%);
-      border-radius: 26px;
-      border: 1px solid rgba(198, 163, 85, 0.24);
+      background: linear-gradient(90deg, #f5f4f0 0%, rgba(245, 244, 240, 0.28) 28%, rgba(245, 244, 240, 0) 58%);
       pointer-events: none;
       z-index: 1;
     }
 
-    .hero-inner {
-      position: relative;
-      z-index: 2;
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    .hero-pill {
-      display: inline-flex;
+    /* Barra de ação clean logo abaixo da imagem Hero */
+    .hero-subbar {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-      padding: 7px 18px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(198, 163, 85, 0.45);
-      color: var(--primary);
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      margin-bottom: 18px;
-      box-shadow: 0 4px 16px rgba(198, 163, 85, 0.12);
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 0 26px;
+      border-bottom: 1px solid var(--border-color);
     }
 
-    html.dark .hero-pill {
-      background: rgba(18, 18, 21, 0.72);
+    .hero-subbar-text {
+      max-width: 540px;
     }
 
-    .hero-title {
+    .hero-subbar-title {
       font-family: var(--font-serif);
-      font-size: clamp(2.4rem, 5.2vw, 3.55rem);
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      line-height: 1.08;
-      margin-bottom: 16px;
-    }
-
-    .hero-title-highlight {
-      font-style: italic;
-      background: linear-gradient(135deg, #c9a24b 0%, #8f681e 50%, #c9a24b 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    html.dark .hero-title-highlight {
-      background: linear-gradient(135deg, #f7e4b2 0%, #d4af37 50%, #f3dca2 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin: 0 auto 18px;
-      max-width: 240px;
-      color: var(--primary);
-      font-size: 0.72rem;
-    }
-
-    .hero-divider::before,
-    .hero-divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(198, 163, 85, 0.6), transparent);
-    }
-
-    .hero-subtitle {
-      font-size: 1rem;
-      color: var(--text-muted);
-      max-width: 560px;
-      margin: 0 auto 28px;
-    }
-
-    .hero-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px;
-    }
-
-    .hero-trust-strip {
-      display: inline-flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 22px;
-      margin-top: 34px;
-      padding: 12px 24px;
-      border-radius: 999px;
-      background-color: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(198, 163, 85, 0.28);
-      font-size: 0.76rem;
+      font-size: clamp(1.12rem, 1.9vw, 1.42rem);
       font-weight: 600;
+      line-height: 1.32;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-subbar-desc {
+      font-size: 0.84rem;
       color: var(--text-muted);
+      margin-top: 3px;
     }
 
-    html.dark .hero-trust-strip {
-      background-color: rgba(18, 18, 21, 0.72);
-      border-color: rgba(212, 175, 55, 0.24);
-    }
-
-    .hero-trust-item {
-      display: inline-flex;
+    .hero-subbar-actions {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
-    }
-
-    .hero-trust-dot {
-      color: var(--primary);
+      gap: 10px;
     }
 
     /* ---------------------------------------------------------------------
-       2.6. BUSCA, FILTROS E GRADE DE PERFUMES (CATÁLOGO)
+       2.7. BLOCO DE INFORMAÇÕES COMERCIAIS EM DESTAQUE (LIMPO E DIRETO)
+       --------------------------------------------------------------------- */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .highlight-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px 22px;
+      border-radius: var(--radius-lg);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .highlight-box:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .highlight-box-dark {
+      background-color: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+
+    .highlight-box-dark .highlight-label {
+      color: inherit;
+      opacity: 0.72;
+    }
+
+    .highlight-box-dark .highlight-note {
+      color: inherit;
+      opacity: 0.78;
+    }
+
+    .highlight-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .highlight-box-dark .highlight-icon {
+      background-color: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: var(--primary-text);
+    }
+
+    html.dark .highlight-box-dark .highlight-icon {
+      background-color: rgba(9, 9, 11, 0.08);
+      border-color: rgba(9, 9, 11, 0.16);
+    }
+
+    .highlight-label {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-soft);
+      margin-bottom: 3px;
+    }
+
+    .highlight-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .highlight-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* ---------------------------------------------------------------------
+       2.8. BUSCA, FILTROS E GRADE DE PERFUMES (CATÁLOGO)
        --------------------------------------------------------------------- */
     .main-content {
-      padding-top: 36px;
-      padding-bottom: 80px;
+      padding-top: 40px;
+      padding-bottom: 84px;
       display: flex;
       flex-direction: column;
-      gap: 68px;
+      gap: 72px;
+    }
+
+    .section-heading-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+    }
+
+    .section-count {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      font-weight: 500;
     }
 
     .catalog-controls {
@@ -556,13 +658,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .search-box {
       position: relative;
       flex: 1;
-      min-width: 250px;
+      min-width: 240px;
       max-width: 480px;
     }
 
@@ -571,23 +673,23 @@
       left: 14px;
       top: 50%;
       transform: translateY(-50%);
-      color: var(--text-muted);
+      color: var(--text-soft);
       pointer-events: none;
     }
 
     .input-field {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: var(--radius-lg);
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
       background-color: var(--bg-card);
       border: 1px solid var(--border-color);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .input-field:focus {
-      border-color: var(--primary);
+      border-color: var(--border-strong);
       box-shadow: 0 0 0 3px var(--primary-soft);
     }
 
@@ -599,25 +701,25 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 12px 16px;
-      border-radius: var(--radius-lg);
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
       background-color: var(--bg-card);
       border: 1px solid var(--border-color);
       font-size: 0.8rem;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
       user-select: none;
       transition: border-color 0.2s;
     }
 
     .ready-checkbox-label:hover {
-      border-color: var(--primary);
+      border-color: var(--border-strong);
     }
 
     .ready-checkbox-label input[type="checkbox"] {
       accent-color: var(--primary);
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
     }
 
     .category-pills {
@@ -635,10 +737,10 @@
     }
 
     .pill-btn {
-      padding: 9px 18px;
+      padding: 8px 18px;
       border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-size: 0.78rem;
+      font-weight: 500;
       white-space: nowrap;
       background-color: var(--bg-card);
       color: var(--text-muted);
@@ -647,7 +749,7 @@
     }
 
     .pill-btn:hover {
-      border-color: var(--primary);
+      border-color: var(--border-strong);
       color: var(--text-main);
     }
 
@@ -655,38 +757,36 @@
       background-color: var(--primary);
       color: var(--primary-text);
       border-color: var(--primary);
-      font-weight: 700;
-      box-shadow: 0 4px 12px rgba(184, 144, 61, 0.24);
+      font-weight: 600;
     }
 
     /* Grade responsiva de perfumes */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 26px;
+      gap: 24px;
     }
 
     .product-card {
       background-color: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-radius: var(--radius-xl);
+      border-radius: var(--radius-lg);
       overflow: hidden;
       display: flex;
       flex-direction: column;
       cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
 
     .product-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
       box-shadow: var(--shadow-md);
-      border-color: var(--primary);
+      border-color: var(--border-strong);
     }
 
     .product-thumb {
       position: relative;
-      aspect-ratio: 4 / 4;
+      aspect-ratio: 1 / 1;
       background-color: var(--bg-subtle);
       overflow: hidden;
       display: flex;
@@ -702,79 +802,73 @@
     }
 
     .product-card:hover .product-thumb img {
-      transform: scale(1.05);
+      transform: scale(1.04);
     }
 
     .badge-ready {
       position: absolute;
       top: 12px;
       left: 12px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background-color: rgba(20, 20, 22, 0.84);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(212, 175, 55, 0.55);
-      color: #f3dca2;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      padding: 4px 10px;
+      border-radius: 6px;
+      background-color: #09090b;
+      color: #ffffff;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
     .badge-concentration {
       position: absolute;
       bottom: 12px;
       right: 12px;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background-color: rgba(250, 248, 245, 0.88);
-      backdrop-filter: blur(6px);
-      color: #111111;
-      font-size: 0.68rem;
-      font-weight: 700;
-      border: 1px solid rgba(198, 163, 85, 0.35);
+      padding: 4px 9px;
+      border-radius: 6px;
+      background-color: rgba(255, 255, 255, 0.92);
+      color: #09090b;
+      font-size: 0.66rem;
+      font-weight: 600;
+      border: 1px solid rgba(9, 9, 11, 0.12);
     }
 
     html.dark .badge-concentration {
-      background-color: rgba(18, 18, 21, 0.86);
-      color: #f7f4ef;
+      background-color: rgba(9, 9, 11, 0.86);
+      color: #fafafa;
+      border-color: rgba(255, 255, 255, 0.16);
     }
 
     .product-body {
-      padding: 20px;
+      padding: 18px 20px 20px;
       flex: 1;
       display: flex;
       flex-direction: column;
     }
 
     .product-cat {
-      font-size: 0.7rem;
-      font-weight: 700;
+      font-size: 0.68rem;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--primary);
+      letter-spacing: 0.1em;
+      color: var(--text-soft);
       margin-bottom: 4px;
     }
 
     .product-title {
       font-family: var(--font-serif);
-      font-size: 1.32rem;
-      font-weight: 700;
-      line-height: 1.2;
+      font-size: 1.02rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      line-height: 1.3;
       margin-bottom: 6px;
-      transition: color 0.2s;
-    }
-
-    .product-card:hover .product-title {
-      color: var(--primary);
     }
 
     .product-specs-pill {
       font-size: 0.74rem;
-      font-weight: 600;
+      font-weight: 500;
       color: var(--text-main);
       margin-bottom: 6px;
-      opacity: 0.86;
+      opacity: 0.85;
     }
 
     .product-desc {
@@ -797,58 +891,69 @@
       gap: 10px;
     }
 
+    .product-price-stack {
+      display: flex;
+      flex-direction: column;
+    }
+
     .product-price {
-      font-size: 1.12rem;
-      font-weight: 800;
+      font-size: 1.08rem;
+      font-weight: 700;
       color: var(--text-main);
+    }
+
+    .product-cash-note {
+      font-size: 0.68rem;
+      color: var(--text-soft);
+      font-weight: 500;
+      margin-top: 1px;
     }
 
     .empty-state {
       text-align: center;
-      padding: 52px 20px;
-      background-color: var(--bg-card);
+      padding: 54px 20px;
+      background-color: var(--bg-subtle);
       border: 1px solid var(--border-color);
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow-sm);
+      border-radius: var(--radius-lg);
     }
 
     /* ---------------------------------------------------------------------
-       2.7. SEÇÃO DE ATENDIMENTO VIP E ENCOMENDA SOB CONSULTA
+       2.9. SEÇÃO DE ENCOMENDA SOB CONSULTA / ATACADO
        --------------------------------------------------------------------- */
     .contact-card {
-      background-color: var(--bg-card);
+      background-color: var(--bg-subtle);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-xl);
       padding: 40px;
-      box-shadow: var(--shadow-sm);
       display: grid;
-      grid-template-columns: 1fr 1.3fr;
+      grid-template-columns: 1fr 1.25fr;
       gap: 36px;
       align-items: center;
     }
 
     .contact-tag {
       display: inline-block;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background-color: var(--primary-soft);
-      color: var(--primary);
-      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background-color: var(--primary);
+      color: var(--primary-text);
+      font-size: 0.68rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.1em;
       margin-bottom: 12px;
     }
 
     .contact-title {
       font-family: var(--font-serif);
-      font-size: 1.95rem;
-      font-weight: 700;
-      line-height: 1.16;
+      font-size: 1.48rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      line-height: 1.28;
       margin-bottom: 12px;
     }
 
     .contact-text {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
     }
 
@@ -865,7 +970,7 @@
     }
 
     .quote-form .input-field {
-      background-color: var(--bg-subtle);
+      background-color: var(--bg-card);
     }
 
     .quote-actions-row {
@@ -873,11 +978,11 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: flex-end;
-      gap: 12px;
+      gap: 10px;
     }
 
     /* ---------------------------------------------------------------------
-       2.8. RODAPÉ E BOTÃO FLUTUANTE DO WHATSAPP
+       2.10. RODAPÉ & BOTÃO FLUTUANTE DO WHATSAPP
        --------------------------------------------------------------------- */
     .site-footer {
       border-top: 1px solid var(--border-color);
@@ -896,6 +1001,7 @@
 
     .footer-links {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 20px;
     }
@@ -906,37 +1012,189 @@
       gap: 6px;
       color: var(--text-muted);
       font-size: 0.78rem;
+      font-weight: 500;
       transition: color 0.2s;
     }
 
     .footer-link-btn:hover {
-      color: var(--primary);
+      color: var(--text-main);
     }
 
-    .floating-whatsapp {
+    /* Pilha limpa de atalhos rápidos no canto inferior direito */
+    .floating-actions {
       position: fixed;
       bottom: 22px;
-      right: 22px;
+      right: 20px;
       z-index: 40;
-      width: 56px;
-      height: 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .floating-btn {
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
-      background-color: var(--success);
-      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 10px 25px rgba(31, 143, 78, 0.36);
+      box-shadow: var(--shadow-md);
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .floating-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .floating-whatsapp {
+      background-color: var(--primary);
+      color: var(--primary-text);
+      border: 1px solid var(--primary);
+    }
+
+    /* Barra inferior flutuante de Finalizar Compra (exibida com itens na sacola) */
+    .floating-checkout-bar {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 42;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      min-width: 280px;
+      max-width: calc(100vw - 104px);
+      padding: 12px 20px;
+      border-radius: 999px;
+      background-color: var(--primary);
+      color: var(--primary-text);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-lg);
+      cursor: pointer;
       transition: transform 0.2s ease, background-color 0.2s ease;
     }
 
-    .floating-whatsapp:hover {
-      transform: scale(1.07);
-      background-color: var(--success-hover);
+    .floating-checkout-bar:hover {
+      background-color: var(--primary-hover);
+      transform: translateX(-50%) translateY(-2px);
+    }
+
+    .floating-checkout-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .floating-checkout-meta {
+      font-size: 0.78rem;
+      font-weight: 600;
+      opacity: 0.88;
+      white-space: nowrap;
+    }
+
+    /* Lista de gerenciamento de categorias em Configurações da Loja */
+    .settings-category-form {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .settings-categories-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .settings-category-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+    }
+
+    .settings-category-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .settings-category-name {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-main);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .settings-category-count {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Caixa de chave Pix no modal de pagamento */
+    .pix-summary-box {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .pix-key-box {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--border-strong);
+      background-color: var(--bg-card);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .pix-key-value {
+      font-size: 0.86rem;
+      font-weight: 700;
+      word-break: break-all;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+
+    .pix-holder-info {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .cart-actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     /* ---------------------------------------------------------------------
-       2.9. PAINEL ADMINISTRATIVO (APENAS QUANDO O LOJISTA FAZ LOGIN)
+       2.11. PAINEL ADMINISTRATIVO DO LOJISTA
        --------------------------------------------------------------------- */
     .admin-portal {
       min-height: 100vh;
@@ -945,7 +1203,7 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 22px;
     }
 
     .admin-header-card {
@@ -958,18 +1216,19 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-xs);
     }
 
     .admin-badge {
       display: inline-block;
       padding: 4px 10px;
-      border-radius: 999px;
-      background-color: var(--primary-soft);
-      color: var(--primary);
-      font-size: 0.7rem;
-      font-weight: 800;
-      margin-bottom: 6px;
+      border-radius: 6px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
     }
 
     .admin-tabs {
@@ -980,10 +1239,11 @@
 
     .admin-tab-btn {
       padding: 9px 16px;
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-sm);
       font-size: 0.8rem;
-      font-weight: 600;
+      font-weight: 500;
       background-color: var(--bg-card);
+      color: var(--text-muted);
       border: 1px solid var(--border-color);
       transition: all 0.2s;
     }
@@ -992,23 +1252,65 @@
       background-color: var(--primary);
       color: var(--primary-text);
       border-color: var(--primary);
-      font-weight: 700;
+      font-weight: 600;
     }
 
     .panel-box {
       background-color: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-xl);
-      padding: 22px;
-      box-shadow: var(--shadow-sm);
+      padding: 24px;
+      box-shadow: var(--shadow-xs);
     }
 
     .panel-box-header {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       margin-bottom: 16px;
+    }
+
+    /* Barra de pesquisa dentro do Painel do Lojista */
+    .admin-search-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .admin-search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+      max-width: 520px;
+    }
+
+    .admin-search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: var(--bg-subtle);
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .admin-search-clear:hover {
+      color: var(--text-main);
+      background-color: var(--border-color);
     }
 
     .admin-product-row {
@@ -1029,15 +1331,18 @@
       display: flex;
       align-items: center;
       gap: 14px;
+      min-width: 0;
+      flex: 1;
     }
 
     .admin-product-thumb {
-      width: 60px;
-      height: 60px;
-      border-radius: var(--radius-md);
+      width: 58px;
+      height: 58px;
+      border-radius: var(--radius-sm);
       object-fit: cover;
       background-color: var(--bg-subtle);
       border: 1px solid var(--border-color);
+      flex-shrink: 0;
     }
 
     .inbox-grid {
@@ -1057,14 +1362,14 @@
     }
 
     /* ---------------------------------------------------------------------
-       2.10. MODAIS (JANELAS SOBREPOSTAS)
+       2.12. MODAIS (DETALHES, SACOLA, LOGIN, EDITOR DE PERFUME)
        --------------------------------------------------------------------- */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 50;
-      background-color: rgba(9, 9, 11, 0.75);
-      backdrop-filter: blur(5px);
+      background-color: rgba(9, 9, 11, 0.72);
+      backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1091,7 +1396,7 @@
     }
 
     .modal-card-sm {
-      max-width: 390px;
+      max-width: 400px;
       padding: 24px;
     }
 
@@ -1117,7 +1422,19 @@
       background-color: var(--bg-subtle);
     }
 
-    /* Detalhes do perfume dentro do modal + Galeria */
+    .modal-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    /* Detalhes do perfume + Galeria */
     .product-detail-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1130,18 +1447,18 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      min-height: 280px;
+      min-height: 290px;
       background-color: var(--bg-subtle);
     }
 
     .product-detail-img {
       width: 100%;
       height: 100%;
-      min-height: 280px;
-      max-height: 400px;
+      min-height: 290px;
+      max-height: 430px;
       object-fit: cover;
       background-color: var(--bg-subtle);
-      transition: opacity 0.24s ease, transform 0.24s ease;
+      transition: opacity 0.22s ease, transform 0.22s ease;
     }
 
     .product-detail-img.is-switching {
@@ -1156,41 +1473,34 @@
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      background-color: rgba(17, 17, 17, 0.65);
+      background-color: rgba(9, 9, 11, 0.72);
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       backdrop-filter: blur(6px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
       transition: background-color 0.2s ease, transform 0.2s ease;
       z-index: 2;
     }
 
     .gallery-nav-btn:hover {
-      background-color: var(--primary);
+      background-color: #09090b;
       transform: translateY(-50%) scale(1.06);
     }
 
-    .gallery-nav-btn.prev {
-      left: 10px;
-    }
-
-    .gallery-nav-btn.next {
-      right: 10px;
-    }
+    .gallery-nav-btn.prev { left: 10px; }
+    .gallery-nav-btn.next { right: 10px; }
 
     .gallery-counter-pill {
       position: absolute;
       bottom: 10px;
       right: 10px;
       padding: 3px 9px;
-      border-radius: 999px;
-      background-color: rgba(17, 17, 17, 0.65);
+      border-radius: 6px;
+      background-color: rgba(9, 9, 11, 0.72);
       color: #ffffff;
       font-size: 0.7rem;
-      font-weight: 700;
-      backdrop-filter: blur(6px);
+      font-weight: 600;
     }
 
     .detail-thumb-item {
@@ -1198,33 +1508,39 @@
       height: 54px;
       object-fit: cover;
       background-color: var(--bg-card);
-      border-radius: 8px;
+      border-radius: 6px;
       cursor: pointer;
       border: 2px solid var(--border-color);
-      opacity: 0.72;
-      transition: border-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+      opacity: 0.68;
+      transition: border-color 0.2s ease, opacity 0.2s ease;
     }
 
-    .detail-thumb-item:hover {
-      opacity: 1;
-    }
-
+    .detail-thumb-item:hover,
     .detail-thumb-item.active {
-      border-color: var(--primary);
+      border-color: var(--border-strong);
       opacity: 1;
-      transform: translateY(-1px);
     }
 
-    /* Carrinho / Sacola */
+    /* Sacola */
     .cart-item-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       padding: 12px;
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-md);
       background-color: var(--bg-subtle);
       margin-bottom: 10px;
+    }
+
+    .cart-promo-note {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
     }
 
     .qty-controls {
@@ -1236,7 +1552,7 @@
     .qty-btn {
       width: 28px;
       height: 28px;
-      border-radius: 8px;
+      border-radius: 6px;
       background-color: var(--bg-card);
       border: 1px solid var(--border-color);
       font-weight: 700;
@@ -1266,19 +1582,19 @@
       justify-content: space-between;
       gap: 8px;
       font-size: 0.8rem;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: 0.01em;
     }
 
     .editor-section-card .input-field {
       background-color: var(--bg-card);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-sm);
     }
 
     .editor-field-label {
       display: block;
-      font-size: 0.75rem;
-      font-weight: 700;
+      font-size: 0.74rem;
+      font-weight: 600;
       margin-bottom: 5px;
       color: var(--text-main);
     }
@@ -1292,8 +1608,8 @@
     .price-prefix {
       position: absolute;
       left: 12px;
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-size: 0.8rem;
+      font-weight: 600;
       color: var(--text-muted);
       pointer-events: none;
     }
@@ -1308,7 +1624,7 @@
       justify-content: space-between;
       gap: 12px;
       padding: 12px 14px;
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-sm);
       background-color: var(--bg-card);
       border: 1px solid var(--border-color);
       cursor: pointer;
@@ -1317,7 +1633,7 @@
     }
 
     .ready-toggle-card:hover {
-      border-color: var(--primary);
+      border-color: var(--border-strong);
     }
 
     .ready-toggle-card input[type="checkbox"] {
@@ -1329,26 +1645,25 @@
 
     .cat-action-chip {
       padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 0.68rem;
+      border-radius: 5px;
+      font-size: 0.66rem;
       font-weight: 700;
-      transition: background-color 0.2s;
     }
 
     .cat-action-chip.add {
-      background-color: var(--primary-soft);
-      color: var(--primary);
+      background-color: var(--primary);
+      color: var(--primary-text);
     }
 
     .cat-action-chip.del {
-      background-color: rgba(220, 38, 38, 0.12);
+      background-color: var(--danger-soft);
       color: var(--danger);
     }
 
     .gallery-slot-primary {
       background-color: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-sm);
       padding: 12px;
       display: flex;
       flex-direction: column;
@@ -1359,7 +1674,7 @@
       position: relative;
       width: 100%;
       height: 150px;
-      border-radius: 10px;
+      border-radius: 8px;
       background-color: var(--bg-subtle);
       border: 1px dashed var(--border-color);
       overflow: hidden;
@@ -1368,7 +1683,8 @@
       justify-content: center;
     }
 
-    .gallery-preview-box img {
+    .gallery-preview-box img,
+    .gallery-preview-mini img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -1383,7 +1699,7 @@
     .gallery-slot-mini {
       background-color: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-sm);
       padding: 10px;
       display: flex;
       flex-direction: column;
@@ -1394,7 +1710,7 @@
       position: relative;
       width: 100%;
       height: 86px;
-      border-radius: 8px;
+      border-radius: 6px;
       background-color: var(--bg-subtle);
       border: 1px dashed var(--border-color);
       overflow: hidden;
@@ -1403,22 +1719,16 @@
       justify-content: center;
     }
 
-    .gallery-preview-mini img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
     .gallery-slot-badge {
       position: absolute;
       top: 6px;
       left: 6px;
       padding: 2px 7px;
-      border-radius: 6px;
-      background-color: rgba(17, 17, 17, 0.72);
+      border-radius: 4px;
+      background-color: rgba(9, 9, 11, 0.78);
       color: #ffffff;
-      font-size: 0.65rem;
-      font-weight: 700;
+      font-size: 0.63rem;
+      font-weight: 600;
     }
 
     .gallery-clear-btn {
@@ -1427,11 +1737,11 @@
       right: 6px;
       width: 24px;
       height: 24px;
-      border-radius: 6px;
-      background-color: rgba(220, 38, 38, 0.9);
+      border-radius: 4px;
+      background-color: rgba(185, 28, 28, 0.9);
       color: #ffffff;
       font-size: 0.7rem;
-      font-weight: 800;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1443,30 +1753,29 @@
       justify-content: center;
       gap: 6px;
       padding: 7px 10px;
-      border-radius: 8px;
+      border-radius: 6px;
       background-color: var(--bg-subtle);
       border: 1px solid var(--border-color);
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      transition: border-color 0.2s, color 0.2s;
+      transition: border-color 0.2s;
     }
 
     .editor-upload-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
+      border-color: var(--border-strong);
     }
 
     /* ---------------------------------------------------------------------
-       2.11. BANNER LGPD E NOTIFICAÇÕES (TOAST)
+       2.13. BANNER LGPD E NOTIFICAÇÕES (TOAST)
        --------------------------------------------------------------------- */
     .lgpd-banner {
       position: fixed;
       bottom: 18px;
       left: 18px;
       right: 18px;
-      max-width: 420px;
+      max-width: 400px;
       z-index: 45;
       background-color: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -1490,9 +1799,9 @@
 
     .toast-item {
       pointer-events: auto;
-      background-color: #121215;
-      color: #f7f4ef;
-      border: 1px solid rgba(212, 175, 55, 0.55);
+      background-color: var(--primary);
+      color: var(--primary-text);
+      border: 1px solid var(--border-color);
       padding: 12px 16px;
       border-radius: var(--radius-md);
       font-size: 0.8rem;
@@ -1501,83 +1810,184 @@
     }
 
     /* ---------------------------------------------------------------------
-       2.12. RESPONSIVIDADE PARA CELULARES E TABLETS
+       2.14. RESPONSIVIDADE (CELULARES E TABLETS)
        --------------------------------------------------------------------- */
-    @media (max-width: 768px) {
-      .nav-link {
-        display: none;
+    @media (max-width: 820px) {
+      .hero-fallback-stage {
+        grid-template-columns: 1fr;
+        min-height: auto;
       }
 
-      .hero-section {
-        padding: 54px 16px 46px;
+      .hero-fallback-left {
+        padding: 32px 20px 20px;
       }
 
-      .hero-decor-frame {
-        top: 12px;
-        bottom: 12px;
-        border-radius: 18px;
+      .hero-fallback-right {
+        height: 250px;
       }
 
-      .hero-trust-strip {
-        border-radius: 18px;
-        gap: 10px 16px;
-        padding: 12px 16px;
+      .hero-fallback-right::before {
+        background: linear-gradient(180deg, #f5f4f0 0%, rgba(245, 244, 240, 0) 36%);
       }
 
       .contact-card {
         grid-template-columns: 1fr;
-        padding: 24px;
+        padding: 26px;
         gap: 24px;
+      }
+
+      .product-detail-grid,
+      .editor-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .announcement-sep {
+        display: none;
+      }
+
+      .nav-link {
+        display: none;
+      }
+
+      .header-inner {
+        height: 70px;
+      }
+
+      .brand-logo-img {
+        height: 46px;
+      }
+
+      .highlights-grid {
+        grid-template-columns: 1fr;
       }
 
       .form-row-2 {
         grid-template-columns: 1fr;
       }
 
-      .product-detail-grid {
-        grid-template-columns: 1fr;
+      .hero-section {
+        padding-top: 18px;
       }
 
-      .editor-grid {
-        grid-template-columns: 1fr;
+      .hero-frame {
+        border-radius: var(--radius-lg);
+      }
+
+      .hero-subbar {
+        padding: 18px 0 22px;
+      }
+
+      .hero-subbar-actions {
+        width: 100%;
+      }
+
+      .hero-subbar-actions .btn {
+        flex: 1;
+      }
+
+      .floating-actions {
+        bottom: 16px;
+        right: 14px;
+      }
+
+      .floating-btn {
+        width: 46px;
+        height: 46px;
+      }
+
+      .floating-checkout-bar {
+        left: 14px;
+        right: 72px;
+        bottom: 16px;
+        transform: none;
+        min-width: 0;
+        max-width: none;
+        padding: 11px 16px;
+        gap: 10px;
+      }
+
+      .floating-checkout-bar:hover {
+        transform: translateY(-1px);
+      }
+
+      .floating-checkout-left {
+        font-size: 0.8rem;
+      }
+
+      .floating-checkout-meta {
+        font-size: 0.72rem;
+      }
+
+      .settings-category-form {
+        flex-direction: column;
+        align-items: stretch;
       }
     }
   </style>
+
+  <!-- Funções síncronas de fallback disponíveis antes das imagens carregarem -->
+  <script>
+    function handleLogoError() {
+      var img = document.getElementById('brand-logo-img');
+      var fallback = document.getElementById('brand-logo-fallback');
+      if (img) img.classList.add('hidden');
+      if (fallback) fallback.classList.remove('hidden');
+    }
+
+    function handleHeroBannerError() {
+      var img = document.getElementById('hero-banner-img');
+      var fallback = document.getElementById('hero-fallback-stage');
+      if (img) img.classList.add('hidden');
+      if (fallback) fallback.classList.remove('hidden');
+    }
+
+    window.handleLogoError = handleLogoError;
+    window.handleHeroBannerError = handleHeroBannerError;
+  </script>
 </head>
 <body>
 
   <!-- ===================================================================== -->
-  <!-- 3. VITRINE PÚBLICA DO CLIENTE (CATÁLOGO DE PERFUMES E CONTATO)        -->
+  <!-- 3. VITRINE PÚBLICA DO CLIENTE                                         -->
   <!-- ===================================================================== -->
   <div id="storefront-view">
 
     <!-- 3.1. Cabeçalho Superior Fixo -->
     <header class="site-header">
       <div class="container header-inner">
-        <!-- Logotipo da CKM Importados -->
-        <a href="#" class="brand-logo">
-          <div class="brand-monogram">
-            <span>CKM</span>
-          </div>
-          <div class="brand-text-stack">
-            <span class="brand-title">CKM Importados</span>
-            <span class="brand-subtitle">Alta Perfumaria</span>
+        <!-- Logo Oficial CKM — Clisse Martins Perfumes -->
+        <a href="#" class="brand-logo" aria-label="CKM Importados — Clisse Martins Perfumes">
+          <img
+            id="brand-logo-img"
+            src="imagens/logo-ckm.jpeg"
+            alt="CKM Clisse Martins Perfumes"
+            class="brand-logo-img"
+            onerror="handleLogoError()"
+          />
+          <!-- Fallback SVG fiel à identidade visual preto e branco -->
+          <div id="brand-logo-fallback" class="brand-logo-fallback hidden">
+            <svg width="150" height="44" viewBox="0 0 240 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <text x="2" y="34" fill="currentColor" font-family="Cinzel, Georgia, serif" font-size="38" font-weight="600" letter-spacing="2">CKM</text>
+              <line x1="2" y1="42" x2="108" y2="42" stroke="currentColor" stroke-width="0.9" opacity="0.35"/>
+              <text x="2" y="57" fill="currentColor" font-family="Cinzel, Georgia, serif" font-size="14" font-weight="600" letter-spacing="3.5">CLISSE MARTINS</text>
+              <text x="2" y="69" fill="currentColor" font-family="Inter, sans-serif" font-size="7.5" font-weight="500" letter-spacing="5" opacity="0.72">PERFUMES</text>
+            </svg>
           </div>
         </a>
 
-        <!-- Links rápidos, Alternância de Tema (Claro/Escuro) e Sacola -->
+        <!-- Navegação limpa e ícones de ação (Tema, Sacola) -->
         <div class="header-actions">
           <a href="#catalogo" class="nav-link">Fragrâncias</a>
           <a href="#contato" class="nav-link">Encomendas</a>
 
           <!-- Botão de Modo Claro / Escuro -->
           <button type="button" onclick="toggleDarkMode()" class="icon-btn" aria-label="Alternar tema claro ou escuro" title="Alternar tema">
-            <!-- Ícone Lua (visível no modo claro) -->
-            <svg id="icon-moon" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg id="icon-moon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
             </svg>
-            <!-- Ícone Sol (visível no modo escuro) -->
-            <svg id="icon-sun" class="hidden" width="17" height="17" fill="none" stroke="#d4af37" stroke-width="2" viewBox="0 0 24 24">
+            <svg id="icon-sun" class="hidden" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="5"></circle>
               <line x1="12" y1="1" x2="12" y2="3"></line>
               <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -1592,7 +2002,7 @@
 
           <!-- Botão da Sacola de Compras -->
           <button type="button" onclick="openCartModal()" class="icon-btn" aria-label="Abrir sacola de compras" title="Sua sacola">
-            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
               <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
               <line x1="3" y1="6" x2="21" y2="6"></line>
               <path d="M16 10a4 4 0 0 1-8 0"></path>
@@ -1603,51 +2013,97 @@
       </div>
     </header>
 
-    <!-- 3.2. Seção Principal de Boas-Vindas (Hero Minimalista com Fotografia Editorial) -->
+    <!-- 3.3. Seção Hero com o Banner Oficial (Nitidez Otimizada) -->
     <section class="hero-section">
-      <!-- Fotografia minimalista de frascos de perfume importado ao fundo -->
-      <img
-        src="https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=1800&q=85"
-        alt=""
-        aria-hidden="true"
-        class="hero-bg-photo"
-        onerror="this.style.display='none'"
-      />
-      <!-- Véu editorial em degradê para contraste nítido e estética minimalista -->
-      <div class="hero-bg-overlay" aria-hidden="true"></div>
-      <!-- Moldura fina em dourado champagne -->
-      <div class="hero-decor-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-frame">
+          <!-- Banner oficial enviado (hero-banner.jpeg) preservando toda a composição -->
+          <img
+            id="hero-banner-img"
+            src="imagens/hero-banner.jpeg"
+            alt="CKM Clisse Martins Perfumes — Coleção Exclusiva: Bleu de Chanel, YSL Libre e Dior Sauvage"
+            class="hero-banner-img"
+            onerror="handleHeroBannerError()"
+          />
 
-      <div class="hero-inner">
-        <span class="hero-pill">
-          <a href="https://www.instagram.com/ckmimportados/" target="_blank" rel="noopener noreferrer">@ckmimportados</a>
-          <span>• Perfumes Importados Originais</span>
-        </span>
-        <h1 class="hero-title">
-          Fragrâncias marcantes que <span class="hero-title-highlight">definem sua presença</span>
-        </h1>
-        <div class="hero-divider" aria-hidden="true">✦</div>
-        <p class="hero-subtitle">
-          Curadoria exclusiva de perfumes importados masculinos, femininos, árabes e de nicho lacrados. Escolha o seu favorito ou encomende sob consulta.
-        </p>
-        <div class="hero-buttons">
-          <a href="#catalogo" class="btn btn-primary">Explorar Catálogo</a>
-          <a href="#contato" class="btn btn-secondary">Encomendar Fragrância</a>
+          <!-- Fallback visual equivalente caso o arquivo hero-banner.jpeg não esteja acessível -->
+          <div id="hero-fallback-stage" class="hero-fallback-stage hidden">
+            <div class="hero-fallback-left">
+              <svg width="260" height="150" viewBox="0 0 280 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <text x="140" y="72" text-anchor="middle" fill="#09090b" font-family="Cinzel, Georgia, serif" font-size="82" font-weight="500" letter-spacing="-2">CKM</text>
+                <text x="140" y="114" text-anchor="middle" fill="#09090b" font-family="Cinzel, Georgia, serif" font-size="25" font-weight="600" letter-spacing="3.5">CLISSE MARTINS</text>
+                <text x="140" y="140" text-anchor="middle" fill="#09090b" font-family="Inter, sans-serif" font-size="13" font-weight="500" letter-spacing="7">PERFUMES</text>
+              </svg>
+              <span class="hero-fallback-caption">Coleção Exclusiva</span>
+              <span class="hero-fallback-sub">Descubra a sua fragrância</span>
+            </div>
+            <div class="hero-fallback-right">
+              <img
+                src="https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=1400&q=90"
+                alt="Perfumes importados selecionados"
+                onerror="this.style.display='none'"
+              />
+            </div>
+          </div>
         </div>
 
-        <div class="hero-trust-strip">
-          <span class="hero-trust-item"><span class="hero-trust-dot">✦</span> 100% Originais &amp; Lacrados</span>
-          <span class="hero-trust-item"><span class="hero-trust-dot">✦</span> Perfumaria Árabe &amp; Designer</span>
-          <span class="hero-trust-item"><span class="hero-trust-dot">✦</span> Envio Rápido &amp; Retirada</span>
+        <!-- Barra de boas-vindas e CTAs discretos abaixo do banner -->
+        <div class="hero-subbar">
+          <div class="hero-subbar-text">
+            <h1 class="hero-subbar-title">Perfumes importados originais com curadoria exclusiva</h1>
+            <p class="hero-subbar-desc">Fragrâncias masculinas, femininas, árabes e de nicho lacradas — pronta entrega e sob encomenda.</p>
+          </div>
+          <div class="hero-subbar-actions">
+            <a href="#catalogo" class="btn btn-primary">Ver Catálogo</a>
+            <a href="#contato" class="btn btn-secondary">Encomendar</a>
+          </div>
+        </div>
+
+        <!-- Destaques comerciais obrigatórios em visual minimalista preto & branco -->
+        <div class="highlights-grid">
+          <div class="highlight-box">
+            <div class="highlight-icon" aria-hidden="true">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                <line x1="19" y1="5" x2="5" y2="19"></line>
+                <circle cx="6.5" cy="6.5" r="2.5"></circle>
+                <circle cx="17.5" cy="17.5" r="2.5"></circle>
+              </svg>
+            </div>
+            <div>
+              <span class="highlight-label">Condição Especial</span>
+              <p class="highlight-title">5% de desconto no pagamento a vista</p>
+              <p class="highlight-note">Aplicado sobre o valor unitário dos perfumes no fechamento do pedido.</p>
+            </div>
+          </div>
+
+          <div class="highlight-box highlight-box-dark">
+            <div class="highlight-icon" aria-hidden="true">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+              </svg>
+            </div>
+            <div>
+              <span class="highlight-label">Vendas no Atacado</span>
+              <p class="highlight-title">Valores diferenciados no atacado a partir de 10 perfumes.</p>
+              <p class="highlight-note">Condições especiais para pedidos em quantidade.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 3.3. Área Principal: Vitrine de Perfumes + Formulário de Encomenda VIP -->
+    <!-- 3.4. Conteúdo Principal: Catálogo + Atendimento / Encomendas -->
     <main class="container main-content">
 
       <!-- SEÇÃO A: CATÁLOGO DE PERFUMES -->
       <section id="catalogo">
+        <div class="section-heading-row">
+          <h2 class="section-title">Catálogo</h2>
+          <span id="catalog-count-label" class="section-count font-mono">0 fragrâncias</span>
+        </div>
+
         <!-- Barra de busca e filtro rápido de pronta entrega -->
         <div class="catalog-controls">
           <div class="search-box">
@@ -1655,54 +2111,52 @@
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-            <input type="text" id="search-input" oninput="filterAndRenderProducts()" placeholder="Buscar perfume, grife ou nota olfativa (ex: Dior, Baunilha)..." class="input-field search-input" />
+            <input type="text" id="search-input" oninput="filterAndRenderProducts()" placeholder="Buscar perfume, marca ou nota olfativa..." class="input-field search-input" />
           </div>
 
           <label class="ready-checkbox-label">
             <input type="checkbox" id="filter-ready-only" onchange="filterAndRenderProducts()" />
-            <span>✦ Só Pronta Entrega</span>
+            <span>Apenas Pronta Entrega</span>
           </label>
         </div>
 
-        <!-- Botões de Categorias (gerados automaticamente pelo JavaScript) -->
+        <!-- Botões de Categorias (gerados pelo JavaScript) -->
         <div id="category-pills" class="category-pills"></div>
 
-        <!-- Grade de Cartões de Perfumes (preenchida pelo JavaScript) -->
+        <!-- Grade de Cartões de Perfumes -->
         <div id="products-grid" class="products-grid"></div>
 
-        <!-- Mensagem exibida quando a busca não encontra nenhum perfume -->
+        <!-- Estado vazio -->
         <div id="products-empty" class="empty-state hidden">
-          <p style="font-family: var(--font-serif); font-size: 1.4rem; font-weight: 700; margin-bottom: 6px;">Nenhuma fragrância encontrada</p>
+          <p style="font-family: var(--font-serif); font-size: 1.45rem; font-weight: 600; margin-bottom: 6px;">Nenhuma fragrância encontrada</p>
           <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 18px;">
-            Trabalhamos com encomendas diretas de importados e árabes. Solicite o perfume desejado abaixo.
+            Também trabalhamos sob encomenda. Solicite o perfume desejado no formulário abaixo.
           </p>
           <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
-            <button type="button" onclick="resetFilters()" class="btn btn-sm btn-subtle">Mostrar Todo Catálogo</button>
+            <button type="button" onclick="resetFilters()" class="btn btn-sm btn-secondary">Ver Todo Catálogo</button>
             <a href="#contato" class="btn btn-sm btn-primary">Encomendar Perfume</a>
           </div>
         </div>
       </section>
 
-      <!-- SEÇÃO B: ATENDIMENTO VIP E ENCOMENDA SOB CONSULTA -->
+      <!-- SEÇÃO B: ATENDIMENTO E ENCOMENDAS -->
       <section id="contato">
         <div class="contact-card">
-          <!-- Coluna Esquerda: Chamada para Contato -->
           <div>
-            <span class="contact-tag font-mono">ATENDIMENTO VIP</span>
-            <h2 class="contact-title">Procura uma fragrância específica ou precisa de consultoria?</h2>
+            <span class="contact-tag font-mono">ENCOMENDAS</span>
+            <h2 class="contact-title">Procura um perfume específico?</h2>
             <p class="contact-text">
-              Não encontrou o perfume desejado na vitrine ou quer ajuda para escolher conforme seu estilo? Envie sua mensagem que retornamos rapidamente pelo WhatsApp.
+              Envie os detalhes da fragrância desejada. Retornamos rapidamente pelo WhatsApp com disponibilidade e atendimento personalizado.
             </p>
           </div>
 
-          <!-- Coluna Direita: Formulário de Contato / Encomenda -->
           <form id="quote-form" onsubmit="submitCustomQuote(event)" class="quote-form">
             <div class="form-row-2">
               <input type="text" id="quote-name" required placeholder="Seu nome *" class="input-field" />
               <input type="tel" id="quote-whatsapp" required placeholder="Seu WhatsApp *" class="input-field" />
             </div>
 
-            <textarea id="quote-notes" rows="3" required placeholder="Informe o nome do perfume, volumetria (50ml, 100ml, 200ml) ou dúvidas sobre notas olfativas... *" class="input-field"></textarea>
+            <textarea id="quote-notes" rows="3" required placeholder="Nome do perfume, volume (50ml, 100ml, etc.) ou detalhes do seu pedido... *" class="input-field"></textarea>
 
             <div class="quote-actions-row">
               <button type="submit" class="btn btn-primary">Enviar Solicitação</button>
@@ -1712,11 +2166,19 @@
       </section>
     </main>
 
-    <!-- 3.4. Rodapé Discreto com Acesso Restrito do Lojista -->
+    <!-- 3.5. Rodapé Minimalista com Instagram e Área do Lojista -->
     <footer class="site-footer">
       <div class="container footer-inner">
-        <span>© CKM Importados • Alta Perfumaria &amp; Fragrâncias Originais</span>
+        <span>© CKM Importados — Clisse Martins Perfumes</span>
         <div class="footer-links">
+          <a href="https://www.instagram.com/ckmimportados/" target="_blank" rel="noopener noreferrer" class="footer-link-btn">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span>@ckmimportados</span>
+          </a>
           <button type="button" onclick="openPrivacyModal()" class="footer-link-btn">Privacidade</button>
           <button type="button" onclick="handleAdminAccess()" class="footer-link-btn">
             <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1729,16 +2191,37 @@
       </div>
     </footer>
 
-    <!-- 3.5. Botão Flutuante Único do WhatsApp (SVG vetorial embutido) -->
-    <button type="button" onclick="openDirectWhatsApp('Olá! Vim pelo catálogo da CKM Importados e gostaria de atendimento.')" class="floating-whatsapp" aria-label="Falar no WhatsApp">
-      <svg width="26" height="26" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.625.846 5.059 2.284 7.034l-1.496 5.466 5.605-1.47c1.908 1.258 4.19 1.99 6.638 1.99 6.627 0 12-5.373 12-12s-5.373-12-12-12z"/>
-      </svg>
+    <!-- 3.6. Botão Inferior Flutuante de Finalizar Compra (visível quando há itens na sacola) -->
+    <button
+      type="button"
+      id="floating-checkout-bar"
+      onclick="openCartModal()"
+      class="floating-checkout-bar hidden animate-fade-up"
+      aria-label="Finalizar compra"
+    >
+      <span class="floating-checkout-left">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span>Finalizar Compra</span>
+      </span>
+      <span id="floating-checkout-meta" class="floating-checkout-meta font-mono">0 itens • R$ 0,00</span>
     </button>
+
+    <!-- 3.7. Botão Flutuante Único do WhatsApp -->
+    <div class="floating-actions">
+      <button type="button" onclick="openDirectWhatsApp('Olá! Vim pelo catálogo da CKM Importados (Clisse Martins Perfumes) e gostaria de atendimento.')" class="floating-btn floating-whatsapp" aria-label="Falar no WhatsApp" title="WhatsApp">
+        <svg width="23" height="23" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.625.846 5.059 2.284 7.034l-1.496 5.466 5.605-1.47c1.908 1.258 4.19 1.99 6.638 1.99 6.627 0 12-5.373 12-12s-5.373-12-12-12z"/>
+        </svg>
+      </button>
+    </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 4. PAINEL ADMINISTRATIVO DO DONO (OCULTO DOS CLIENTES ATÉ O LOGIN)    -->
+  <!-- 4. PAINEL ADMINISTRATIVO DO LOJISTA (INTACTO + BARRA DE PESQUISA)     -->
   <!-- ===================================================================== -->
   <section id="view-admin" class="admin-portal hidden animate-fade-up">
 
@@ -1746,10 +2229,10 @@
     <div class="admin-header-card">
       <div>
         <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px;">
-          <span class="admin-badge font-mono" style="margin-bottom: 0;">PAINEL DO LOJISTA</span>
-          <span id="db-sync-badge" class="admin-badge font-mono" style="margin-bottom: 0;">⏳ Conectando banco...</span>
+          <span class="admin-badge font-mono">PAINEL DO LOJISTA</span>
+          <span id="db-sync-badge" class="admin-badge font-mono">Conectando banco...</span>
         </div>
-        <h2 style="font-family: var(--font-serif); font-size: 1.65rem; font-weight: 700;">Gestão da Loja • CKM Importados</h2>
+        <h2 style="font-family: var(--font-serif); font-size: 1.7rem; font-weight: 600;">Gestão da Loja • CKM Importados</h2>
         <p style="font-size: 0.8rem; color: var(--text-muted);">
           Área restrita para gerenciar fragrâncias, pedidos da sacola e encomendas de clientes.
         </p>
@@ -1764,26 +2247,55 @@
     <!-- 4.2. Abas de Navegação Interna do Painel -->
     <div class="admin-tabs">
       <button type="button" onclick="switchAdminSubTab('products')" id="admin-sub-btn-products" class="admin-tab-btn active">
-        ✨ Perfumes (<span id="admin-prod-count">0</span>)
+        Perfumes (<span id="admin-prod-count">0</span>)
       </button>
       <button type="button" onclick="switchAdminSubTab('inbox')" id="admin-sub-btn-inbox" class="admin-tab-btn">
-        📥 Pedidos &amp; Encomendas (<span id="admin-inbox-count">0</span>)
+        Pedidos &amp; Encomendas (<span id="admin-inbox-count">0</span>)
       </button>
       <button type="button" onclick="switchAdminSubTab('settings')" id="admin-sub-btn-settings" class="admin-tab-btn">
-        ⚙️ Configurações da Loja
+        Configurações da Loja
       </button>
     </div>
 
-    <!-- 4.3. GERENCIAMENTO DE PERFUMES (EDITAR / ADICIONAR / EXCLUIR) -->
+    <!-- 4.3. GERENCIAMENTO DE PERFUMES (COM NOVA BARRA DE PESQUISA) -->
     <div id="admin-sub-products">
       <div class="panel-box">
         <div class="panel-box-header">
           <div>
             <h3 style="font-size: 1rem; font-weight: 700;">Catálogo de Fragrâncias</h3>
-            <p style="font-size: 0.78rem; color: var(--text-muted);">Adicione ou edite perfumes com upload de fotos do celular ou URL.</p>
+            <p style="font-size: 0.78rem; color: var(--text-muted);">Pesquise pelo nome para editar rapidamente ou cadastre novos perfumes.</p>
           </div>
           <button type="button" onclick="openProductEditorModal()" class="btn btn-sm btn-primary">+ Nova Fragrância</button>
         </div>
+
+        <!-- Barra de pesquisa exclusiva para o lojista encontrar e editar produtos -->
+        <div class="admin-search-bar">
+          <div class="admin-search-wrap">
+            <svg class="search-icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="text"
+              id="admin-search-input"
+              oninput="renderAdminProductsList()"
+              placeholder="Pesquisar perfume cadastrado pelo nome..."
+              aria-label="Pesquisar perfume cadastrado pelo nome"
+              class="input-field search-input"
+              style="padding-right: 38px;"
+            />
+            <button
+              type="button"
+              id="admin-search-clear-btn"
+              onclick="clearAdminProductSearch()"
+              class="admin-search-clear hidden"
+              aria-label="Limpar pesquisa"
+              title="Limpar pesquisa"
+            >✕</button>
+          </div>
+          <span id="admin-search-meta" class="font-mono" style="font-size: 0.74rem; color: var(--text-soft);"></span>
+        </div>
+
         <div id="admin-products-list"></div>
       </div>
     </div>
@@ -1791,7 +2303,7 @@
     <!-- 4.4. CAIXA DE ENTRADA DE PEDIDOS E MENSAGENS -->
     <div id="admin-sub-inbox" class="hidden">
       <div class="panel-box">
-        <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 16px;">📥 Pedidos &amp; Encomendas de Clientes</h3>
+        <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 16px;">Pedidos &amp; Encomendas de Clientes</h3>
         <div id="admin-orders-quotes-list" class="inbox-grid"></div>
       </div>
     </div>
@@ -1799,7 +2311,7 @@
     <!-- 4.5. CONFIGURAÇÕES DA LOJA E ALTERAÇÃO DE SENHA -->
     <div id="admin-sub-settings" class="hidden" style="max-width: 600px; display: flex; flex-direction: column; gap: 16px;">
       <form onsubmit="saveStoreSettings(event)" class="panel-box" style="display: flex; flex-direction: column; gap: 14px;">
-        <h3 style="font-size: 1rem; font-weight: 700;">⚙️ Configurações da Loja</h3>
+        <h3 style="font-size: 1rem; font-weight: 700;">Configurações da Loja</h3>
 
         <div>
           <label for="cfg-whatsapp" style="display: block; font-size: 0.78rem; font-weight: 600; margin-bottom: 4px;">WhatsApp Comercial (DDI + DDD + Número)</label>
@@ -1809,12 +2321,60 @@
           </p>
         </div>
 
+        <div style="border-top: 1px solid var(--border-color); padding-top: 14px; display: flex; flex-direction: column; gap: 12px;">
+          <div>
+            <h4 style="font-size: 0.86rem; font-weight: 700;">Dados de Pagamento Pix</h4>
+            <p style="font-size: 0.7rem; color: var(--text-muted); margin-top: 2px;">
+              Essas informações aparecem no modal de pagamento Pix quando o cliente clica em Finalizar Compra.
+            </p>
+          </div>
+
+          <div>
+            <label for="cfg-pix-key" style="display: block; font-size: 0.78rem; font-weight: 600; margin-bottom: 4px;">Chave Pix</label>
+            <input type="text" id="cfg-pix-key" placeholder="CPF, CNPJ, e-mail, celular ou chave aleatória" class="input-field font-mono" />
+          </div>
+
+          <div class="form-row-2">
+            <div>
+              <label for="cfg-pix-name" style="display: block; font-size: 0.78rem; font-weight: 600; margin-bottom: 4px;">Nome do Favorecido</label>
+              <input type="text" id="cfg-pix-name" placeholder="Ex.: Clisse Martins" class="input-field" />
+            </div>
+            <div>
+              <label for="cfg-pix-bank" style="display: block; font-size: 0.78rem; font-weight: 600; margin-bottom: 4px;">Banco / Instituição</label>
+              <input type="text" id="cfg-pix-bank" placeholder="Ex.: Nubank, Inter, Itaú..." class="input-field" />
+            </div>
+          </div>
+        </div>
+
         <button type="submit" class="btn btn-primary w-full">Salvar Configurações</button>
       </form>
 
+      <!-- Seção separada para criar e excluir categorias dos produtos -->
+      <div class="panel-box" style="display: flex; flex-direction: column; gap: 14px;">
+        <div>
+          <h3 style="font-size: 1rem; font-weight: 700;">Gerenciar Categorias</h3>
+          <p style="font-size: 0.76rem; color: var(--text-muted); margin-top: 4px;">
+            Crie novas categorias ou exclua categorias existentes dos produtos do catálogo.
+          </p>
+        </div>
+
+        <form onsubmit="createCategoryFromSettings(event)" class="settings-category-form">
+          <input
+            type="text"
+            id="settings-new-category-input"
+            required
+            placeholder="Nome da nova categoria (ex.: Decants, Kits)..."
+            class="input-field"
+          />
+          <button type="submit" class="btn btn-sm btn-primary" style="white-space: nowrap;">+ Criar Categoria</button>
+        </form>
+
+        <div id="settings-categories-list" class="settings-categories-list"></div>
+      </div>
+
       <form onsubmit="changeAdminPassword(event)" class="panel-box" style="display: flex; flex-direction: column; gap: 14px;" autocomplete="off">
         <div>
-          <h3 style="font-size: 1rem; font-weight: 700;">🔐 Alterar senha de acesso</h3>
+          <h3 style="font-size: 1rem; font-weight: 700;">Alterar senha de acesso</h3>
           <p style="font-size: 0.76rem; color: var(--text-muted); margin-top: 5px;">
             Atualize sua senha de acesso ao Painel do Lojista. Para sua segurança, informe primeiro a senha atual.
           </p>
@@ -1856,18 +2416,66 @@
   <div id="cart-modal" class="modal-backdrop hidden">
     <div class="modal-card animate-fade-up">
       <div class="modal-header">
-        <h3 style="font-family: var(--font-serif); font-size: 1.25rem; font-weight: 700;">🛍️ Sua Sacola CKM Importados</h3>
+        <h3 style="font-family: var(--font-serif); font-size: 1.35rem; font-weight: 600;">Sua Sacola — CKM</h3>
         <button type="button" onclick="closeModal('cart-modal')" class="icon-btn" style="width: 32px; height: 32px;">✕</button>
       </div>
 
       <div id="cart-items-container" class="modal-body"></div>
 
       <div id="cart-footer" class="modal-footer">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-          <span style="font-size: 0.85rem; color: var(--text-muted);">Total do Pedido:</span>
-          <span id="cart-total-price" class="font-mono" style="font-size: 1.2rem; font-weight: 800; color: var(--primary);">R$ 0,00</span>
+        <div id="cart-wholesale-note" class="cart-promo-note hidden"></div>
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px;">
+          <span style="font-size: 0.84rem; color: var(--text-muted);">Total do Pedido:</span>
+          <span id="cart-total-price" class="font-mono" style="font-size: 1.18rem; font-weight: 700;">R$ 0,00</span>
         </div>
-        <button type="button" onclick="checkoutViaWhatsApp()" class="btn btn-sm btn-success w-full">📲 Finalizar Pedido no WhatsApp</button>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+          <span style="font-size: 0.74rem; color: var(--text-soft);">Pagamento a vista (5% de desconto):</span>
+          <span id="cart-cash-price" class="font-mono" style="font-size: 0.84rem; font-weight: 700;">R$ 0,00</span>
+        </div>
+        <div class="cart-actions-stack">
+          <button type="button" onclick="openPixCheckoutModal()" class="btn btn-sm btn-primary w-full">Pagar com Pix (Copiar Chave)</button>
+          <button type="button" onclick="checkoutViaWhatsApp()" class="btn btn-sm btn-secondary w-full">Finalizar Pedido no WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5.2b. Modal: Pagamento via Pix & Envio de Comprovante no WhatsApp -->
+  <div id="pix-checkout-modal" class="modal-backdrop hidden">
+    <div class="modal-card animate-fade-up">
+      <div class="modal-header">
+        <h3 style="font-family: var(--font-serif); font-size: 1.32rem; font-weight: 600;">Pagamento via Pix</h3>
+        <button type="button" onclick="closeModal('pix-checkout-modal')" class="icon-btn" style="width: 32px; height: 32px;">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="pix-summary-box">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; font-size: 0.8rem; color: var(--text-muted);">
+            <span id="pix-order-count">0 item(ns) na sacola</span>
+            <span id="pix-order-total" class="font-mono">R$ 0,00</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; padding-top: 6px; border-top: 1px solid var(--border-color);">
+            <span style="font-size: 0.84rem; font-weight: 600;">Valor à vista (5% off):</span>
+            <span id="pix-amount-cash" class="font-mono" style="font-size: 1.24rem; font-weight: 700;">R$ 0,00</span>
+          </div>
+          <div id="pix-wholesale-note" class="cart-promo-note hidden" style="margin-top: 4px;"></div>
+        </div>
+
+        <div class="pix-key-box">
+          <span style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-soft);">Chave Pix da Loja</span>
+          <div id="pix-key-value" class="pix-key-value font-mono">Nenhuma chave Pix cadastrada ainda.</div>
+          <p id="pix-holder-info" class="pix-holder-info hidden"></p>
+          <button type="button" id="copy-pix-btn" onclick="copyPixKey()" class="btn btn-sm btn-secondary w-full">Copiar Chave Pix</button>
+        </div>
+
+        <p style="font-size: 0.76rem; color: var(--text-muted); line-height: 1.45; margin-bottom: 16px;">
+          Após concluir o pagamento no aplicativo do seu banco, clique em <strong>Já paguei, enviar comprovante</strong>. Seu pedido completo será direcionado ao WhatsApp do lojista para você anexar o comprovante.
+        </p>
+
+        <div class="cart-actions-stack">
+          <button type="button" onclick="confirmPixPaymentAndSendWhatsApp()" class="btn btn-sm btn-primary w-full">Já paguei, enviar comprovante</button>
+          <button type="button" onclick="closeModal('pix-checkout-modal'); openCartModal();" class="btn btn-sm btn-subtle w-full">Voltar para a sacola</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1876,11 +2484,11 @@
   <div id="admin-login-modal" class="modal-backdrop hidden">
     <div class="modal-card modal-card-sm animate-fade-up">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-        <span class="hero-pill font-mono" style="margin: 0;">ÁREA RESTRITA</span>
+        <span class="modal-pill font-mono">ÁREA RESTRITA</span>
         <button type="button" onclick="closeModal('admin-login-modal')" class="icon-btn" style="width: 30px; height: 30px;">✕</button>
       </div>
 
-      <h3 style="font-family: var(--font-serif); font-size: 1.35rem; font-weight: 700; margin-bottom: 4px;">Acesso do Lojista • CKM Importados</h3>
+      <h3 style="font-family: var(--font-serif); font-size: 1.45rem; font-weight: 600; margin-bottom: 4px;">Acesso do Lojista • CKM Importados</h3>
       <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 18px;">
         Entre para gerenciar perfumes, pedidos e configurações da loja.
       </p>
@@ -1895,8 +2503,8 @@
           <input type="password" id="login-password" required value="123456" placeholder="••••••" autocomplete="current-password" class="input-field" />
         </div>
 
-        <p style="font-size: 0.72rem; color: var(--text-muted); background-color: var(--bg-subtle); padding: 8px 10px; border-radius: 8px;">
-          💡 <strong>Modo Demonstração:</strong> E-mail <code class="font-mono">admin@ckmimportados.com</code> | Senha <code class="font-mono">123456</code>
+        <p style="font-size: 0.72rem; color: var(--text-muted); background-color: var(--bg-subtle); padding: 9px 10px; border-radius: 8px;">
+          <strong>Modo Demonstração:</strong> E-mail <code class="font-mono">admin@ckmimportados.com</code> | Senha <code class="font-mono">123456</code>
         </p>
 
         <p id="login-error-msg" class="hidden" style="font-size: 0.76rem; color: var(--danger); font-weight: 600;"></p>
@@ -1905,12 +2513,12 @@
     </div>
   </div>
 
-  <!-- 5.4. Modal: Cadastro e Edição de Perfumes (Design Moderno em 2 Colunas) -->
+  <!-- 5.4. Modal: Cadastro e Edição de Perfumes (2 Colunas) -->
   <div id="product-editor-modal" class="modal-backdrop hidden">
     <div class="modal-card modal-card-xl animate-fade-up">
       <div class="modal-header">
         <div>
-          <h3 id="editor-modal-title" style="font-family: var(--font-serif); font-size: 1.3rem; font-weight: 700;">Cadastrar Novo Perfume</h3>
+          <h3 id="editor-modal-title" style="font-family: var(--font-serif); font-size: 1.4rem; font-weight: 600;">Cadastrar Novo Perfume</h3>
           <p style="font-size: 0.74rem; color: var(--text-muted); margin-top: 2px;">Preencha os detalhes da fragrância e adicione até 3 fotos.</p>
         </div>
         <button type="button" onclick="closeModal('product-editor-modal')" class="icon-btn" style="width: 34px; height: 34px;">✕</button>
@@ -1923,13 +2531,13 @@
           <!-- Coluna Esquerda: Informações da Fragrância -->
           <div class="editor-section-card">
             <div class="editor-section-title">
-              <span>✨ Informações da Fragrância</span>
-              <span class="font-mono" style="font-size: 0.68rem; color: var(--primary);">DADOS</span>
+              <span>Informações da Fragrância</span>
+              <span class="font-mono" style="font-size: 0.66rem; color: var(--text-soft);">DADOS</span>
             </div>
 
             <div>
               <label for="edit-prod-name" class="editor-field-label">Nome do Perfume / Grife *</label>
-              <input type="text" id="edit-prod-name" required placeholder="Ex: Dior Sauvage Eau de Parfum" class="input-field" />
+              <input type="text" id="edit-prod-name" required placeholder="Ex: Bleu de Chanel Eau de Parfum" class="input-field" />
             </div>
 
             <div class="form-row-2">
@@ -1948,7 +2556,6 @@
                   <option value="Nicho & Compartilháveis">Nicho &amp; Compartilháveis</option>
                   <option value="Body Splash & Kits">Body Splash &amp; Kits</option>
                 </select>
-                <!-- Campo rápido para criar nova categoria -->
                 <div id="new-category-box" class="hidden" style="display: flex; gap: 6px; margin-top: 8px;">
                   <input type="text" id="new-category-input" placeholder="Nome da categoria..." class="input-field" style="padding: 8px 10px; font-size: 0.76rem;" />
                   <button type="button" onclick="createNewCategory()" class="btn btn-sm btn-primary" style="padding: 8px 12px; font-size: 0.74rem;">Criar</button>
@@ -1982,7 +2589,7 @@
 
             <label class="ready-toggle-card">
               <div>
-                <span style="display: block; font-size: 0.8rem; font-weight: 700;">✦ Pronta Entrega</span>
+                <span style="display: block; font-size: 0.8rem; font-weight: 700;">Pronta Entrega</span>
                 <span style="display: block; font-size: 0.7rem; color: var(--text-muted);">Desmarque se o perfume for trazido apenas sob encomenda.</span>
               </div>
               <input type="checkbox" id="edit-prod-ready" checked />
@@ -1992,51 +2599,49 @@
           <!-- Coluna Direita: Galeria de Imagens (Até 3 Fotos) -->
           <div class="editor-section-card">
             <div class="editor-section-title">
-              <span>📸 Fotos do Perfume</span>
-              <span class="font-mono" style="font-size: 0.68rem; color: var(--primary);">ATÉ 3 FOTOS</span>
+              <span>Fotos do Perfume</span>
+              <span class="font-mono" style="font-size: 0.66rem; color: var(--text-soft);">ATÉ 3 FOTOS</span>
             </div>
 
-            <!-- Slot 1 (Principal em Destaque) -->
+            <!-- Slot 1 (Principal) -->
             <div class="gallery-slot-primary">
               <div class="gallery-preview-box">
                 <span class="gallery-slot-badge">Foto 1 • Principal</span>
                 <button type="button" onclick="clearProductImageSlot(0)" class="gallery-clear-btn" title="Remover foto 1">✕</button>
-                <img id="edit-prod-preview-0" src="https://placehold.co/400x500/f3efe8/b8903d?text=Foto+1" alt="Foto 1" />
+                <img id="edit-prod-preview-0" src="https://placehold.co/400x500/f4f4f5/09090b?text=Foto+1" alt="Foto 1" />
               </div>
               <div style="display: flex; gap: 6px; align-items: center;">
                 <label for="edit-prod-file-0" class="editor-upload-btn">
-                  <span>📁 Enviar Foto</span>
+                  <span>Enviar Foto</span>
                   <input type="file" id="edit-prod-file-0" accept="image/*" onchange="handleProductImageUpload(event, 0)" class="hidden" />
                 </label>
                 <input type="url" id="edit-prod-url-0" oninput="handleProductImageUrlInput(event, 0)" placeholder="Ou cole a URL (https://...)" class="input-field" style="padding: 7px 10px; font-size: 0.74rem;" />
               </div>
             </div>
 
-            <!-- Slots 2 e 3 (Lado a Lado) -->
+            <!-- Slots 2 e 3 -->
             <div class="gallery-secondary-grid">
-              <!-- Slot 2 -->
               <div class="gallery-slot-mini">
                 <div class="gallery-preview-mini">
                   <span class="gallery-slot-badge">Foto 2</span>
                   <button type="button" onclick="clearProductImageSlot(1)" class="gallery-clear-btn" title="Remover foto 2">✕</button>
-                  <img id="edit-prod-preview-1" src="https://placehold.co/400x500/f3efe8/b8903d?text=Foto+2" alt="Foto 2" />
+                  <img id="edit-prod-preview-1" src="https://placehold.co/400x500/f4f4f5/09090b?text=Foto+2" alt="Foto 2" />
                 </div>
                 <label for="edit-prod-file-1" class="editor-upload-btn w-full">
-                  <span>📁 Foto 2</span>
+                  <span>Foto 2</span>
                   <input type="file" id="edit-prod-file-1" accept="image/*" onchange="handleProductImageUpload(event, 1)" class="hidden" />
                 </label>
                 <input type="url" id="edit-prod-url-1" oninput="handleProductImageUrlInput(event, 1)" placeholder="Ou URL..." class="input-field" style="padding: 6px 8px; font-size: 0.7rem;" />
               </div>
 
-              <!-- Slot 3 -->
               <div class="gallery-slot-mini">
                 <div class="gallery-preview-mini">
                   <span class="gallery-slot-badge">Foto 3</span>
                   <button type="button" onclick="clearProductImageSlot(2)" class="gallery-clear-btn" title="Remover foto 3">✕</button>
-                  <img id="edit-prod-preview-2" src="https://placehold.co/400x500/f3efe8/b8903d?text=Foto+3" alt="Foto 3" />
+                  <img id="edit-prod-preview-2" src="https://placehold.co/400x500/f4f4f5/09090b?text=Foto+3" alt="Foto 3" />
                 </div>
                 <label for="edit-prod-file-2" class="editor-upload-btn w-full">
-                  <span>📁 Foto 3</span>
+                  <span>Foto 3</span>
                   <input type="file" id="edit-prod-file-2" accept="image/*" onchange="handleProductImageUpload(event, 2)" class="hidden" />
                 </label>
                 <input type="url" id="edit-prod-url-2" oninput="handleProductImageUrlInput(event, 2)" placeholder="Ou URL..." class="input-field" style="padding: 6px 8px; font-size: 0.7rem;" />
@@ -2051,7 +2656,7 @@
 
         <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: 10px; position: sticky; bottom: 0; z-index: 5;">
           <button type="button" onclick="closeModal('product-editor-modal')" class="btn btn-sm btn-secondary">Cancelar</button>
-          <button type="submit" class="btn btn-sm btn-primary">💾 Salvar Perfume</button>
+          <button type="submit" class="btn btn-sm btn-primary">Salvar Perfume</button>
         </div>
       </form>
     </div>
@@ -2073,7 +2678,7 @@
   <div id="privacy-modal" class="modal-backdrop hidden">
     <div class="modal-card modal-card-sm" style="max-width: 480px;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-        <h3 style="font-size: 1rem; font-weight: 800;">🔒 Privacidade &amp; LGPD</h3>
+        <h3 style="font-size: 1rem; font-weight: 700;">Privacidade &amp; LGPD</h3>
         <button type="button" onclick="closeModal('privacy-modal')" class="icon-btn" style="width: 30px; height: 30px;">✕</button>
       </div>
       <div style="font-size: 0.8rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px;">
@@ -2085,19 +2690,18 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 6. BANNER DE CONSENTIMENTO LGPD E NOTIFICAÇÕES TOAST                  -->
+  <!-- 6. BANNER LGPD E NOTIFICAÇÕES TOAST                                   -->
   <!-- ===================================================================== -->
   <div id="lgpd-banner" class="lgpd-banner">
     <p style="font-size: 0.76rem; color: var(--text-muted); margin-bottom: 12px;">
-      🍪 Utilizamos recursos essenciais de armazenamento para o funcionamento do catálogo. Consulte nossa política de privacidade para saber mais.
+      Utilizamos recursos essenciais de armazenamento para o funcionamento do catálogo. Consulte nossa política de privacidade para saber mais.
     </p>
     <div style="display: flex; gap: 8px;">
       <button type="button" onclick="acceptLgpd()" class="btn btn-sm btn-primary">Aceitar</button>
-      <button type="button" onclick="openPrivacyModal()" class="btn btn-sm btn-subtle">Saiba mais</button>
+      <button type="button" onclick="openPrivacyModal()" class="btn btn-sm btn-secondary">Saiba mais</button>
     </div>
   </div>
 
-  <!-- Container onde aparecem os avisos rápidos no canto superior direito -->
   <div id="toast-container" class="toast-container"></div>
 
   <!-- ===================================================================== -->
@@ -2105,7 +2709,7 @@
   <!-- ===================================================================== -->
   <script type="module">
     /* =========================================================================
-       7.0. IMPORTAÇÃO E CONEXÃO COM O BANCO DE DADOS EM NUVEM
+       7.0. IMPORTAÇÃO E CONEXÃO COM O BANCO DE DADOS EM NUVEM (MANTIDO INTACTO)
        ========================================================================= */
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import {
@@ -2145,6 +2749,10 @@
     const DEMO_ADMIN_EMAIL = 'admin@ckmimportados.com';
     const DEMO_ADMIN_PASSWORD = '123456';
 
+    // Percentual de desconto à vista e mínimo para atacado
+    const CASH_DISCOUNT_RATE = 0.05;
+    const WHOLESALE_MIN_QTY = 10;
+
     function isAdminUser(user) {
       return Boolean(user && !user.isAnonymous && user.uid === ADMIN_UID);
     }
@@ -2157,7 +2765,7 @@
     let isProductsCollectionEmpty = false;
     let inboxUnsubscribe = null;
 
-    const LOCAL_STORE_KEY = 'ckm_importados_store_v1';
+    const LOCAL_STORE_KEY = 'ckm_clisse_martins_store_v2';
 
     function saveLocalStoreSnapshot() {
       try {
@@ -2208,20 +2816,46 @@
       if (!badge) return;
       badge.textContent = text;
       if (isOnline) {
-        badge.style.backgroundColor = 'rgba(31, 143, 78, 0.14)';
-        badge.style.color = 'var(--success)';
+        badge.style.backgroundColor = 'var(--primary)';
+        badge.style.color = 'var(--primary-text)';
+        badge.style.borderColor = 'var(--primary)';
       } else {
-        badge.style.backgroundColor = 'rgba(217, 119, 6, 0.14)';
-        badge.style.color = 'var(--warning)';
+        badge.style.backgroundColor = 'var(--bg-subtle)';
+        badge.style.color = 'var(--text-muted)';
+        badge.style.borderColor = 'var(--border-color)';
       }
     }
 
     /* =========================================================================
-       7.1. ESTADO GLOBAL E CATÁLOGO INICIAL DA CKM IMPORTADOS
+       7.1. CATÁLOGO INICIAL (REFERÊNCIA DO BANNER HERO + @ckmimportados)
        ========================================================================= */
     const defaultProductsSeed = [
       {
-        id: 'perf-1',
+        id: 'perf-bleu-chanel',
+        name: 'Bleu de Chanel Eau de Parfum',
+        category: 'Masculinos',
+        price: 899.90,
+        material: 'Eau de Parfum (EDP)',
+        specs: '100ml • Raspas de Limão, Cedro & Sândalo',
+        readyToShip: true,
+        image: 'https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=800&q=85',
+        description: 'Um aromático-amadeirado atemporal de frescor elegante e rastro profundo de sândalo da Nova Caledônia. Destaque da coleção Clisse Martins.',
+        createdAt: 1700000006
+      },
+      {
+        id: 'perf-ysl-libre',
+        name: 'Yves Saint Laurent Libre EDP',
+        category: 'Femininos',
+        price: 769.90,
+        material: 'Eau de Parfum (EDP)',
+        specs: '90ml • Lavanda Francesa, Flor de Laranjeira & Baunilha',
+        readyToShip: true,
+        image: 'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=85',
+        description: 'Sofisticado e marcante, equilibra a tensão floral da lavanda com a feminilidade luminosa da flor de laranjeira do Marrocos e baunilha cremosa.',
+        createdAt: 1700000005
+      },
+      {
+        id: 'perf-dior-sauvage',
         name: 'Dior Sauvage Eau de Parfum',
         category: 'Masculinos',
         price: 789.90,
@@ -2229,23 +2863,11 @@
         specs: '100ml • Bergamota, Pimenta Sichuan & Baunilha',
         readyToShip: true,
         image: 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=85',
-        description: 'Fresco, magnético e intensamente amadeirado. A bergamota da Calábria encontra notas envolventes de ambroxan e baunilha absoluta da Papua-Nova Guiné.',
-        createdAt: 1700000006
+        description: 'Fresco, magnético e intensamente amadeirado. A bergamota da Calábria encontra notas envolventes de ambroxan e baunilha absoluta.',
+        createdAt: 1700000004
       },
       {
-        id: 'perf-2',
-        name: 'Carolina Herrera Good Girl EDP',
-        category: 'Femininos',
-        price: 689.90,
-        material: 'Eau de Parfum (EDP)',
-        specs: '80ml • Jasmim Sambac, Cacau & Fava Tonka',
-        readyToShip: true,
-        image: 'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=85',
-        description: 'Sensual e sofisticado, combina a luminosidade da tuberosa e do jasmim árabe com o calor viciante da fava tonka torrada e do cacau.',
-        createdAt: 1700000005
-      },
-      {
-        id: 'perf-3',
+        id: 'perf-lattafa-khamrah',
         name: 'Lattafa Khamrah Eau de Parfum',
         category: 'Perfumes Árabes',
         price: 349.90,
@@ -2254,22 +2876,10 @@
         readyToShip: true,
         image: 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=85',
         description: 'Sucesso absoluto da perfumaria árabe. Especiado quente e licoroso com projeção marcante e fixação prolongada na pele.',
-        createdAt: 1700000004
-      },
-      {
-        id: 'perf-4',
-        name: 'Bleu de Chanel Parfum',
-        category: 'Masculinos',
-        price: 949.90,
-        material: 'Parfum',
-        specs: '100ml • Raspas de Limão, Cedro & Sândalo',
-        readyToShip: true,
-        image: 'https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=800&q=85',
-        description: 'A expressão mais intensa e refinada de Bleu de Chanel. Um aromático-amadeirado elegante com rastro profundo de sândalo da Nova Caledônia.',
         createdAt: 1700000003
       },
       {
-        id: 'perf-5',
+        id: 'perf-la-vie-est-belle',
         name: 'Lancôme La Vie Est Belle EDP',
         category: 'Femininos',
         price: 649.90,
@@ -2277,12 +2887,12 @@
         specs: '100ml • Íris Pallida, Patchouli & Baunilha',
         readyToShip: true,
         image: 'https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=800&q=85',
-        description: 'Um buquê floral gourmand atemporal construído em torno da nobre Íris Pallida, iluminado pela flor de laranjeira e dulçor elegante.',
+        description: 'Buquê floral gourmand construído em torno da nobre Íris Pallida, iluminado pela flor de laranjeira e dulçor elegante.',
         createdAt: 1700000002
       },
       {
-        id: 'perf-6',
-        name: 'Maison Francis Kurkdjian Baccarat Rouge 540',
+        id: 'perf-baccarat-540',
+        name: 'Baccarat Rouge 540 Extrait',
         category: 'Nicho & Compartilháveis',
         price: 2190.00,
         material: 'Extrait de Parfum',
@@ -2305,12 +2915,27 @@
       detailGalleryIndex: 0,
 
       settings: {
-        whatsapp: '5522999999999'
+        whatsapp: '5522999999999',
+        pixKey: '',
+        pixName: '',
+        pixBank: ''
       },
 
       products: [...defaultProductsSeed],
       inboxItems: []
     };
+
+    /* Utilitário de formatação monetária BRL */
+    function formatBRL(value) {
+      return Number(value || 0).toLocaleString('pt-BR', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function getCashPrice(value) {
+      return Number(value || 0) * (1 - CASH_DISCOUNT_RATE);
+    }
 
     /* =========================================================================
        7.2. COMPRESSÃO E REDIMENSIONAMENTO DE FOTOS DE SMARTPHONE (CANVAS)
@@ -2420,7 +3045,7 @@
 
     async function initCloudDatabase() {
       if (!firebaseConfig) {
-        updateDbStatusBadge('🟡 Modo Local (Sem Config)', false);
+        updateDbStatusBadge('Modo Local', false);
         return;
       }
 
@@ -2450,12 +3075,12 @@
         }
 
         if (!currentUser) {
-          updateDbStatusBadge('🟡 Modo Demonstração (Local)', false);
+          updateDbStatusBadge('Modo Local (Demo)', false);
           return;
         }
 
         appState.isAdminAuthenticated = isAdminUser(currentUser);
-        updateDbStatusBadge('🟢 Banco Sincronizado', true);
+        updateDbStatusBadge('Banco Sincronizado', true);
 
         onSnapshot(
           getPublicCollection('products'),
@@ -2476,6 +3101,7 @@
             syncCategoriesFromProducts();
             renderCategoryPills();
             populateCategorySelect();
+            renderSettingsCategoriesList();
             filterAndRenderProducts();
             renderAdminProductsList();
           },
@@ -2498,6 +3124,7 @@
                 appState.categories = data.categories.slice();
                 renderCategoryPills();
                 populateCategorySelect();
+                renderSettingsCategoriesList();
               }
             }
           },
@@ -2507,12 +3134,12 @@
         );
       } catch (err) {
         console.warn('Operando em modo demonstração local:', err);
-        updateDbStatusBadge('🟡 Modo Demonstração (Local)', false);
+        updateDbStatusBadge('Modo Local (Demo)', false);
       }
     }
 
     /* =========================================================================
-       7.4. CONTROLE DE TEMA (MODO CLARO MARFIM & MODO ESCURO OBSIDIANA)
+       7.4. CONTROLE DE TEMA (CLARO BRANCO & ESCURO PRETO)
        ========================================================================= */
     function toggleDarkMode() {
       const htmlEl = document.documentElement;
@@ -2523,12 +3150,12 @@
 
       const metaTheme = document.querySelector('meta[name="theme-color"]');
       if (metaTheme) {
-        metaTheme.setAttribute('content', isDark ? '#09090b' : '#faf8f5');
+        metaTheme.setAttribute('content', isDark ? '#09090b' : '#ffffff');
       }
     }
 
     /* =========================================================================
-       7.5. UTILITÁRIOS DE NOTIFICAÇÃO (TOAST), MODAIS E PRIVACIDADE
+       7.5. NOTIFICAÇÕES (TOAST), MODAIS E LGPD
        ========================================================================= */
     function showToast(message) {
       const container = document.getElementById('toast-container');
@@ -2585,12 +3212,12 @@
        ========================================================================= */
     function openDirectWhatsApp(customMessage) {
       const cleanPhone = (appState.settings.whatsapp || '5522999999999').replace(/\D/g, '');
-      const encodedText = encodeURIComponent(customMessage || 'Olá! Vim pelo catálogo da CKM Importados e gostaria de atendimento.');
+      const encodedText = encodeURIComponent(customMessage || 'Olá! Vim pelo catálogo da CKM Importados (Clisse Martins Perfumes) e gostaria de atendimento.');
       window.open('https://wa.me/' + cleanPhone + '?text=' + encodedText, '_blank', 'noopener,noreferrer');
     }
 
     /* =========================================================================
-       7.7. CATÁLOGO VISUAL DE PERFUMES, BUSCA E FILTROS POR CATEGORIA
+       7.7. CATÁLOGO VISUAL, BUSCA E FILTROS POR CATEGORIA
        ========================================================================= */
     function getProductImages(prod) {
       if (Array.isArray(prod.images) && prod.images.length > 0) {
@@ -2630,20 +3257,24 @@
       }
     }
 
-    async function createNewCategory() {
-      const input = document.getElementById('new-category-input');
-      if (!input) return;
-      const rawName = input.value.trim();
-      if (!rawName || rawName.toLowerCase() === 'todos') {
+    async function addCategoryByName(rawName, options) {
+      const opts = options || {};
+      const cleanName = String(rawName || '').trim();
+      if (!cleanName || cleanName.toLowerCase() === 'todos') {
         showToast('Digite um nome válido para a categoria.');
-        return;
+        return false;
       }
 
       const existing = appState.categories.find(function (c) {
-        return c.toLowerCase() === rawName.toLowerCase();
+        return c.toLowerCase() === cleanName.toLowerCase();
       });
 
-      const finalCategoryName = existing || rawName;
+      if (existing && opts.rejectDuplicate) {
+        showToast('A categoria "' + existing + '" já existe.');
+        return false;
+      }
+
+      const finalCategoryName = existing || cleanName;
       if (!existing) {
         appState.categories.push(finalCategoryName);
         saveLocalStoreSnapshot();
@@ -2656,21 +3287,62 @@
         }
       }
 
-      populateCategorySelect(finalCategoryName);
+      populateCategorySelect(opts.selectInEditor ? finalCategoryName : undefined);
       renderCategoryPills();
-      input.value = '';
-      document.getElementById('new-category-box').classList.add('hidden');
-      showToast('🏷️ Categoria "' + finalCategoryName + '" selecionada!');
+      renderSettingsCategoriesList();
+      return finalCategoryName;
     }
 
-    function confirmDeleteSelectedCategory() {
-      const selectEl = document.getElementById('edit-prod-category');
-      if (!selectEl) return;
-      const categoryToDelete = selectEl.value;
+    async function createNewCategory() {
+      const input = document.getElementById('new-category-input');
+      if (!input) return;
+      const createdName = await addCategoryByName(input.value, { selectInEditor: true });
+      if (!createdName) return;
+      input.value = '';
+      document.getElementById('new-category-box').classList.add('hidden');
+      showToast('Categoria "' + createdName + '" selecionada.');
+    }
+
+    async function createCategoryFromSettings(event) {
+      event.preventDefault();
+      const input = document.getElementById('settings-new-category-input');
+      if (!input) return;
+      const createdName = await addCategoryByName(input.value, { rejectDuplicate: true });
+      if (!createdName) return;
+      input.value = '';
+      showToast('Categoria "' + createdName + '" criada com sucesso.');
+    }
+
+    function renderSettingsCategoriesList() {
+      const container = document.getElementById('settings-categories-list');
+      if (!container) return;
+
+      if (!Array.isArray(appState.categories) || appState.categories.length === 0) {
+        container.innerHTML = '<p style="font-size: 0.78rem; color: var(--text-muted);">Nenhuma categoria cadastrada.</p>';
+        return;
+      }
+
+      container.innerHTML = appState.categories.map(function (cat) {
+        const count = appState.products.filter(function (p) { return p.category === cat; }).length;
+        const countLabel = count === 1 ? '1 produto' : count + ' produtos';
+        const safeCatAttr = escapeHtml(cat);
+        return (
+          '<div class="settings-category-row">' +
+            '<div class="settings-category-info">' +
+              '<span class="settings-category-name">' + safeCatAttr + '</span>' +
+              '<span class="settings-category-count font-mono">' + countLabel + '</span>' +
+            '</div>' +
+            '<button type="button" data-category="' + safeCatAttr + '" onclick="confirmDeleteCategoryByName(this.getAttribute(\'data-category\'))" class="btn btn-sm btn-danger" style="padding: 6px 12px; font-size: 0.74rem; flex-shrink: 0;">Excluir</button>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function confirmDeleteCategoryByName(categoryToDelete) {
       if (!categoryToDelete) return;
 
       if (appState.categories.length <= 1) {
-        showToast('⚠️ É necessário manter pelo menos uma categoria.');
+        showToast('É necessário manter pelo menos uma categoria.');
         return;
       }
 
@@ -2716,13 +3388,20 @@
 
         populateCategorySelect(fallbackCategory);
         renderCategoryPills();
+        renderSettingsCategoriesList();
         filterAndRenderProducts();
         renderAdminProductsList();
         closeModal('confirm-modal');
-        showToast('🗑️ Categoria "' + categoryToDelete + '" excluída!');
+        showToast('Categoria "' + categoryToDelete + '" excluída.');
       };
 
       document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function confirmDeleteSelectedCategory() {
+      const selectEl = document.getElementById('edit-prod-category');
+      if (!selectEl) return;
+      confirmDeleteCategoryByName(selectEl.value);
     }
 
     function renderCategoryPills() {
@@ -2767,6 +3446,11 @@
         return matchCategory && matchReady && matchSearch;
       });
 
+      const countLabel = document.getElementById('catalog-count-label');
+      if (countLabel) {
+        countLabel.textContent = filteredProducts.length + (filteredProducts.length === 1 ? ' fragrância' : ' fragrâncias');
+      }
+
       const grid = document.getElementById('products-grid');
       const emptyBox = document.getElementById('products-empty');
 
@@ -2778,14 +3462,15 @@
 
       emptyBox.classList.add('hidden');
       grid.innerHTML = filteredProducts.map(function (prod) {
-        const formattedPrice = Number(prod.price || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const formattedPrice = formatBRL(prod.price);
+        const formattedCash = formatBRL(getCashPrice(prod.price));
         const readyBadge = prod.readyToShip ? '<span class="badge-ready">Pronta Entrega</span>' : '';
         const concBadge = prod.material ? '<span class="badge-concentration">' + escapeHtml(prod.material) + '</span>' : '';
 
         return (
           '<article class="product-card" onclick="openProductDetail(\'' + escapeHtml(prod.id) + '\')">' +
             '<div class="product-thumb">' +
-              '<img src="' + escapeHtml(prod.image) + '" alt="' + escapeHtml(prod.name) + '" onerror="this.onerror=null;this.src=\'https://placehold.co/600x750/f3efe8/b8903d?text=CKM+Importados\';" />' +
+              '<img src="' + escapeHtml(prod.image) + '" alt="' + escapeHtml(prod.name) + '" onerror="this.onerror=null;this.src=\'https://placehold.co/600x600/f4f4f5/09090b?text=CKM+Importados\';" />' +
               readyBadge +
               concBadge +
             '</div>' +
@@ -2795,7 +3480,9 @@
               '<p class="product-specs-pill">' + escapeHtml(prod.specs || '') + '</p>' +
               '<p class="product-desc">' + escapeHtml(prod.description) + '</p>' +
               '<div class="product-footer">' +
-                '<span class="product-price font-mono">R$ ' + formattedPrice + '</span>' +
+                '<div class="product-price-stack">' +
+                  '<span class="product-price font-mono">R$ ' + formattedPrice + '</span>' +
+                '</div>' +
                 '<button type="button" onclick="event.stopPropagation(); addToCart(\'' + escapeHtml(prod.id) + '\')" class="btn btn-sm btn-primary">Adicionar</button>' +
               '</div>' +
             '</div>' +
@@ -2805,7 +3492,7 @@
     }
 
     /* =========================================================================
-       7.8. JANELA MODAL DE DETALHES DO PERFUME (GALERIA COM SETAS E TRANSIÇÃO)
+       7.8. MODAL DE DETALHES DO PERFUME (GALERIA COM SETAS E TRANSIÇÃO)
        ========================================================================= */
     let detailImageSwitchTimer = null;
 
@@ -2866,9 +3553,10 @@
       const prod = appState.products.find(function (p) { return p.id === productId; });
       if (!prod) return;
 
-      const formattedPrice = Number(prod.price || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const formattedPrice = formatBRL(prod.price);
+      const formattedCash = formatBRL(getCashPrice(prod.price));
       const images = getProductImages(prod);
-      const mainImage = images[0] || 'https://placehold.co/600x750/f3efe8/b8903d?text=CKM+Importados';
+      const mainImage = images[0] || 'https://placehold.co/600x750/f4f4f5/09090b?text=CKM+Importados';
 
       appState.detailGalleryImages = images.length > 0 ? images : [mainImage];
       appState.detailGalleryIndex = 0;
@@ -2897,7 +3585,7 @@
         '<div class="product-detail-grid">' +
           '<div style="display: flex; flex-direction: column; background-color: var(--bg-subtle);">' +
             '<div class="detail-gallery-stage">' +
-              '<img id="detail-main-img" src="' + escapeHtml(mainImage) + '" alt="' + escapeHtml(prod.name) + '" class="product-detail-img" onerror="this.onerror=null;this.src=\'https://placehold.co/600x750/f3efe8/b8903d?text=CKM+Importados\';" />' +
+              '<img id="detail-main-img" src="' + escapeHtml(mainImage) + '" alt="' + escapeHtml(prod.name) + '" class="product-detail-img" onerror="this.onerror=null;this.src=\'https://placehold.co/600x750/f4f4f5/09090b?text=CKM+Importados\';" />' +
               galleryArrowsHtml +
             '</div>' +
             thumbsHtml +
@@ -2905,23 +3593,22 @@
           '<div class="modal-body" style="display: flex; flex-direction: column; justify-content: space-between; gap: 16px;">' +
             '<div>' +
               '<div style="display: flex; justify-content: space-between; align-items: center;">' +
-                '<span class="font-mono" style="font-size: 0.72rem; color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;">' + escapeHtml(prod.category) + '</span>' +
+                '<span class="font-mono" style="font-size: 0.7rem; color: var(--text-soft); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;">' + escapeHtml(prod.category) + '</span>' +
                 '<button type="button" onclick="closeModal(\'product-detail-modal\')" class="icon-btn" style="width: 30px; height: 30px;">✕</button>' +
               '</div>' +
-              '<h3 style="font-family: var(--font-serif); font-size: 1.55rem; font-weight: 700; line-height: 1.18; margin: 6px 0;">' + escapeHtml(prod.name) + '</h3>' +
+              '<h3 style="font-family: var(--font-serif); font-size: 1.65rem; font-weight: 600; line-height: 1.16; margin: 6px 0;">' + escapeHtml(prod.name) + '</h3>' +
               '<p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px;">' + escapeHtml(prod.specs) + '</p>' +
               '<p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 12px;">' + escapeHtml(prod.description) + '</p>' +
-              '<div style="padding: 10px 12px; border-radius: 12px; background-color: var(--bg-subtle); font-size: 0.78rem;">' +
-                '<span style="color: var(--text-muted);">Concentração:</span> <strong>' + escapeHtml(prod.material) + '</strong>' +
+              '<div style="padding: 10px 12px; border-radius: 8px; background-color: var(--bg-subtle); font-size: 0.78rem; display: flex; flex-direction: column; gap: 4px;">' +
+                '<div><span style="color: var(--text-muted);">Concentração:</span> <strong>' + escapeHtml(prod.material) + '</strong></div>' +
               '</div>' +
             '</div>' +
             '<div style="border-top: 1px solid var(--border-color); padding-top: 14px; display: flex; flex-direction: column; gap: 8px;">' +
-              '<div style="display: flex; justify-content: space-between; align-items: baseline;">' +
+              '<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px;">' +
                 '<span style="font-size: 0.78rem; color: var(--text-muted);">Valor unitário:</span>' +
-                '<span class="font-mono" style="font-size: 1.4rem; font-weight: 800; color: var(--primary);">R$ ' + formattedPrice + '</span>' +
+                '<span class="font-mono" style="font-size: 1.38rem; font-weight: 700;">R$ ' + formattedPrice + '</span>' +
               '</div>' +
-              '<button type="button" onclick="addToCart(\'' + escapeHtml(prod.id) + '\'); closeModal(\'product-detail-modal\'); openCartModal();" class="btn btn-sm btn-primary w-full">🛍️ Adicionar à Sacola</button>' +
-              '<button type="button" onclick="openDirectWhatsApp(\'Olá! Tenho interesse no perfume: ' + prod.name.replace(/'/g, "\\'") + ' (R$ ' + formattedPrice + ').\')" class="btn btn-sm btn-success w-full">Consultar no WhatsApp</button>' +
+              '<button type="button" onclick="addToCart(\'' + escapeHtml(prod.id) + '\'); closeModal(\'product-detail-modal\'); openCartModal();" class="btn btn-sm btn-primary w-full">Adicionar à Sacola</button>' +
             '</div>' +
           '</div>' +
         '</div>';
@@ -2935,7 +3622,18 @@
     function updateCartBadge() {
       const badge = document.getElementById('cart-badge');
       const totalQty = appState.cart.reduce(function (sum, item) { return sum + item.qty; }, 0);
-      badge.textContent = totalQty;
+      const totalValue = appState.cart.reduce(function (sum, item) { return sum + item.product.price * item.qty; }, 0);
+      if (badge) badge.textContent = totalQty;
+
+      const checkoutBar = document.getElementById('floating-checkout-bar');
+      const checkoutMeta = document.getElementById('floating-checkout-meta');
+      if (checkoutBar) {
+        checkoutBar.classList.toggle('hidden', totalQty === 0);
+      }
+      if (checkoutMeta && totalQty > 0) {
+        const qtyLabel = totalQty === 1 ? '1 item' : totalQty + ' itens';
+        checkoutMeta.textContent = qtyLabel + ' • R$ ' + formatBRL(totalValue);
+      }
     }
 
     function addToCart(productId) {
@@ -2950,7 +3648,7 @@
       }
 
       updateCartBadge();
-      showToast('🛍️ "' + prod.name + '" adicionado à sacola!');
+      showToast('"' + prod.name + '" adicionado à sacola.');
     }
 
     function updateCartItemQty(productId, delta) {
@@ -2974,31 +3672,37 @@
     function renderCartItems() {
       const container = document.getElementById('cart-items-container');
       const totalEl = document.getElementById('cart-total-price');
+      const cashEl = document.getElementById('cart-cash-price');
+      const wholesaleEl = document.getElementById('cart-wholesale-note');
       const footerEl = document.getElementById('cart-footer');
 
       if (appState.cart.length === 0) {
         container.innerHTML =
           '<div style="text-align: center; padding: 28px 10px;">' +
-            '<p style="font-weight: 700; margin-bottom: 4px;">Sua sacola está vazia</p>' +
+            '<p style="font-weight: 600; margin-bottom: 4px;">Sua sacola está vazia</p>' +
             '<p style="font-size: 0.78rem; color: var(--text-muted);">Escolha uma fragrância no catálogo para começar.</p>' +
           '</div>';
         totalEl.textContent = 'R$ 0,00';
+        if (cashEl) cashEl.textContent = 'R$ 0,00';
+        if (wholesaleEl) wholesaleEl.classList.add('hidden');
         footerEl.classList.add('hidden');
         return;
       }
 
       footerEl.classList.remove('hidden');
       let total = 0;
+      let totalQty = 0;
 
       container.innerHTML = appState.cart.map(function (item) {
         const subtotal = item.product.price * item.qty;
         total += subtotal;
+        totalQty += item.qty;
         return (
           '<div class="cart-item-row">' +
-            '<img src="' + escapeHtml(item.product.image) + '" alt="' + escapeHtml(item.product.name) + '" style="width: 48px; height: 56px; border-radius: 10px; object-fit: cover;" />' +
+            '<img src="' + escapeHtml(item.product.image) + '" alt="' + escapeHtml(item.product.name) + '" style="width: 48px; height: 56px; border-radius: 6px; object-fit: cover;" />' +
             '<div style="flex: 1; min-width: 0;">' +
-              '<p style="font-size: 0.82rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">' + escapeHtml(item.product.name) + '</p>' +
-              '<p class="font-mono" style="font-size: 0.78rem; color: var(--primary); font-weight: 700;">R$ ' + subtotal.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '</p>' +
+              '<p style="font-size: 0.82rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">' + escapeHtml(item.product.name) + '</p>' +
+              '<p class="font-mono" style="font-size: 0.76rem; color: var(--text-muted); font-weight: 600;">R$ ' + formatBRL(subtotal) + '</p>' +
             '</div>' +
             '<div class="qty-controls">' +
               '<button type="button" onclick="updateCartItemQty(\'' + escapeHtml(item.product.id) + '\', -1)" class="qty-btn">-</button>' +
@@ -3009,23 +3713,36 @@
         );
       }).join('');
 
-      totalEl.textContent = 'R$ ' + total.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      totalEl.textContent = 'R$ ' + formatBRL(total);
+      if (cashEl) {
+        cashEl.textContent = 'R$ ' + formatBRL(getCashPrice(total));
+      }
+      if (wholesaleEl) {
+        if (totalQty >= WHOLESALE_MIN_QTY) {
+          wholesaleEl.textContent = 'Pedido com ' + totalQty + ' perfumes: elegível para valores diferenciados no atacado! Confirme a tabela pelo WhatsApp.';
+          wholesaleEl.classList.remove('hidden');
+        } else {
+          wholesaleEl.classList.add('hidden');
+        }
+      }
     }
 
     async function checkoutViaWhatsApp() {
       if (appState.cart.length === 0) return;
 
       const total = appState.cart.reduce(function (sum, item) { return sum + item.product.price * item.qty; }, 0);
+      const totalQty = appState.cart.reduce(function (sum, item) { return sum + item.qty; }, 0);
+      const cashTotal = getCashPrice(total);
       const lines = appState.cart.map(function (item) {
-        return '• ' + item.qty + 'x ' + item.product.name + ' (R$ ' + (item.product.price * item.qty).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ')';
+        return '• ' + item.qty + 'x ' + item.product.name + ' (R$ ' + formatBRL(item.product.price * item.qty) + ')';
       }).join('\n');
 
       const newOrder = {
         id: 'wpp-' + Date.now(),
-        type: 'SACOLA',
+        type: totalQty >= WHOLESALE_MIN_QTY ? 'ATACADO' : 'SACOLA',
         customer: 'Cliente Catálogo Online',
         summary: appState.cart.map(function (item) { return item.qty + 'x ' + item.product.name; }).join(', '),
-        total: 'R$ ' + total.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+        total: 'R$ ' + formatBRL(total),
         status: 'Encaminhado ao WhatsApp',
         time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
         createdAt: Date.now()
@@ -3041,15 +3758,179 @@
       appState.inboxItems.unshift(newOrder);
       saveLocalStoreSnapshot();
 
-      const msg = 'Olá CKM Importados! Gostaria de finalizar o seguinte pedido pelo catálogo:\n\n' + lines + '\n\n*Total: R$ ' + total.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '*';
+      const wholesaleLine = totalQty >= WHOLESALE_MIN_QTY
+        ? '\n\n*Quantidade total: ' + totalQty + ' perfumes — Gostaria de consultar os valores diferenciados no atacado.*'
+        : '';
+
+      const msg =
+        'Olá CKM Importados (Clisse Martins Perfumes)! Gostaria de finalizar o seguinte pedido pelo catálogo:\n\n' +
+        lines +
+        '\n\n*Total: R$ ' + formatBRL(total) + '*' +
+        '\n*À vista (5% de desconto): R$ ' + formatBRL(cashTotal) + '*' +
+        wholesaleLine;
+
       appState.cart = [];
       updateCartBadge();
       closeModal('cart-modal');
       openDirectWhatsApp(msg);
     }
 
+    function openPixCheckoutModal() {
+      if (appState.cart.length === 0) {
+        showToast('Sua sacola está vazia.');
+        return;
+      }
+
+      const total = appState.cart.reduce(function (sum, item) { return sum + item.product.price * item.qty; }, 0);
+      const totalQty = appState.cart.reduce(function (sum, item) { return sum + item.qty; }, 0);
+      const cashTotal = getCashPrice(total);
+
+      const countEl = document.getElementById('pix-order-count');
+      const totalEl = document.getElementById('pix-order-total');
+      const cashEl = document.getElementById('pix-amount-cash');
+      const wholesaleEl = document.getElementById('pix-wholesale-note');
+      const pixKeyEl = document.getElementById('pix-key-value');
+      const pixHolderEl = document.getElementById('pix-holder-info');
+      const copyBtn = document.getElementById('copy-pix-btn');
+
+      if (countEl) countEl.textContent = totalQty === 1 ? '1 item na sacola' : totalQty + ' itens na sacola';
+      if (totalEl) totalEl.textContent = 'R$ ' + formatBRL(total);
+      if (cashEl) cashEl.textContent = 'R$ ' + formatBRL(cashTotal);
+
+      if (wholesaleEl) {
+        if (totalQty >= WHOLESALE_MIN_QTY) {
+          wholesaleEl.textContent = 'Pedido com ' + totalQty + ' perfumes: elegível para valores diferenciados no atacado! Confirme o valor final com o lojista antes de transferir.';
+          wholesaleEl.classList.remove('hidden');
+        } else {
+          wholesaleEl.classList.add('hidden');
+        }
+      }
+
+      const pixKey = (appState.settings.pixKey || '').trim();
+      const pixName = (appState.settings.pixName || '').trim();
+      const pixBank = (appState.settings.pixBank || '').trim();
+
+      if (pixKeyEl) {
+        pixKeyEl.textContent = pixKey || 'Chave Pix ainda não configurada. Solicite pelo WhatsApp.';
+      }
+      if (copyBtn) {
+        copyBtn.disabled = !pixKey;
+        copyBtn.style.opacity = pixKey ? '1' : '0.5';
+        copyBtn.textContent = 'Copiar Chave Pix';
+      }
+
+      if (pixHolderEl) {
+        const parts = [];
+        if (pixName) parts.push('Favorecido: ' + pixName);
+        if (pixBank) parts.push('Banco: ' + pixBank);
+        if (parts.length > 0) {
+          pixHolderEl.textContent = parts.join(' • ');
+          pixHolderEl.classList.remove('hidden');
+        } else {
+          pixHolderEl.classList.add('hidden');
+        }
+      }
+
+      closeModal('cart-modal');
+      document.getElementById('pix-checkout-modal').classList.remove('hidden');
+    }
+
+    function copyPixKey() {
+      const pixKey = (appState.settings.pixKey || '').trim();
+      if (!pixKey) {
+        showToast('Nenhuma chave Pix cadastrada no momento.');
+        return;
+      }
+
+      const copyBtn = document.getElementById('copy-pix-btn');
+      function markCopied() {
+        if (copyBtn) {
+          copyBtn.textContent = 'Chave Pix copiada ✓';
+          setTimeout(function () {
+            copyBtn.textContent = 'Copiar Chave Pix';
+          }, 2500);
+        }
+        showToast('Chave Pix copiada para a área de transferência.');
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(pixKey).then(markCopied).catch(function () {
+          fallbackCopyText(pixKey, markCopied);
+        });
+      } else {
+        fallbackCopyText(pixKey, markCopied);
+      }
+    }
+
+    function fallbackCopyText(text, onSuccess) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.style.position = 'fixed';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.focus();
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        if (typeof onSuccess === 'function') onSuccess();
+      } catch (err) {
+        showToast('Não foi possível copiar automaticamente. Selecione e copie a chave.');
+      }
+    }
+
+    async function confirmPixPaymentAndSendWhatsApp() {
+      if (appState.cart.length === 0) return;
+
+      const total = appState.cart.reduce(function (sum, item) { return sum + item.product.price * item.qty; }, 0);
+      const totalQty = appState.cart.reduce(function (sum, item) { return sum + item.qty; }, 0);
+      const cashTotal = getCashPrice(total);
+      const lines = appState.cart.map(function (item) {
+        return '• ' + item.qty + 'x ' + item.product.name + ' (R$ ' + formatBRL(item.product.price * item.qty) + ')';
+      }).join('\n');
+
+      const newOrder = {
+        id: 'pix-' + Date.now(),
+        type: totalQty >= WHOLESALE_MIN_QTY ? 'ATACADO (PIX)' : 'PIX',
+        customer: 'Cliente Catálogo Online',
+        summary: appState.cart.map(function (item) { return item.qty + 'x ' + item.product.name; }).join(', '),
+        total: 'R$ ' + formatBRL(cashTotal) + ' (à vista)',
+        status: 'Pix informado (aguardando comprovante)',
+        time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+        createdAt: Date.now()
+      };
+
+      if (db && currentUser && !isLocalAdminSession) {
+        try {
+          await setDoc(getPublicDoc('inbox', newOrder.id), newOrder);
+        } catch (err) {
+          console.warn('Pedido Pix registrado localmente:', err);
+        }
+      }
+      appState.inboxItems.unshift(newOrder);
+      saveLocalStoreSnapshot();
+
+      const wholesaleLine = totalQty >= WHOLESALE_MIN_QTY
+        ? '\n\n*Quantidade total: ' + totalQty + ' perfumes (atacado).* '
+        : '';
+
+      const msg =
+        'Olá CKM Importados (Clisse Martins Perfumes)! Já realizei o pagamento via Pix do meu pedido e estou enviando o comprovante logo abaixo:\n\n' +
+        lines +
+        '\n\n*Subtotal: R$ ' + formatBRL(total) + '*' +
+        '\n*Valor à vista (5% de desconto): R$ ' + formatBRL(cashTotal) + '*' +
+        wholesaleLine +
+        '\n\nSegue o comprovante do Pix em anexo.';
+
+      appState.cart = [];
+      updateCartBadge();
+      closeModal('pix-checkout-modal');
+      openDirectWhatsApp(msg);
+      showToast('Redirecionando para enviar o pedido e o comprovante no WhatsApp.');
+    }
+
     /* =========================================================================
-       7.10. FORMULÁRIO DE ENCOMENDA SOB CONSULTA / ATENDIMENTO VIP
+       7.10. FORMULÁRIO DE ENCOMENDA SOB CONSULTA / ATACADO
        ========================================================================= */
     async function submitCustomQuote(event) {
       event.preventDefault();
@@ -3081,7 +3962,7 @@
       saveLocalStoreSnapshot();
 
       event.target.reset();
-      showToast('✅ Solicitação enviada! Responderemos em breve no seu WhatsApp.');
+      showToast('Solicitação enviada! Responderemos em breve no seu WhatsApp.');
     }
 
     /* =========================================================================
@@ -3134,9 +4015,9 @@
         isLocalAdminSession = true;
         appState.isAdminAuthenticated = true;
         closeModal('admin-login-modal');
-        updateDbStatusBadge('🟡 Modo Demonstração (Local)', false);
+        updateDbStatusBadge('Modo Local (Demo)', false);
         updatePortalVisibility();
-        showToast('🔓 Bem-vindo ao Painel da CKM Importados (Modo Demonstração)!');
+        showToast('Bem-vindo ao Painel da CKM Importados.');
         return;
       }
 
@@ -3146,7 +4027,7 @@
           errorEl.textContent = msg;
           errorEl.classList.remove('hidden');
         }
-        showToast('⚠️ ' + msg);
+        showToast(msg);
         return;
       }
 
@@ -3181,7 +4062,7 @@
         startAdminInboxListener();
         await seedDefaultProductsIfAdmin();
         updatePortalVisibility();
-        showToast('🔓 Bem-vindo ao Painel da CKM Importados!');
+        showToast('Bem-vindo ao Painel da CKM Importados.');
       } catch (err) {
         let friendlyMsg = 'E-mail ou senha inválidos. Use o acesso de demonstração informado.';
         if (err.code === 'auth/admin-not-authorized') {
@@ -3195,7 +4076,7 @@
           errorEl.textContent = friendlyMsg;
           errorEl.classList.remove('hidden');
         }
-        showToast('⚠️ ' + friendlyMsg);
+        showToast(friendlyMsg);
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
@@ -3237,11 +4118,18 @@
       if (subTab === 'inbox') renderAdminInbox();
       if (subTab === 'settings') {
         document.getElementById('cfg-whatsapp').value = appState.settings.whatsapp || '';
+        const pixKeyInput = document.getElementById('cfg-pix-key');
+        const pixNameInput = document.getElementById('cfg-pix-name');
+        const pixBankInput = document.getElementById('cfg-pix-bank');
+        if (pixKeyInput) pixKeyInput.value = appState.settings.pixKey || '';
+        if (pixNameInput) pixNameInput.value = appState.settings.pixName || '';
+        if (pixBankInput) pixBankInput.value = appState.settings.pixBank || '';
+        renderSettingsCategoriesList();
       }
     }
 
     /* =========================================================================
-       7.12. CRUD DE PERFUMES COM UPLOAD OTIMIZADO DO CELULAR + BANCO DE DADOS
+       7.12. CRUD DE PERFUMES COM UPLOAD OTIMIZADO + PESQUISA DO LOJISTA
        ========================================================================= */
     function openProductEditorModal(productId) {
       const form = document.getElementById('product-editor-form');
@@ -3251,7 +4139,7 @@
       populateCategorySelect();
 
       for (let i = 0; i < 3; i++) {
-        document.getElementById('edit-prod-preview-' + i).src = 'https://placehold.co/400x500/f3efe8/b8903d?text=Foto+' + (i + 1);
+        document.getElementById('edit-prod-preview-' + i).src = 'https://placehold.co/400x500/f4f4f5/09090b?text=Foto+' + (i + 1);
         document.getElementById('edit-prod-url-' + i).value = '';
       }
 
@@ -3292,7 +4180,7 @@
       if (!file) return;
 
       const statusEl = document.getElementById('edit-prod-img-status');
-      statusEl.textContent = '⏳ Otimizando foto ' + (slotIndex + 1) + ' do dispositivo...';
+      statusEl.textContent = 'Otimizando foto ' + (slotIndex + 1) + ' do dispositivo...';
 
       try {
         const result = await compressSmartphoneImage(file, 720, 0.74);
@@ -3300,12 +4188,12 @@
         document.getElementById('edit-prod-preview-' + slotIndex).src = result.dataUrl;
         document.getElementById('edit-prod-url-' + slotIndex).value = '';
         statusEl.textContent =
-          '✅ Foto ' + (slotIndex + 1) + ' otimizada (' + result.width + 'x' + result.height + 'px): ' +
+          'Foto ' + (slotIndex + 1) + ' otimizada (' + result.width + 'x' + result.height + 'px): ' +
           result.originalKb + ' KB → ' + result.compressedKb + ' KB';
-        showToast('📸 Foto ' + (slotIndex + 1) + ' reduzida de ' + result.originalKb + ' KB para ' + result.compressedKb + ' KB!');
+        showToast('Foto ' + (slotIndex + 1) + ' otimizada (' + result.originalKb + ' KB → ' + result.compressedKb + ' KB).');
       } catch (err) {
         console.error(err);
-        statusEl.textContent = '⚠️ Não foi possível otimizar esta foto. Tente outra imagem.';
+        statusEl.textContent = 'Não foi possível otimizar esta foto. Tente outra imagem.';
         showToast('Erro ao processar a imagem.');
       }
     }
@@ -3313,9 +4201,9 @@
     function handleProductImageUrlInput(event, slotIndex) {
       const url = event.target.value.trim();
       appState.uploadedProductImages[slotIndex] = url;
-      document.getElementById('edit-prod-preview-' + slotIndex).src = url || ('https://placehold.co/400x500/f3efe8/b8903d?text=Foto+' + (slotIndex + 1));
+      document.getElementById('edit-prod-preview-' + slotIndex).src = url || ('https://placehold.co/400x500/f4f4f5/09090b?text=Foto+' + (slotIndex + 1));
       if (url) {
-        document.getElementById('edit-prod-img-status').textContent = '🌐 Usando URL externa na Foto ' + (slotIndex + 1) + '.';
+        document.getElementById('edit-prod-img-status').textContent = 'Usando URL externa na Foto ' + (slotIndex + 1) + '.';
       }
     }
 
@@ -3323,7 +4211,7 @@
       appState.uploadedProductImages[slotIndex] = '';
       document.getElementById('edit-prod-file-' + slotIndex).value = '';
       document.getElementById('edit-prod-url-' + slotIndex).value = '';
-      document.getElementById('edit-prod-preview-' + slotIndex).src = 'https://placehold.co/400x500/f3efe8/b8903d?text=Foto+' + (slotIndex + 1);
+      document.getElementById('edit-prod-preview-' + slotIndex).src = 'https://placehold.co/400x500/f4f4f5/09090b?text=Foto+' + (slotIndex + 1);
       document.getElementById('edit-prod-img-status').textContent = 'Foto ' + (slotIndex + 1) + ' removida.';
     }
 
@@ -3344,7 +4232,7 @@
       }).filter(Boolean);
 
       if (collectedImages.length === 0) {
-        collectedImages.push('https://placehold.co/600x750/f3efe8/b8903d?text=' + encodeURIComponent(name));
+        collectedImages.push('https://placehold.co/600x750/f4f4f5/09090b?text=' + encodeURIComponent(name));
       }
 
       const existingIdx = appState.products.findIndex(function (p) { return p.id === id; });
@@ -3367,7 +4255,7 @@
         try {
           await setDoc(getPublicDoc('products', id), productObj);
           savedInCloud = true;
-          showToast(existingIdx >= 0 ? '✓ Perfume atualizado na nuvem!' : '✨ Nova fragrância publicada na nuvem!');
+          showToast(existingIdx >= 0 ? 'Perfume atualizado na nuvem.' : 'Nova fragrância publicada na nuvem.');
         } catch (err) {
           console.warn('Salvando localmente devido à permissão do Firebase:', err.code || err);
         }
@@ -3383,7 +4271,7 @@
         renderCategoryPills();
         filterAndRenderProducts();
         renderAdminProductsList();
-        showToast(existingIdx >= 0 ? '✓ Perfume atualizado!' : '✨ Novo perfume salvo no catálogo!');
+        showToast(existingIdx >= 0 ? 'Perfume atualizado.' : 'Novo perfume salvo no catálogo.');
       }
 
       closeModal('product-editor-modal');
@@ -3416,35 +4304,79 @@
       document.getElementById('confirm-modal').classList.remove('hidden');
     }
 
+    function clearAdminProductSearch() {
+      const input = document.getElementById('admin-search-input');
+      if (!input) return;
+      input.value = '';
+      renderAdminProductsList();
+      input.focus();
+    }
+
     function renderAdminProductsList() {
-      document.getElementById('admin-prod-count').textContent = appState.products.length;
+      const totalCount = appState.products.length;
+      document.getElementById('admin-prod-count').textContent = totalCount;
+
       const container = document.getElementById('admin-products-list');
+      const searchInput = document.getElementById('admin-search-input');
+      const clearBtn = document.getElementById('admin-search-clear-btn');
+      const metaEl = document.getElementById('admin-search-meta');
       if (!container) return;
 
-      container.innerHTML = appState.products.map(function (prod) {
+      const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+      if (clearBtn) {
+        clearBtn.classList.toggle('hidden', query.length === 0);
+      }
+
+      const filtered = appState.products.filter(function (prod) {
+        if (!query) return true;
+        return (
+          (prod.name || '').toLowerCase().includes(query) ||
+          (prod.category || '').toLowerCase().includes(query) ||
+          (prod.material || '').toLowerCase().includes(query) ||
+          (prod.specs || '').toLowerCase().includes(query)
+        );
+      });
+
+      if (metaEl) {
+        metaEl.textContent = query
+          ? 'Exibindo ' + filtered.length + ' de ' + totalCount + ' perfume(s)'
+          : totalCount + (totalCount === 1 ? ' produto cadastrado' : ' produtos cadastrados');
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML =
+          '<div style="text-align: center; padding: 34px 16px;">' +
+            '<p style="font-size: 0.9rem; font-weight: 600; margin-bottom: 4px;">Nenhum perfume encontrado para "' + escapeHtml(searchInput ? searchInput.value.trim() : '') + '"</p>' +
+            '<p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 14px;">Verifique a ortografia ou limpe a busca para visualizar todos os itens.</p>' +
+            '<button type="button" onclick="clearAdminProductSearch()" class="btn btn-sm btn-secondary">Limpar pesquisa</button>' +
+          '</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(function (prod) {
         const badgeStyle = prod.readyToShip
-          ? 'background: rgba(31, 143, 78, 0.14); color: var(--success);'
-          : 'background: rgba(217, 119, 6, 0.14); color: var(--warning);';
+          ? 'background: var(--primary); color: var(--primary-text);'
+          : 'background: var(--bg-subtle); color: var(--text-muted); border: 1px solid var(--border-color);';
         const badgeText = prod.readyToShip ? 'Pronta Entrega' : 'Sob Encomenda';
-        const formattedPrice = Number(prod.price || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const formattedPrice = formatBRL(prod.price);
 
         return (
           '<div class="admin-product-row">' +
             '<div class="admin-product-info">' +
-              '<img src="' + escapeHtml(prod.image) + '" alt="' + escapeHtml(prod.name) + '" class="admin-product-thumb" />' +
-              '<div>' +
+              '<img src="' + escapeHtml(prod.image) + '" alt="' + escapeHtml(prod.name) + '" class="admin-product-thumb" onerror="this.onerror=null;this.src=\'https://placehold.co/120x120/f4f4f5/09090b?text=CKM\';" />' +
+              '<div style="min-width: 0;">' +
                 '<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">' +
                   '<strong style="font-size: 0.92rem;">' + escapeHtml(prod.name) + '</strong>' +
-                  '<span style="padding: 2px 8px; border-radius: 6px; font-size: 0.68rem; font-weight: 700; ' + badgeStyle + '">' + badgeText + '</span>' +
+                  '<span style="padding: 2px 8px; border-radius: 5px; font-size: 0.65rem; font-weight: 600; ' + badgeStyle + '">' + badgeText + '</span>' +
                 '</div>' +
                 '<p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;">' +
-                  escapeHtml(prod.category) + ' • ' + escapeHtml(prod.material) + ' • <strong class="font-mono" style="color: var(--primary);">R$ ' + formattedPrice + '</strong>' +
+                  escapeHtml(prod.category) + ' • ' + escapeHtml(prod.material) + ' • <strong class="font-mono" style="color: var(--text-main);">R$ ' + formattedPrice + '</strong>' +
                 '</p>' +
               '</div>' +
             '</div>' +
-            '<div style="display: flex; gap: 8px;">' +
-              '<button type="button" onclick="openProductEditorModal(\'' + escapeHtml(prod.id) + '\')" class="btn btn-sm btn-subtle">✏️ Editar</button>' +
-              '<button type="button" onclick="confirmDeleteProduct(\'' + escapeHtml(prod.id) + '\')" class="btn btn-sm btn-danger">🗑️ Excluir</button>' +
+            '<div style="display: flex; gap: 8px; flex-shrink: 0;">' +
+              '<button type="button" onclick="openProductEditorModal(\'' + escapeHtml(prod.id) + '\')" class="btn btn-sm btn-secondary">Editar</button>' +
+              '<button type="button" onclick="confirmDeleteProduct(\'' + escapeHtml(prod.id) + '\')" class="btn btn-sm btn-danger">Excluir</button>' +
             '</div>' +
           '</div>'
         );
@@ -3491,12 +4423,12 @@
 
       const phone = extractCustomerWhatsapp(item);
       if (!phone) {
-        showToast('⚠️ Este contato não possui um número de WhatsApp válido.');
+        showToast('Este contato não possui um número de WhatsApp válido.');
         return;
       }
 
       const customerName = item.customerName || String(item.customer || '').split('(')[0].trim() || 'cliente';
-      const msg = 'Olá ' + customerName + '! Aqui é da CKM Importados, recebemos sua solicitação pelo catálogo (' + (item.summary || 'encomenda') + ') e vamos te atender.';
+      const msg = 'Olá ' + customerName + '! Aqui é da CKM Importados (Clisse Martins Perfumes), recebemos sua solicitação pelo catálogo (' + (item.summary || 'encomenda') + ') e vamos te atender.';
       window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
     }
 
@@ -3513,10 +4445,7 @@
       container.innerHTML = appState.inboxItems.map(function (item) {
         const customerWa = extractCustomerWhatsapp(item);
         const waBtnHtml = customerWa
-          ? '<button type="button" onclick="openCustomerWhatsApp(\'' + escapeHtml(item.id) + '\')" class="btn btn-sm btn-success" style="padding: 5px 10px; font-size: 0.72rem;" title="Conversar com este cliente no WhatsApp">' +
-              '<svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">' +
-                '<path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>' +
-              '</svg>' +
+          ? '<button type="button" onclick="openCustomerWhatsApp(\'' + escapeHtml(item.id) + '\')" class="btn btn-sm btn-primary" style="padding: 5px 10px; font-size: 0.72rem;" title="Conversar com este cliente no WhatsApp">' +
               '<span>WhatsApp</span>' +
             '</button>'
           : '';
@@ -3524,19 +4453,19 @@
         return (
           '<div class="inbox-card">' +
             '<div style="display: flex; justify-content: space-between; align-items: center;">' +
-              '<span class="hero-pill font-mono" style="margin: 0; font-size: 0.68rem;">' + escapeHtml(item.type) + '</span>' +
+              '<span class="modal-pill font-mono" style="font-size: 0.65rem;">' + escapeHtml(item.type) + '</span>' +
               '<span style="font-size: 0.7rem; color: var(--text-muted);">' + escapeHtml(item.time) + '</span>' +
             '</div>' +
             '<strong style="font-size: 0.85rem;">' + escapeHtml(item.customer) + '</strong>' +
             '<p style="font-size: 0.78rem; color: var(--text-muted);">' + escapeHtml(item.summary) + '</p>' +
             '<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.74rem; padding-top: 6px; margin-top: 4px; border-top: 1px solid var(--border-color);">' +
               '<div>' +
-                '<strong class="font-mono" style="color: var(--primary); display: block;">' + escapeHtml(item.total) + '</strong>' +
+                '<strong class="font-mono" style="display: block;">' + escapeHtml(item.total) + '</strong>' +
                 '<span style="color: var(--text-muted); font-size: 0.7rem;">' + escapeHtml(item.status) + '</span>' +
               '</div>' +
               '<div style="display: flex; align-items: center; gap: 6px;">' +
                 waBtnHtml +
-                '<button type="button" onclick="confirmDeleteInboxItem(\'' + escapeHtml(item.id) + '\')" class="btn btn-sm btn-danger" style="padding: 5px 10px; font-size: 0.72rem;">🗑️ Excluir</button>' +
+                '<button type="button" onclick="confirmDeleteInboxItem(\'' + escapeHtml(item.id) + '\')" class="btn btn-sm btn-danger" style="padding: 5px 10px; font-size: 0.72rem;">Excluir</button>' +
               '</div>' +
             '</div>' +
           '</div>'
@@ -3617,7 +4546,7 @@
         document.getElementById('current-admin-password').value = '';
         document.getElementById('new-admin-password').value = '';
         document.getElementById('confirm-admin-password').value = '';
-        showToast('✅ Senha alterada com sucesso!');
+        showToast('Senha alterada com sucesso.');
       } catch (err) {
         console.error('Erro ao alterar senha:', err);
 
@@ -3645,21 +4574,32 @@
     async function saveStoreSettings(event) {
       event.preventDefault();
       appState.settings.whatsapp = document.getElementById('cfg-whatsapp').value.trim();
+      const pixKeyInput = document.getElementById('cfg-pix-key');
+      const pixNameInput = document.getElementById('cfg-pix-name');
+      const pixBankInput = document.getElementById('cfg-pix-bank');
+      if (pixKeyInput) appState.settings.pixKey = pixKeyInput.value.trim();
+      if (pixNameInput) appState.settings.pixName = pixNameInput.value.trim();
+      if (pixBankInput) appState.settings.pixBank = pixBankInput.value.trim();
       saveLocalStoreSnapshot();
 
       if (db && currentUser && !isLocalAdminSession) {
         try {
-          await setDoc(getPublicDoc('settings', 'main'), { whatsapp: appState.settings.whatsapp }, { merge: true });
+          await setDoc(getPublicDoc('settings', 'main'), {
+            whatsapp: appState.settings.whatsapp,
+            pixKey: appState.settings.pixKey,
+            pixName: appState.settings.pixName,
+            pixBank: appState.settings.pixBank
+          }, { merge: true });
         } catch (err) {
           console.warn('Configuração salva apenas localmente:', err.code || err);
         }
       }
 
-      showToast('✅ Configurações salvas!');
+      showToast('Configurações salvas.');
     }
 
     /* =========================================================================
-       7.14. EXPORTAÇÃO GLOBAL DAS FUNÇÕES PARA OS EVENTOS DO HTML
+       7.13. EXPORTAÇÃO GLOBAL DAS FUNÇÕES PARA OS EVENTOS DO HTML
        ========================================================================= */
     window.toggleDarkMode = toggleDarkMode;
     window.openCartModal = openCartModal;
@@ -3677,6 +4617,9 @@
     window.changeAdminPassword = changeAdminPassword;
     window.closeModal = closeModal;
     window.checkoutViaWhatsApp = checkoutViaWhatsApp;
+    window.openPixCheckoutModal = openPixCheckoutModal;
+    window.copyPixKey = copyPixKey;
+    window.confirmPixPaymentAndSendWhatsApp = confirmPixPaymentAndSendWhatsApp;
     window.openCustomerWhatsApp = openCustomerWhatsApp;
     window.submitAdminLogin = submitAdminLogin;
     window.saveProductFromEditor = saveProductFromEditor;
@@ -3685,7 +4628,9 @@
     window.clearProductImageSlot = clearProductImageSlot;
     window.toggleNewCategoryBox = toggleNewCategoryBox;
     window.createNewCategory = createNewCategory;
+    window.createCategoryFromSettings = createCategoryFromSettings;
     window.confirmDeleteSelectedCategory = confirmDeleteSelectedCategory;
+    window.confirmDeleteCategoryByName = confirmDeleteCategoryByName;
     window.switchDetailImage = switchDetailImage;
     window.stepDetailImage = stepDetailImage;
     window.selectCategory = selectCategory;
@@ -3694,15 +4639,28 @@
     window.updateCartItemQty = updateCartItemQty;
     window.confirmDeleteProduct = confirmDeleteProduct;
     window.confirmDeleteInboxItem = confirmDeleteInboxItem;
+    window.renderAdminProductsList = renderAdminProductsList;
+    window.clearAdminProductSearch = clearAdminProductSearch;
 
     /* =========================================================================
-       7.15. INICIALIZAÇÃO AUTOMÁTICA QUANDO A PÁGINA TERMINA DE CARREGAR
+       7.14. INICIALIZAÇÃO AUTOMÁTICA
        ========================================================================= */
     function initApp() {
+      const logoImg = document.getElementById('brand-logo-img');
+      if (logoImg && logoImg.complete && logoImg.naturalWidth === 0) {
+        window.handleLogoError();
+      }
+      const heroImg = document.getElementById('hero-banner-img');
+      if (heroImg && heroImg.complete && heroImg.naturalWidth === 0) {
+        window.handleHeroBannerError();
+      }
+
       loadLocalStoreSnapshot();
       checkLgpdConsent();
       populateCategorySelect();
       renderCategoryPills();
+      renderSettingsCategoriesList();
+      updateCartBadge();
       filterAndRenderProducts();
       renderAdminProductsList();
       renderAdminInbox();
