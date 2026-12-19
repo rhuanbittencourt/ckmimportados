@@ -2809,23 +2809,20 @@
         Entre para gerenciar perfumes, pedidos e configurações da loja.
       </p>
 
-      <form onsubmit="submitAdminLogin(event)" style="display: flex; flex-direction: column; gap: 12px;">
+              <form onsubmit="submitAdminLogin(event)" style="display: flex; flex-direction: column; gap: 12px;">
         <div>
           <label style="display: block; font-size: 0.76rem; font-weight: 600; margin-bottom: 4px;">E-mail Administrativo</label>
-          <input type="email" id="login-email" required value="admin@ckmimportados.com" placeholder="admin@ckmimportados.com" autocomplete="username" class="input-field" />
+          <input type="email" id="login-email" required placeholder="seu-email@dominio.com" autocomplete="username" class="input-field" />
         </div>
         <div>
           <label style="display: block; font-size: 0.76rem; font-weight: 600; margin-bottom: 4px;">Senha</label>
-          <input type="password" id="login-password" required value="123456" placeholder="••••••" autocomplete="current-password" class="input-field" />
+          <input type="password" id="login-password" required placeholder="Digite sua senha" autocomplete="current-password" class="input-field" />
         </div>
-
-        <p style="font-size: 0.72rem; color: var(--text-muted); background-color: var(--bg-subtle); padding: 9px 10px; border-radius: 8px;">
-          <strong>Modo Demonstração:</strong> E-mail <code class="font-mono">admin@ckmimportados.com</code> | Senha <code class="font-mono">123456</code>
-        </p>
 
         <p id="login-error-msg" class="hidden" style="font-size: 0.76rem; color: var(--danger); font-weight: 600;"></p>
         <button type="submit" id="login-submit-btn" class="btn btn-primary w-full">Entrar no Painel</button>
       </form>
+
     </div>
   </div>
 
@@ -4419,15 +4416,6 @@
         errorEl.classList.add('hidden');
       }
 
-      if (email === DEMO_ADMIN_EMAIL && password === DEMO_ADMIN_PASSWORD) {
-        isLocalAdminSession = true;
-        appState.isAdminAuthenticated = true;
-        closeModal('admin-login-modal');
-        updateDbStatusBadge('Modo Local (Demo)', false);
-        updatePortalVisibility();
-        showToast('Bem-vindo ao Painel da CKM Importados.');
-        return;
-      }
 
       if (!auth) {
         const msg = 'E-mail ou senha inválidos.';
