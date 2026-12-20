@@ -915,6 +915,7 @@
         }
 
         .promo-carousel-track {
+            --promo-nudge-x: -44px;
             display: flex;
             gap: 24px;
             overflow-x: auto;
@@ -933,6 +934,57 @@
             flex: 0 0 calc((100% - 48px) / 3);
             min-width: 0;
             scroll-snap-align: start;
+        }
+
+        /* Efeito sutil de mexida lateral (sem avançar o slide) para indicar mais produtos */
+        @keyframes promoCardNudge {
+            0% {
+                transform: translate3d(0, 0, 0);
+            }
+
+            28% {
+                transform: translate3d(var(--promo-nudge-x), 0, 0);
+            }
+
+            54% {
+                transform: translate3d(0, 0, 0);
+            }
+
+            74% {
+                transform: translate3d(calc(var(--promo-nudge-x) * 0.58), 0, 0);
+            }
+
+            100% {
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        @keyframes promoArrowNudge {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            28% {
+                transform: translateX(4px);
+            }
+
+            54% {
+                transform: translateX(0);
+            }
+
+            74% {
+                transform: translateX(2px);
+            }
+        }
+
+        .promo-carousel-track.is-hinting>.product-card {
+            will-change: transform;
+            animation: promoCardNudge 1.4s cubic-bezier(0.37, 0, 0.63, 1) 1;
+        }
+
+        .promo-arrow-btn.is-hinting:not(:disabled) {
+            animation: promoArrowNudge 1.4s cubic-bezier(0.37, 0, 0.63, 1) 1;
         }
 
         .installment-marquee {
@@ -991,6 +1043,11 @@
 
         @media (prefers-reduced-motion: reduce) {
             .installment-marquee-track {
+                animation: none;
+            }
+
+            .promo-carousel-track.is-hinting>.product-card,
+            .promo-arrow-btn.is-hinting {
                 animation: none;
             }
         }
@@ -2151,6 +2208,7 @@
             }
 
             .promo-carousel-track {
+                --promo-nudge-x: -38px;
                 gap: 16px;
             }
 
@@ -4015,7 +4073,11 @@
                     const nextCategories = remaining.length > 0 ? remaining : [fallbackCategory];
                     prod.categories = nextCategories;
                     prod.category = nextCategories[0];
-                    updatedProducts.push({ id: prod.id, category: nextCategories[0], categories: nextCategories });
+                    updatedProducts.push({
+                        id: prod.id,
+                        category: prod.category,
+                        categories: prod.categories
+                    });
                 });
 
                 saveLocalStoreSnapshot();
@@ -4023,24 +4085,24 @@
                 if (db && currentUser && !isLocalAdminSession) {
                     try {
                         await setDoc(getPublicDoc('settings', 'main'), { categories: appState.categories }, { merge: true });
-                        for (const upd of updatedProducts) {
-                            await setDoc(getPublicDoc('products', upd.id), {
-                                category: upd.category,
-                                categories: upd.categories
-                            }, { merge: true });
+                        for (const item of updatedProducts) {
+                            await setDoc(
+                                getPublicDoc('products', item.id),
+                                { category: item.category, categories: item.categories },
+                                { merge: true }
+                            );
                         }
                     } catch (err) {
                         console.warn('Categoria atualizada localmente:', err);
                     }
                 }
 
-                const currentEditorSelected = getSelectedEditorCategories().filter(function (c) {
+                const remainingSelected = getSelectedEditorCategories().filter(function (c) {
                     return c !== categoryToDelete;
                 });
-                populateCategorySelect(currentEditorSelected);
+                populateCategorySelect(remainingSelected.length > 0 ? remainingSelected : [fallbackCategory]);
                 renderCategoryPills();
                 renderSettingsCategoriesList();
-                renderPromoProducts();
                 filterAndRenderProducts();
                 renderAdminProductsList();
                 closeModal('confirm-modal');
@@ -4051,12 +4113,12 @@
         }
 
         function confirmDeleteSelectedCategory() {
-            const selected = getSelectedEditorCategories();
-            if (selected.length !== 1) {
-                showToast('Selecione apenas 1 categoria para excluir por aqui ou use Configurações da Loja.');
+            const selectedCategories = getSelectedEditorCategories();
+            if (selectedCategories.length === 0) {
+                showToast('Marque uma categoria para excluir.');
                 return;
             }
-            confirmDeleteCategoryByName(selected[0]);
+            confirmDeleteCategoryByName(selectedCategories[selectedCategories.length - 1]);
         }
 
         function renderCategoryPills() {
@@ -4067,7 +4129,8 @@
 
             container.innerHTML = categories.map(function (cat) {
                 const activeClass = appState.selectedCategory === cat ? ' active' : '';
-                return '<button type="button" onclick="selectCategory(\'' + cat.replace(/'/g, "\\'") + '\')" class="pill-btn' + activeClass + '">' + escapeHtml(cat) + '</button>';
+                const safeCat = escapeHtml(cat);
+                return '<button type="button" data-category="' + safeCat + '" onclick="selectCategory(this.getAttribute(\'data-category\'))" class="pill-btn' + activeClass + '">' + safeCat + '</button>';
             }).join('');
         }
 
@@ -4133,6 +4196,132 @@
             );
         }
 
+        // Controle do efeito sutil de mexida lateral no carrossel de promoções
+        let promoHintStopped = false;
+        let promoHintVisible = false;
+        let promoHintHovered = false;
+        let promoHintTimer = null;
+        let promoHintResetTimer = null;
+        let promoHintObserver = null;
+
+        function canScrollPromoCarousel() {
+            const track = document.getElementById('promo-products-grid');
+            const section = document.getElementById('promocoes');
+            if (!track || !section || section.classList.contains('hidden')) return false;
+            return (track.scrollWidth - track.clientWidth) > 4;
+        }
+
+        function clearPromoHintTimers() {
+            if (promoHintTimer) {
+                clearTimeout(promoHintTimer);
+                promoHintTimer = null;
+            }
+            if (promoHintResetTimer) {
+                clearTimeout(promoHintResetTimer);
+                promoHintResetTimer = null;
+            }
+        }
+
+        function removePromoHintClass() {
+            const track = document.getElementById('promo-products-grid');
+            const nextBtn = document.getElementById('promo-next-btn');
+            if (track) track.classList.remove('is-hinting');
+            if (nextBtn) nextBtn.classList.remove('is-hinting');
+        }
+
+        function stopPromoCarouselHint() {
+            promoHintStopped = true;
+            clearPromoHintTimers();
+            removePromoHintClass();
+            if (promoHintObserver) {
+                promoHintObserver.disconnect();
+                promoHintObserver = null;
+            }
+        }
+
+        function scheduleNextPromoHint(delayMs) {
+            if (promoHintStopped || !promoHintVisible) return;
+            if (promoHintTimer) clearTimeout(promoHintTimer);
+            promoHintTimer = setTimeout(function () {
+                promoHintTimer = null;
+                playPromoCarouselHint();
+            }, delayMs);
+        }
+
+        function playPromoCarouselHint() {
+            if (promoHintStopped || !promoHintVisible || promoHintHovered || document.hidden) {
+                if (!promoHintStopped && promoHintVisible && document.hidden) {
+                    scheduleNextPromoHint(5200);
+                }
+                return;
+            }
+            if (!canScrollPromoCarousel()) return;
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+            const track = document.getElementById('promo-products-grid');
+            const nextBtn = document.getElementById('promo-next-btn');
+            if (!track) return;
+
+            removePromoHintClass();
+            void track.offsetWidth;
+
+            track.classList.add('is-hinting');
+            if (nextBtn && !nextBtn.disabled) {
+                nextBtn.classList.add('is-hinting');
+            }
+
+            if (promoHintResetTimer) clearTimeout(promoHintResetTimer);
+            promoHintResetTimer = setTimeout(function () {
+                promoHintResetTimer = null;
+                removePromoHintClass();
+            }, 1450);
+
+            scheduleNextPromoHint(5200);
+        }
+
+        function setupPromoCarouselHint() {
+            const section = document.getElementById('promocoes');
+            const track = document.getElementById('promo-products-grid');
+            if (!section || !track) return;
+
+            if (!track.dataset.hintListenersBound) {
+                track.dataset.hintListenersBound = 'true';
+                track.addEventListener('mouseenter', function () {
+                    promoHintHovered = true;
+                    removePromoHintClass();
+                });
+                track.addEventListener('mouseleave', function () {
+                    promoHintHovered = false;
+                    if (!promoHintStopped && promoHintVisible && canScrollPromoCarousel()) {
+                        scheduleNextPromoHint(2800);
+                    }
+                });
+                track.addEventListener('touchstart', function () {
+                    removePromoHintClass();
+                }, { passive: true });
+            }
+
+            if (promoHintStopped || promoHintObserver) return;
+
+            if ('IntersectionObserver' in window) {
+                promoHintObserver = new IntersectionObserver(function (entries) {
+                    const entry = entries[0];
+                    if (!entry) return;
+                    promoHintVisible = entry.isIntersecting;
+                    if (promoHintVisible && canScrollPromoCarousel() && !promoHintStopped) {
+                        scheduleNextPromoHint(550);
+                    } else {
+                        clearPromoHintTimers();
+                        removePromoHintClass();
+                    }
+                }, { threshold: 0.3 });
+                promoHintObserver.observe(section);
+            } else {
+                promoHintVisible = true;
+                scheduleNextPromoHint(900);
+            }
+        }
+
         function updatePromoCarouselArrows() {
             const track = document.getElementById('promo-products-grid');
             const nav = document.getElementById('promo-carousel-nav');
@@ -4140,18 +4329,28 @@
             const nextBtn = document.getElementById('promo-next-btn');
             if (!track || !nav || !prevBtn || !nextBtn) return;
 
+            if (track.scrollLeft > 4 && !promoHintStopped) {
+                stopPromoCarouselHint();
+            }
+
             const maxScrollLeft = track.scrollWidth - track.clientWidth;
             if (maxScrollLeft <= 4) {
                 nav.classList.add('hidden');
+                removePromoHintClass();
                 return;
             }
 
             nav.classList.remove('hidden');
             prevBtn.disabled = track.scrollLeft <= 4;
             nextBtn.disabled = track.scrollLeft >= maxScrollLeft - 4;
+
+            if (promoHintVisible && !promoHintStopped && !promoHintTimer && !promoHintHovered) {
+                scheduleNextPromoHint(650);
+            }
         }
 
         function scrollPromoCarousel(direction) {
+            stopPromoCarouselHint();
             const track = document.getElementById('promo-products-grid');
             if (!track) return;
             const firstCard = track.querySelector('.product-card');
@@ -4203,6 +4402,7 @@
             }
             grid.innerHTML = promoProducts.map(buildProductCardHtml).join('');
             requestAnimationFrame(updatePromoCarouselArrows);
+            setupPromoCarouselHint();
         }
 
         function filterAndRenderProducts() {
