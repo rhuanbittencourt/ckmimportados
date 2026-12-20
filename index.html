@@ -38,36 +38,22 @@
        --------------------------------------------------------------------- */
         :root {
             --bg-page: #ffffff;
-            /* Fundo principal branco limpo */
             --bg-card: #ffffff;
-            /* Fundo dos cartões e modais */
             --bg-subtle: #f4f4f5;
-            /* Cinza arquitetônico sutil */
             --bg-header: rgba(255, 255, 255, 0.94);
             --text-main: #09090b;
-            /* Preto profundo para leitura nítida */
             --text-muted: #52525b;
-            /* Cinza chumbo elegante */
             --text-soft: #71717a;
-            /* Cinza secundário */
             --border-color: #e4e4e7;
-            /* Linha divisória fina e discreta */
             --border-strong: #18181b;
-            /* Borda preta de destaque */
 
-            /* Paleta Monocromática da Marca (Fidelidade total à logo CKM) */
             --primary: #09090b;
-            /* Preto puro */
             --primary-hover: #27272a;
-            /* Grafite escuro ao passar o mouse */
             --primary-soft: rgba(9, 9, 11, 0.06);
             --primary-text: #ffffff;
-            /* Texto branco sobre botão preto */
             --announcement-bg: #09090b;
-            /* Faixa superior de avisos */
             --announcement-text: #ffffff;
 
-            /* Cores funcionais discretas (apenas para segurança de ação no painel) */
             --danger: #b91c1c;
             --danger-soft: rgba(185, 28, 28, 0.08);
             --danger-border: rgba(185, 28, 28, 0.24);
@@ -86,7 +72,6 @@
             --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
-        /* Modo Escuro Monocromático (Preto & Branco invertido) */
         html.dark {
             --bg-page: #09090b;
             --bg-card: #111113;
@@ -117,9 +102,6 @@
             --shadow-lg: 0 24px 54px rgba(0, 0, 0, 0.72);
         }
 
-        /* ---------------------------------------------------------------------
-       2.2. RESET BÁSICO E TIPOGRAFIA
-       --------------------------------------------------------------------- */
         * {
             box-sizing: border-box;
             margin: 0;
@@ -195,9 +177,6 @@
             padding: 0 20px;
         }
 
-        /* ---------------------------------------------------------------------
-       2.3. FAIXA SUPERIOR DE DESTAQUE (ATACADO + 5% À VISTA)
-       --------------------------------------------------------------------- */
         .announcement-bar {
             background-color: var(--announcement-bg);
             color: var(--announcement-text);
@@ -233,9 +212,6 @@
             opacity: 0.3;
         }
 
-        /* ---------------------------------------------------------------------
-       2.4. CABEÇALHO (HEADER) MINIMALISTA
-       --------------------------------------------------------------------- */
         .site-header {
             position: sticky;
             top: 0;
@@ -261,7 +237,6 @@
             min-width: 0;
         }
 
-        /* Imagem oficial logo-ckm.jpeg com recorte limpo automático nos dois temas */
         .brand-logo-img {
             height: 54px;
             width: auto;
@@ -278,7 +253,6 @@
             mix-blend-mode: screen;
         }
 
-        /* Fallback tipográfico SVG fiel à logo caso o arquivo local não seja encontrado */
         .brand-logo-fallback {
             display: flex;
             align-items: center;
@@ -343,9 +317,6 @@
             border: 2px solid var(--bg-page);
         }
 
-        /* ---------------------------------------------------------------------
-       2.5. BOTÕES PADRONIZADOS (MINIMALISMO PRETO & BRANCO)
-       --------------------------------------------------------------------- */
         .btn {
             display: inline-flex;
             align-items: center;
@@ -425,9 +396,6 @@
             width: 100%;
         }
 
-        /* ---------------------------------------------------------------------
-       2.6. SEÇÃO HERO (BANNER OFICIAL NITIDEZ MÁXIMA + AÇÕES MINIMALISTAS)
-       --------------------------------------------------------------------- */
         .hero-section {
             padding: 28px 0 0;
             background-color: var(--bg-page);
@@ -443,7 +411,6 @@
             box-shadow: var(--shadow-sm);
         }
 
-        /* Imagem principal hero-banner.jpeg com tratamento de contraste e nitidez */
         .hero-banner-img {
             display: block;
             width: 100%;
@@ -456,7 +423,6 @@
             transform: translateZ(0);
         }
 
-        /* Palco fallback elegante (caso hero-banner.jpeg não esteja no mesmo diretório) */
         .hero-fallback-stage {
             display: grid;
             grid-template-columns: 1fr 1.15fr;
@@ -516,7 +482,6 @@
             z-index: 1;
         }
 
-        /* Barra de ação clean logo abaixo da imagem Hero */
         .hero-subbar {
             display: flex;
             flex-wrap: wrap;
@@ -552,9 +517,6 @@
             gap: 10px;
         }
 
-        /* ---------------------------------------------------------------------
-       2.7. BLOCO DE INFORMAÇÕES COMERCIAIS EM DESTAQUE (LIMPO E DIRETO)
-       --------------------------------------------------------------------- */
         .highlights-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -640,9 +602,6 @@
             margin-top: 3px;
         }
 
-        /* ---------------------------------------------------------------------
-       2.8. BUSCA, FILTROS E GRADE DE PERFUMES (CATÁLOGO)
-       --------------------------------------------------------------------- */
         .main-content {
             padding-top: 40px;
             padding-bottom: 84px;
@@ -782,11 +741,25 @@
             font-weight: 600;
         }
 
-        /* Grade responsiva de perfumes */
         .products-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
             gap: 24px;
+        }
+
+        /* Área do botão "Ver mais produtos" abaixo do catálogo */
+        .load-more-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 28px;
+        }
+
+        .load-more-info {
+            font-size: 0.74rem;
+            color: var(--text-soft);
         }
 
         .product-card {
@@ -863,9 +836,8 @@
             border-color: #fafafa;
         }
 
-        /* Seção em destaque: Promoções (logo acima do catálogo) */
         .promo-section {
-            background-color: var(--bg-subtle);
+            background-color: #FAF9F4;
             border: 1px solid var(--border-color);
             border-radius: var(--radius-xl);
             padding: 28px;
@@ -957,13 +929,12 @@
             scroll-snap-align: start;
         }
 
-        /* Faixa deslizante lenta de parcelamento */
         .installment-marquee {
             margin-top: 14px;
             overflow: hidden;
             border-radius: var(--radius-md);
-            background-color: #FAF9F5;
-            color: black;
+            background-color: var(--primary);
+            color: var(--primary-text);
             border: 1px solid var(--border-color);
             padding: 10px 0;
             user-select: none;
@@ -1151,9 +1122,6 @@
             border-radius: var(--radius-lg);
         }
 
-        /* ---------------------------------------------------------------------
-       2.9. SEÇÃO DE ENCOMENDA SOB CONSULTA / ATACADO
-       --------------------------------------------------------------------- */
         .contact-card {
             background-color: var(--bg-subtle);
             border: 1px solid var(--border-color);
@@ -1215,9 +1183,6 @@
             gap: 10px;
         }
 
-        /* ---------------------------------------------------------------------
-       2.10. RODAPÉ & BOTÃO FLUTUANTE DO WHATSAPP
-       --------------------------------------------------------------------- */
         .site-footer {
             border-top: 1px solid var(--border-color);
             padding: 28px 20px;
@@ -1254,7 +1219,6 @@
             color: var(--text-main);
         }
 
-        /* Pilha limpa de atalhos rápidos no canto inferior direito */
         .floating-actions {
             position: fixed;
             bottom: 22px;
@@ -1281,12 +1245,11 @@
         }
 
         .floating-whatsapp {
-            background-color: var(--primary);
+            background-color: #4CAF50;
             color: var(--primary-text);
             border: 1px solid var(--primary);
         }
 
-        /* Barra inferior flutuante de Finalizar Compra (exibida com itens na sacola) */
         .floating-checkout-bar {
             position: fixed;
             bottom: 22px;
@@ -1331,7 +1294,6 @@
             white-space: nowrap;
         }
 
-        /* Lista de gerenciamento de categorias em Configurações da Loja */
         .settings-category-form {
             display: flex;
             gap: 8px;
@@ -1381,7 +1343,6 @@
             white-space: nowrap;
         }
 
-        /* Caixa de chave Pix no modal de pagamento */
         .pix-summary-box {
             padding: 14px 16px;
             border-radius: var(--radius-md);
@@ -1427,9 +1388,6 @@
             gap: 8px;
         }
 
-        /* ---------------------------------------------------------------------
-       2.11. PAINEL ADMINISTRATIVO DO LOJISTA
-       --------------------------------------------------------------------- */
         .admin-portal {
             min-height: 100vh;
             padding: 28px 20px 64px;
@@ -1506,7 +1464,6 @@
             margin-bottom: 16px;
         }
 
-        /* Barra de pesquisa dentro do Painel do Lojista */
         .admin-search-bar {
             display: flex;
             flex-wrap: wrap;
@@ -1595,9 +1552,6 @@
             gap: 6px;
         }
 
-        /* ---------------------------------------------------------------------
-       2.12. MODAIS (DETALHES, SACOLA, LOGIN, EDITOR DE PERFUME)
-       --------------------------------------------------------------------- */
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -1668,7 +1622,6 @@
             letter-spacing: 0.06em;
         }
 
-        /* Detalhes do perfume + Galeria */
         .product-detail-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -1760,7 +1713,6 @@
             opacity: 1;
         }
 
-        /* Sacola */
         .cart-item-row {
             display: flex;
             align-items: center;
@@ -1797,7 +1749,6 @@
             font-weight: 700;
         }
 
-        /* Editor de Perfume (Painel do Lojista) */
         .editor-grid {
             display: grid;
             grid-template-columns: 1.15fr 0.95fr;
@@ -2006,9 +1957,6 @@
             border-color: var(--border-strong);
         }
 
-        /* ---------------------------------------------------------------------
-       2.13. BANNER LGPD E NOTIFICAÇÕES (TOAST)
-       --------------------------------------------------------------------- */
         .lgpd-banner {
             position: fixed;
             bottom: 18px;
@@ -2048,9 +1996,6 @@
             box-shadow: var(--shadow-md);
         }
 
-        /* ---------------------------------------------------------------------
-       2.14. RESPONSIVIDADE (CELULARES E TABLETS)
-       --------------------------------------------------------------------- */
         @media (max-width: 820px) {
             .hero-fallback-stage {
                 grid-template-columns: 1fr;
@@ -2092,8 +2037,6 @@
         }
 
         @media (max-width: 680px) {
-
-
             .admin-product-row {
                 flex-direction: column;
                 align-items: stretch;
@@ -2116,7 +2059,6 @@
                 flex: 1 1 auto;
                 justify-content: center;
             }
-
 
             .promo-section {
                 padding: 20px 16px;
@@ -2217,15 +2159,6 @@
                 align-items: stretch;
             }
 
-
-
-
-
-
-
-
-
-
             .highlights-grid {
                 grid-template-columns: 1fr;
                 gap: 8px;
@@ -2263,11 +2196,9 @@
             .highlight-note {
                 display: none;
             }
-
         }
     </style>
 
-    <!-- Funções síncronas de fallback disponíveis antes das imagens carregarem -->
     <script>
         function handleLogoError() {
             var img = document.getElementById('brand-logo-img');
@@ -2295,14 +2226,11 @@
     <!-- ===================================================================== -->
     <div id="storefront-view">
 
-        <!-- 3.1. Cabeçalho Superior Fixo -->
         <header class="site-header">
             <div class="container header-inner">
-                <!-- Logo Oficial CKM — Clisse Martins Perfumes -->
                 <a href="#" class="brand-logo" aria-label="CKM Importados — Clisse Martins Perfumes">
                     <img id="brand-logo-img" src="imagens/logo-ckm.jpeg" alt="CKM Clisse Martins Perfumes"
                         class="brand-logo-img" onerror="handleLogoError()" />
-                    <!-- Fallback SVG fiel à identidade visual preto e branco -->
                     <div id="brand-logo-fallback" class="brand-logo-fallback hidden">
                         <svg width="150" height="44" viewBox="0 0 240 72" fill="none" xmlns="http://www.w3.org/2000/svg"
                             aria-hidden="true">
@@ -2318,12 +2246,10 @@
                     </div>
                 </a>
 
-                <!-- Navegação limpa e ícones de ação (Tema, Sacola) -->
                 <div class="header-actions">
                     <a href="#catalogo" class="nav-link">Fragrâncias</a>
                     <a href="#contato" class="nav-link">Encomendas</a>
 
-                    <!-- Botão de Modo Claro / Escuro -->
                     <button type="button" onclick="toggleDarkMode()" class="icon-btn"
                         aria-label="Alternar tema claro ou escuro" title="Alternar tema">
                         <svg id="icon-moon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9"
@@ -2344,7 +2270,6 @@
                         </svg>
                     </button>
 
-                    <!-- Botão da Sacola de Compras -->
                     <button type="button" onclick="openCartModal()" class="icon-btn"
                         aria-label="Abrir sacola de compras" title="Sua sacola">
                         <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9"
@@ -2359,16 +2284,13 @@
             </div>
         </header>
 
-        <!-- 3.3. Seção Hero com o Banner Oficial (Nitidez Otimizada) -->
         <section class="hero-section">
             <div class="container">
                 <div class="hero-frame">
-                    <!-- Banner oficial enviado (hero-banner.jpeg) preservando toda a composição -->
                     <img id="hero-banner-img" src="imagens/hero-banner.jpeg"
                         alt="CKM Clisse Martins Perfumes — Coleção Exclusiva: Bleu de Chanel, YSL Libre e Dior Sauvage"
                         class="hero-banner-img" onerror="handleHeroBannerError()" />
 
-                    <!-- Fallback visual equivalente caso o arquivo hero-banner.jpeg não esteja acessível -->
                     <div id="hero-fallback-stage" class="hero-fallback-stage hidden">
                         <div class="hero-fallback-left">
                             <svg width="260" height="150" viewBox="0 0 280 160" fill="none"
@@ -2393,7 +2315,6 @@
                     </div>
                 </div>
 
-                <!-- Barra de boas-vindas e CTAs discretos abaixo do banner -->
                 <div class="hero-subbar">
                     <div class="hero-subbar-text">
                         <h1 class="hero-subbar-title">Perfumes importados originais, <br> sua essência deixa marca</h1>
@@ -2406,7 +2327,6 @@
                     </div>
                 </div>
 
-                <!-- Destaques comerciais obrigatórios em visual minimalista preto & branco -->
                 <div class="highlights-grid">
                     <div class="highlight-box">
                         <div class="highlight-icon" aria-hidden="true">
@@ -2444,7 +2364,6 @@
                     </div>
                 </div>
 
-                <!-- Faixa animada lenta de parcelamento -->
                 <div class="installment-marquee" aria-label="Parcelamos em até 10 vezes no cartão">
                     <div class="installment-marquee-track">
                         <div class="installment-marquee-group">
@@ -2472,10 +2391,8 @@
             </div>
         </section>
 
-        <!-- 3.4. Conteúdo Principal: Catálogo + Atendimento / Encomendas -->
         <main class="container main-content">
 
-            <!-- SEÇÃO EM DESTAQUE: PROMOÇÕES (CARROSSEL LOGO ACIMA DO CATÁLOGO) -->
             <section id="promocoes" class="promo-section hidden">
                 <div id="promo-banner-wrap" class="promo-banner-wrap hidden">
                     <img id="promo-banner-img" src="" alt="Banner da promoção" class="promo-banner-img"
@@ -2516,7 +2433,6 @@
                     <span id="catalog-count-label" class="section-count font-mono">0 fragrâncias</span>
                 </div>
 
-                <!-- Barra de busca e filtro rápido de pronta entrega -->
                 <div class="catalog-controls">
                     <div class="search-box">
                         <svg class="search-icon" width="16" height="16" fill="none" stroke="currentColor"
@@ -2534,11 +2450,19 @@
                     </label>
                 </div>
 
-                <!-- Botões de Categorias (gerados pelo JavaScript) -->
                 <div id="category-pills" class="category-pills"></div>
 
                 <!-- Grade de Cartões de Perfumes -->
                 <div id="products-grid" class="products-grid"></div>
+
+                <!-- Botão "Ver mais produtos" (exibido quando há mais de 5 produtos) -->
+                <div id="load-more-container" class="load-more-wrap hidden">
+                    <button type="button" id="load-more-btn" onclick="loadAllCatalogProducts()"
+                        class="btn btn-secondary">
+                        Ver mais produtos
+                    </button>
+                    <span id="load-more-info" class="load-more-info font-mono"></span>
+                </div>
 
                 <!-- Estado vazio -->
                 <div id="products-empty" class="empty-state hidden">
@@ -2587,7 +2511,6 @@
             </section>
         </main>
 
-        <!-- 3.5. Rodapé Minimalista com Instagram e Área do Lojista -->
         <footer class="site-footer">
             <div class="container footer-inner">
                 <span>© CKM Importados — Clisse Martins Perfumes</span>
@@ -2615,7 +2538,6 @@
             </div>
         </footer>
 
-        <!-- 3.6. Botão Inferior Flutuante de Finalizar Compra (visível quando há itens na sacola) -->
         <button type="button" id="floating-checkout-bar" onclick="openCartModal()"
             class="floating-checkout-bar hidden animate-fade-up" aria-label="Finalizar compra">
             <span class="floating-checkout-left">
@@ -2630,25 +2552,20 @@
             <span id="floating-checkout-meta" class="floating-checkout-meta font-mono">0 itens • R$ 0,00</span>
         </button>
 
-        <!-- 3.7. Botão Flutuante Único do WhatsApp -->
         <div class="floating-actions">
             <button type="button"
                 onclick="openDirectWhatsApp('Olá! Vim pelo catálogo da CKM Importados (Clisse Martins Perfumes) e gostaria de atendimento.')"
                 class="floating-btn floating-whatsapp" aria-label="Falar no WhatsApp" title="WhatsApp">
-                <svg width="23" height="23" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                        d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.625.846 5.059 2.284 7.034l-1.496 5.466 5.605-1.47c1.908 1.258 4.19 1.99 6.638 1.99 6.627 0 12-5.373 12-12s-5.373-12-12-12z" />
-                </svg>
+                <img src="imagens/whatsapp.png" alt="" width="50%">
             </button>
         </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- 4. PAINEL ADMINISTRATIVO DO LOJISTA (INTACTO + BARRA DE PESQUISA)     -->
+    <!-- 4. PAINEL ADMINISTRATIVO DO LOJISTA                                   -->
     <!-- ===================================================================== -->
     <section id="view-admin" class="admin-portal hidden animate-fade-up">
 
-        <!-- 4.1. Cabeçalho do Painel Administrativo -->
         <div class="admin-header-card">
             <div>
                 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px;">
@@ -2669,7 +2586,6 @@
             </div>
         </div>
 
-        <!-- 4.2. Abas de Navegação Interna do Painel -->
         <div class="admin-tabs">
             <button type="button" onclick="switchAdminSubTab('products')" id="admin-sub-btn-products"
                 class="admin-tab-btn active">
@@ -2684,7 +2600,6 @@
             </button>
         </div>
 
-        <!-- 4.3. GERENCIAMENTO DE PERFUMES (COM NOVA BARRA DE PESQUISA) -->
         <div id="admin-sub-products">
             <div class="panel-box">
                 <div class="panel-box-header">
@@ -2697,7 +2612,6 @@
                         Fragrância</button>
                 </div>
 
-                <!-- Barra de pesquisa exclusiva para o lojista encontrar e editar produtos -->
                 <div class="admin-search-bar">
                     <div class="admin-search-wrap">
                         <svg class="search-icon" width="15" height="15" fill="none" stroke="currentColor"
@@ -2721,7 +2635,6 @@
             </div>
         </div>
 
-        <!-- 4.4. CAIXA DE ENTRADA DE PEDIDOS E MENSAGENS -->
         <div id="admin-sub-inbox" class="hidden">
             <div class="panel-box">
                 <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 16px;">Pedidos &amp; Encomendas de Clientes
@@ -2730,7 +2643,6 @@
             </div>
         </div>
 
-        <!-- 4.5. CONFIGURAÇÕES DA LOJA E ALTERAÇÃO DE SENHA -->
         <div id="admin-sub-settings" class="hidden"
             style="max-width: 600px; display: flex; flex-direction: column; gap: 16px;">
             <form onsubmit="saveStoreSettings(event)" class="panel-box"
@@ -2787,7 +2699,6 @@
                 <button type="submit" class="btn btn-primary w-full">Salvar Configurações</button>
             </form>
 
-            <!-- Seção para personalizar título e banner da categoria de Promoções -->
             <form onsubmit="savePromoSettings(event)" class="panel-box"
                 style="display: flex; flex-direction: column; gap: 14px;">
                 <div>
@@ -2834,7 +2745,6 @@
                 <button type="submit" class="btn btn-primary w-full">Salvar Promoção</button>
             </form>
 
-            <!-- Seção separada para criar e excluir categorias dos produtos -->
             <div class="panel-box" style="display: flex; flex-direction: column; gap: 14px;">
                 <div>
                     <h3 style="font-size: 1rem; font-weight: 700;">Gerenciar Categorias</h3>
@@ -2895,17 +2805,14 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 5. JANELAS MODAIS (DETALHES, SACOLA, LOGIN, EDITOR DE PERFUME)        -->
+    <!-- 5. JANELAS MODAIS                                                     -->
     <!-- ===================================================================== -->
-
-    <!-- 5.1. Modal: Detalhes do Perfume -->
     <div id="product-detail-modal" class="modal-backdrop hidden">
         <div class="modal-card modal-card-lg animate-fade-up">
             <div id="product-detail-content"></div>
         </div>
     </div>
 
-    <!-- 5.2. Modal: Sacola de Compras & Fechamento no WhatsApp -->
     <div id="cart-modal" class="modal-backdrop hidden">
         <div class="modal-card animate-fade-up">
             <div class="modal-header">
@@ -2939,7 +2846,6 @@
         </div>
     </div>
 
-    <!-- 5.2b. Modal: Pagamento via Pix & Envio de Comprovante no WhatsApp -->
     <div id="pix-checkout-modal" class="modal-backdrop hidden">
         <div class="modal-card animate-fade-up">
             <div class="modal-header">
@@ -2990,7 +2896,6 @@
         </div>
     </div>
 
-    <!-- 5.3. Modal: Login do Painel Administrativo -->
     <div id="admin-login-modal" class="modal-backdrop hidden">
         <div class="modal-card modal-card-sm animate-fade-up">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
@@ -3023,11 +2928,9 @@
                     style="font-size: 0.76rem; color: var(--danger); font-weight: 600;"></p>
                 <button type="submit" id="login-submit-btn" class="btn btn-primary w-full">Entrar no Painel</button>
             </form>
-
         </div>
     </div>
 
-    <!-- 5.4. Modal: Cadastro e Edição de Perfumes (2 Colunas) -->
     <div id="product-editor-modal" class="modal-backdrop hidden">
         <div class="modal-card modal-card-xl animate-fade-up">
             <div class="modal-header">
@@ -3047,7 +2950,6 @@
                 <input type="hidden" id="edit-prod-id" />
 
                 <div class="modal-body editor-grid">
-                    <!-- Coluna Esquerda: Informações da Fragrância -->
                     <div class="editor-section-card">
                         <div class="editor-section-title">
                             <span>Informações da Fragrância</span>
@@ -3142,7 +3044,6 @@
                         </label>
                     </div>
 
-                    <!-- Coluna Direita: Galeria de Imagens (Até 3 Fotos) -->
                     <div class="editor-section-card">
                         <div class="editor-section-title">
                             <span>Fotos do Perfume</span>
@@ -3150,7 +3051,6 @@
                                 FOTOS</span>
                         </div>
 
-                        <!-- Slot 1 (Principal) -->
                         <div class="gallery-slot-primary">
                             <div class="gallery-preview-box">
                                 <span class="gallery-slot-badge">Foto 1 • Principal</span>
@@ -3171,7 +3071,6 @@
                             </div>
                         </div>
 
-                        <!-- Slots 2 e 3 -->
                         <div class="gallery-secondary-grid">
                             <div class="gallery-slot-mini">
                                 <div class="gallery-preview-mini">
@@ -3227,7 +3126,6 @@
         </div>
     </div>
 
-    <!-- 5.5. Modal: Confirmação de Exclusão -->
     <div id="confirm-modal" class="modal-backdrop hidden">
         <div class="modal-card modal-card-sm animate-fade-up">
             <h3 id="confirm-modal-title" style="font-size: 1rem; font-weight: 700; margin-bottom: 6px;">Confirmar ação
@@ -3242,7 +3140,6 @@
         </div>
     </div>
 
-    <!-- 5.6. Modal: Política de Privacidade & LGPD -->
     <div id="privacy-modal" class="modal-backdrop hidden">
         <div class="modal-card modal-card-sm" style="max-width: 480px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
@@ -3262,9 +3159,6 @@
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- 6. BANNER LGPD E NOTIFICAÇÕES TOAST                                   -->
-    <!-- ===================================================================== -->
     <div id="lgpd-banner" class="lgpd-banner">
         <p style="font-size: 0.76rem; color: var(--text-muted); margin-bottom: 12px;">
             Utilizamos recursos essenciais de armazenamento para o funcionamento do catálogo. Consulte nossa política de
@@ -3282,9 +3176,6 @@
     <!-- 7. JAVASCRIPT + BANCO DE DADOS EM NUVEM + COMPRESSÃO DE IMAGENS       -->
     <!-- ===================================================================== -->
     <script type="module">
-        /* =========================================================================
-           7.0. IMPORTAÇÃO E CONEXÃO COM O BANCO DE DADOS EM NUVEM (MANTIDO INTACTO)
-           ========================================================================= */
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import {
             getAuth,
@@ -3319,15 +3210,14 @@
         const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : manualFirebaseConfig;
 
         const ADMIN_UID = 'YeS4dP0YEdOUc1kWLWEeXaxz7yO2';
-
-
-        // Credenciais fáceis para demonstração ao cliente
         const DEMO_ADMIN_EMAIL = 'admin@ckmimportados.com';
         const DEMO_ADMIN_PASSWORD = '123456';
 
-        // Percentual de desconto à vista e mínimo para atacado
         const CASH_DISCOUNT_RATE = 0.05;
         const WHOLESALE_MIN_QTY = 10;
+
+        /* Quantidade inicial de produtos exibidos no catálogo */
+        const INITIAL_CATALOG_LIMIT = 5;
 
         function isAdminUser(user) {
             return Boolean(user && !user.isAnonymous && user.uid === ADMIN_UID);
@@ -3402,9 +3292,6 @@
             }
         }
 
-        /* =========================================================================
-           7.1. CATÁLOGO INICIAL (REFERÊNCIA DO BANNER HERO + @ckmimportados)
-           ========================================================================= */
         const defaultProductsSeed = [
             {
                 id: 'perf-bleu-chanel',
@@ -3484,6 +3371,7 @@
             isAdminAuthenticated: false,
             currentAdminSubTab: 'products',
             selectedCategory: 'Todos',
+            showAllCatalog: false, /* Controla se o botão "Ver mais produtos" já foi clicado */
             categories: ['Masculinos', 'Femininos', 'Perfumes Árabes', 'Nicho & Compartilháveis', 'Body Splash & Kits'],
             cart: [],
             uploadedProductImages: ['', '', ''],
@@ -3503,7 +3391,6 @@
             inboxItems: []
         };
 
-        /* Utilitário de formatação monetária BRL */
         function formatBRL(value) {
             return Number(value || 0).toLocaleString('pt-BR', {
                 minimumFractionDigits: 2,
@@ -3576,9 +3463,6 @@
             });
         }
 
-        /* =========================================================================
-           7.3. INICIALIZAÇÃO DO BANCO DE DADOS E SINCRONIZAÇÃO EM TEMPO REAL
-           ========================================================================= */
         async function seedDefaultProductsIfAdmin() {
             if (!db || !isAdminUser(currentUser) || hasSeededInitialProducts || !isProductsCollectionEmpty) {
                 return;
@@ -3721,9 +3605,6 @@
             }
         }
 
-        /* =========================================================================
-           7.4. CONTROLE DE TEMA (CLARO BRANCO & ESCURO PRETO)
-           ========================================================================= */
         function toggleDarkMode() {
             const htmlEl = document.documentElement;
             const isDark = htmlEl.classList.toggle('dark');
@@ -3737,9 +3618,6 @@
             }
         }
 
-        /* =========================================================================
-           7.5. NOTIFICAÇÕES (TOAST), MODAIS E LGPD
-           ========================================================================= */
         function showToast(message) {
             const container = document.getElementById('toast-container');
             if (!container) return;
@@ -3776,7 +3654,6 @@
                     if (banner) banner.classList.add('hidden');
                 }
             } catch (err) {
-                // Ignora caso localStorage esteja bloqueado
             }
         }
 
@@ -3784,24 +3661,17 @@
             try {
                 localStorage.setItem(LGPD_STORAGE_KEY, 'true');
             } catch (err) {
-                // Ignora caso localStorage esteja bloqueado
             }
             document.getElementById('lgpd-banner').classList.add('hidden');
             showToast('Preferências de privacidade salvas.');
         }
 
-        /* =========================================================================
-           7.6. INTEGRAÇÃO COM WHATSAPP
-           ========================================================================= */
         function openDirectWhatsApp(customMessage) {
             const cleanPhone = (appState.settings.whatsapp || '5522999999999').replace(/\D/g, '');
             const encodedText = encodeURIComponent(customMessage || 'Olá! Vim pelo catálogo da CKM Importados (Clisse Martins Perfumes) e gostaria de atendimento.');
             window.open('https://wa.me/' + cleanPhone + '?text=' + encodedText, '_blank', 'noopener,noreferrer');
         }
 
-        /* =========================================================================
-           7.7. CATÁLOGO VISUAL, BUSCA E FILTROS POR CATEGORIA
-           ========================================================================= */
         function getProductImages(prod) {
             if (Array.isArray(prod.images) && prod.images.length > 0) {
                 return prod.images.filter(Boolean).slice(0, 3);
@@ -4001,6 +3871,7 @@
 
         function selectCategory(category) {
             appState.selectedCategory = category;
+            appState.showAllCatalog = false; /* Ao trocar de categoria, volta a mostrar apenas 5 */
             renderCategoryPills();
             filterAndRenderProducts();
         }
@@ -4009,7 +3880,14 @@
             document.getElementById('search-input').value = '';
             document.getElementById('filter-ready-only').checked = false;
             appState.selectedCategory = 'Todos';
+            appState.showAllCatalog = false;
             renderCategoryPills();
+            filterAndRenderProducts();
+        }
+
+        /* Carrega o restante dos produtos do catálogo quando o usuário clica no botão */
+        function loadAllCatalogProducts() {
+            appState.showAllCatalog = true;
             filterAndRenderProducts();
         }
 
@@ -4022,7 +3900,7 @@
             return (
                 '<article class="product-card" onclick="openProductDetail(\'' + escapeHtml(prod.id) + '\')">' +
                 '<div class="product-thumb">' +
-                '<img src="' + escapeHtml(prod.image) + '" alt="' + escapeHtml(prod.name) + '" onerror="this.onerror=null;this.src=\'https://placehold.co/600x600/f4f4f5/09090b?text=CKM+Importados\';" />' +
+                '<img src="' + escapeHtml(prod.image) + '" alt="' + escapeHtml(prod.name) + '" loading="lazy" onerror="this.onerror=null;this.src=\'https://placehold.co/600x600/f4f4f5/09090b?text=CKM+Importados\';" />' +
                 readyBadge +
                 promoBadge +
                 concBadge +
@@ -4138,20 +4016,39 @@
 
             const grid = document.getElementById('products-grid');
             const emptyBox = document.getElementById('products-empty');
+            const loadMoreContainer = document.getElementById('load-more-container');
+            const loadMoreInfo = document.getElementById('load-more-info');
 
             if (filteredProducts.length === 0) {
                 grid.innerHTML = '';
                 emptyBox.classList.remove('hidden');
+                if (loadMoreContainer) loadMoreContainer.classList.add('hidden');
                 return;
             }
 
             emptyBox.classList.add('hidden');
-            grid.innerHTML = filteredProducts.map(buildProductCardHtml).join('');
+
+            /* Exibe apenas 5 produtos inicialmente, a menos que o usuário busque ou clique em "Ver mais produtos" */
+            const shouldLimit = !appState.showAllCatalog && !searchText && filteredProducts.length > INITIAL_CATALOG_LIMIT;
+            const productsToRender = shouldLimit
+                ? filteredProducts.slice(0, INITIAL_CATALOG_LIMIT)
+                : filteredProducts;
+
+            grid.innerHTML = productsToRender.map(buildProductCardHtml).join('');
+
+            if (loadMoreContainer) {
+                if (shouldLimit) {
+                    const remaining = filteredProducts.length - productsToRender.length;
+                    loadMoreContainer.classList.remove('hidden');
+                    if (loadMoreInfo) {
+                        loadMoreInfo.textContent = 'Mostrando ' + productsToRender.length + ' de ' + filteredProducts.length + ' fragrâncias (+' + remaining + ' disponíveis)';
+                    }
+                } else {
+                    loadMoreContainer.classList.add('hidden');
+                }
+            }
         }
 
-        /* =========================================================================
-           7.8. MODAL DE DETALHES DO PERFUME (GALERIA COM SETAS E TRANSIÇÃO)
-           ========================================================================= */
         let detailImageSwitchTimer = null;
 
         function updateDetailGalleryUI(index) {
@@ -4212,7 +4109,6 @@
             if (!prod) return;
 
             const formattedPrice = formatBRL(prod.price);
-            const formattedCash = formatBRL(getCashPrice(prod.price));
             const images = getProductImages(prod);
             const mainImage = images[0] || 'https://placehold.co/600x750/f4f4f5/09090b?text=CKM+Importados';
 
@@ -4274,9 +4170,6 @@
             document.getElementById('product-detail-modal').classList.remove('hidden');
         }
 
-        /* =========================================================================
-           7.9. SACOLA DE COMPRAS E CHECKOUT VIA WHATSAPP
-           ========================================================================= */
         function updateCartBadge() {
             const badge = document.getElementById('cart-badge');
             const totalQty = appState.cart.reduce(function (sum, item) { return sum + item.qty; }, 0);
@@ -4587,9 +4480,6 @@
             showToast('Redirecionando para enviar o pedido e o comprovante no WhatsApp.');
         }
 
-        /* =========================================================================
-           7.10. FORMULÁRIO DE ENCOMENDA SOB CONSULTA / ATACADO
-           ========================================================================= */
         async function submitCustomQuote(event) {
             event.preventDefault();
             const name = document.getElementById('quote-name').value.trim();
@@ -4623,9 +4513,6 @@
             showToast('Solicitação enviada! Responderemos em breve no seu WhatsApp.');
         }
 
-        /* =========================================================================
-           7.11. PAINEL ADMINISTRATIVO (LOGIN, ABAS E VISIBILIDADE)
-           ========================================================================= */
         function updatePortalVisibility() {
             const storefrontEl = document.getElementById('storefront-view');
             const adminEl = document.getElementById('view-admin');
@@ -4668,7 +4555,6 @@
                 errorEl.textContent = '';
                 errorEl.classList.add('hidden');
             }
-
 
             if (!auth) {
                 const msg = 'E-mail ou senha inválidos.';
@@ -4778,9 +4664,6 @@
             }
         }
 
-        /* =========================================================================
-           7.12. CRUD DE PERFUMES COM UPLOAD OTIMIZADO + PESQUISA DO LOJISTA
-           ========================================================================= */
         function openProductEditorModal(productId) {
             const form = document.getElementById('product-editor-form');
             form.reset();
@@ -5400,12 +5283,10 @@
             showToast('Configurações salvas.');
         }
 
-        /* =========================================================================
-           7.13. EXPORTAÇÃO GLOBAL DAS FUNÇÕES PARA OS EVENTOS DO HTML
-           ========================================================================= */
         window.toggleDarkMode = toggleDarkMode;
         window.openCartModal = openCartModal;
         window.filterAndRenderProducts = filterAndRenderProducts;
+        window.loadAllCatalogProducts = loadAllCatalogProducts;
         window.resetFilters = resetFilters;
         window.openDirectWhatsApp = openDirectWhatsApp;
         window.submitCustomQuote = submitCustomQuote;
@@ -5451,9 +5332,6 @@
         window.renderAdminProductsList = renderAdminProductsList;
         window.clearAdminProductSearch = clearAdminProductSearch;
 
-        /* =========================================================================
-           7.14. INICIALIZAÇÃO AUTOMÁTICA
-           ========================================================================= */
         function initApp() {
             const logoImg = document.getElementById('brand-logo-img');
             if (logoImg && logoImg.complete && logoImg.naturalWidth === 0) {
