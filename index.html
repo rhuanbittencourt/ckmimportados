@@ -762,6 +762,12 @@
             color: var(--text-soft);
         }
 
+        /* Transição suave para os produtos carregados ao clicar em "Ver mais" */
+        .product-card.is-entering {
+            opacity: 0;
+            animation: fadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
         .product-card {
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
@@ -855,9 +861,9 @@
         .promo-banner-img {
             display: block;
             width: 100%;
-            max-height: 300px;
-            object-fit: cover;
-            object-position: center;
+            height: auto;
+            max-width: 100%;
+            object-fit: contain;
         }
 
         .promo-tag {
@@ -992,7 +998,8 @@
         .promo-banner-preview {
             position: relative;
             width: 100%;
-            height: 140px;
+            min-height: 140px;
+            height: auto;
             border-radius: var(--radius-md);
             border: 1px dashed var(--border-color);
             background-color: var(--bg-subtle);
@@ -1003,9 +1010,12 @@
         }
 
         .promo-banner-preview img {
+            display: block;
             width: 100%;
-            height: 100%;
-            object-fit: cover;
+            height: auto;
+            max-width: 100%;
+            max-height: 420px;
+            object-fit: contain;
         }
 
         .promo-toggle-btn {
@@ -1848,6 +1858,82 @@
         .cat-action-chip.del {
             background-color: var(--danger-soft);
             color: var(--danger);
+        }
+
+        /* Seletor de múltiplas categorias no editor de produto */
+        .multi-category-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 10px;
+            border-radius: var(--radius-sm);
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            min-height: 44px;
+        }
+
+        .multi-category-chip {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 500;
+            background-color: var(--bg-subtle);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.18s ease;
+        }
+
+        .multi-category-chip:hover {
+            border-color: var(--border-strong);
+            color: var(--text-main);
+        }
+
+        .multi-category-chip:focus-within {
+            box-shadow: 0 0 0 3px var(--primary-soft);
+            border-color: var(--border-strong);
+        }
+
+        .multi-category-chip.is-selected {
+            background-color: var(--primary);
+            color: var(--primary-text);
+            border-color: var(--primary);
+            font-weight: 600;
+        }
+
+        .multi-category-chip input[type="checkbox"] {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+            pointer-events: none;
+        }
+
+        .multi-category-chip::before {
+            content: "";
+            width: 13px;
+            height: 13px;
+            border-radius: 3px;
+            border: 1.5px solid currentColor;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            opacity: 0.55;
+            transition: all 0.15s ease;
+        }
+
+        .multi-category-chip.is-selected::before {
+            content: "✓";
+            font-size: 0.64rem;
+            font-weight: 800;
+            line-height: 1;
+            opacity: 1;
         }
 
         .gallery-slot-primary {
@@ -2962,36 +3048,34 @@
                                 placeholder="Ex: Bleu de Chanel Eau de Parfum" class="input-field" />
                         </div>
 
-                        <div class="form-row-2">
-                            <div>
-                                <div
-                                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
-                                    <label for="edit-prod-category" class="editor-field-label"
-                                        style="margin-bottom: 0;">Categoria *</label>
-                                    <div style="display: flex; align-items: center; gap: 4px;">
-                                        <button type="button" onclick="toggleNewCategoryBox()"
-                                            class="cat-action-chip add font-mono">+ Nova</button>
-                                        <button type="button" onclick="confirmDeleteSelectedCategory()"
-                                            class="cat-action-chip del font-mono"
-                                            title="Excluir categoria selecionada">Excluir</button>
-                                    </div>
-                                </div>
-                                <select id="edit-prod-category" class="input-field">
-                                    <option value="Masculinos">Masculinos</option>
-                                    <option value="Femininos">Femininos</option>
-                                    <option value="Perfumes Árabes">Perfumes Árabes</option>
-                                    <option value="Nicho & Compartilháveis">Nicho &amp; Compartilháveis</option>
-                                    <option value="Body Splash & Kits">Body Splash &amp; Kits</option>
-                                </select>
-                                <div id="new-category-box" class="hidden"
-                                    style="display: flex; gap: 6px; margin-top: 8px;">
-                                    <input type="text" id="new-category-input" placeholder="Nome da categoria..."
-                                        class="input-field" style="padding: 8px 10px; font-size: 0.76rem;" />
-                                    <button type="button" onclick="createNewCategory()" class="btn btn-sm btn-primary"
-                                        style="padding: 8px 12px; font-size: 0.74rem;">Criar</button>
+                        <div>
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; gap: 8px;">
+                                <span class="editor-field-label" style="margin-bottom: 0;">Categorias *</span>
+                                <div style="display: flex; align-items: center; gap: 4px;">
+                                    <button type="button" onclick="toggleNewCategoryBox()"
+                                        class="cat-action-chip add font-mono">+ Nova</button>
+                                    <button type="button" onclick="confirmDeleteSelectedCategory()"
+                                        class="cat-action-chip del font-mono"
+                                        title="Excluir categoria selecionada">Excluir</button>
                                 </div>
                             </div>
+                            <div id="edit-prod-categories-container" class="multi-category-list" role="group"
+                                aria-label="Categorias do perfume"></div>
+                            <p id="edit-prod-categories-hint"
+                                style="font-size: 0.7rem; color: var(--text-muted); margin-top: 5px;">
+                                Selecione uma ou mais categorias.
+                            </p>
+                            <div id="new-category-box" class="hidden"
+                                style="display: flex; gap: 6px; margin-top: 8px;">
+                                <input type="text" id="new-category-input" placeholder="Nome da categoria..."
+                                    class="input-field" style="padding: 8px 10px; font-size: 0.76rem;" />
+                                <button type="button" onclick="createNewCategory()" class="btn btn-sm btn-primary"
+                                    style="padding: 8px 12px; font-size: 0.74rem;">Criar</button>
+                            </div>
+                        </div>
 
+                        <div class="form-row-2">
                             <div>
                                 <label for="edit-prod-price" class="editor-field-label">Preço (R$) *</label>
                                 <div class="price-input-wrap">
@@ -3000,20 +3084,18 @@
                                         placeholder="689.90" class="input-field font-mono" />
                                 </div>
                             </div>
-                        </div>
-
-                        <div class="form-row-2">
                             <div>
                                 <label for="edit-prod-material" class="editor-field-label">Concentração</label>
                                 <input type="text" id="edit-prod-material" value="Eau de Parfum (EDP)"
                                     placeholder="Ex: EDP, EDT, Parfum, Extrait" class="input-field" />
                             </div>
-                            <div>
-                                <label for="edit-prod-specs" class="editor-field-label">Volume &amp; Notas
-                                    Principais</label>
-                                <input type="text" id="edit-prod-specs" placeholder="Ex: 100ml • Bergamota e Âmbar"
-                                    class="input-field" />
-                            </div>
+                        </div>
+
+                        <div>
+                            <label for="edit-prod-specs" class="editor-field-label">Volume &amp; Notas
+                                Principais</label>
+                            <input type="text" id="edit-prod-specs" placeholder="Ex: 100ml • Bergamota e Âmbar"
+                                class="input-field" />
                         </div>
 
                         <div>
@@ -3435,7 +3517,11 @@
                         ctx.imageSmoothingQuality = 'high';
                         ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
 
-                        const compressedDataUrl = canvas.toDataURL('image/jpeg', quality);
+                        // Converte para WebP (mais leve que JPEG); se o navegador não suportar, cai para JPEG
+                        let compressedDataUrl = canvas.toDataURL('image/webp', quality);
+                        if (!compressedDataUrl.startsWith('data:image/webp')) {
+                            compressedDataUrl = canvas.toDataURL('image/jpeg', quality);
+                        }
                         const originalKb = Math.round(file.size / 1024);
                         const compressedKb = Math.round((compressedDataUrl.length * 3) / 4 / 1024);
 
@@ -3679,26 +3765,105 @@
             return prod.image ? [prod.image] : [];
         }
 
+        /* Retorna sempre um array de categorias únicas (compatível com produtos antigos de categoria única) */
+        function getProductCategories(prod) {
+            if (prod && Array.isArray(prod.categories)) {
+                const cleaned = [];
+                prod.categories.forEach(function (c) {
+                    const name = String(c || '').trim();
+                    if (name && cleaned.indexOf(name) === -1) {
+                        cleaned.push(name);
+                    }
+                });
+                if (cleaned.length > 0) return cleaned;
+            }
+            if (prod && prod.category) {
+                const single = String(prod.category).trim();
+                if (single) return [single];
+            }
+            return [];
+        }
+
+        function productHasCategory(prod, categoryName) {
+            return getProductCategories(prod).indexOf(categoryName) !== -1;
+        }
+
+        function formatProductCategories(prod) {
+            return getProductCategories(prod).join(' • ');
+        }
+
+        function getSelectedEditorCategories() {
+            const container = document.getElementById('edit-prod-categories-container');
+            if (!container) return [];
+            const checkboxes = container.querySelectorAll('input[type="checkbox"]:checked');
+            const selected = [];
+            checkboxes.forEach(function (cb) {
+                const val = String(cb.value || '').trim();
+                if (val && selected.indexOf(val) === -1) {
+                    selected.push(val);
+                }
+            });
+            return selected;
+        }
+
+        function updateSelectedCategoriesHint() {
+            const hint = document.getElementById('edit-prod-categories-hint');
+            if (!hint) return;
+            const count = getSelectedEditorCategories().length;
+            if (count === 0) {
+                hint.textContent = 'Selecione pelo menos uma categoria.';
+            } else if (count === 1) {
+                hint.textContent = '1 categoria selecionada.';
+            } else {
+                hint.textContent = count + ' categorias selecionadas.';
+            }
+        }
+
+        function toggleCategoryChipState(checkbox) {
+            const chip = checkbox.closest('.multi-category-chip');
+            if (chip) {
+                chip.classList.toggle('is-selected', checkbox.checked);
+            }
+            updateSelectedCategoriesHint();
+        }
+
         function syncCategoriesFromProducts() {
             appState.products.forEach(function (prod) {
-                if (prod.category && appState.categories.indexOf(prod.category) === -1) {
-                    appState.categories.push(prod.category);
-                }
+                getProductCategories(prod).forEach(function (cat) {
+                    if (cat && appState.categories.indexOf(cat) === -1) {
+                        appState.categories.push(cat);
+                    }
+                });
             });
         }
 
-        function populateCategorySelect(selectedValue) {
-            const selectEl = document.getElementById('edit-prod-category');
-            if (!selectEl) return;
-            const currentVal = selectedValue || selectEl.value;
+        function populateCategorySelect(selectedValues) {
+            const container = document.getElementById('edit-prod-categories-container');
+            if (!container) return;
 
-            selectEl.innerHTML = appState.categories.map(function (cat) {
-                return '<option value="' + escapeHtml(cat) + '">' + escapeHtml(cat) + '</option>';
+            let activeList = [];
+            if (Array.isArray(selectedValues)) {
+                activeList = selectedValues.slice();
+            } else if (typeof selectedValues === 'string' && selectedValues.trim()) {
+                activeList = [selectedValues.trim()];
+            } else {
+                activeList = getSelectedEditorCategories();
+            }
+
+            container.innerHTML = appState.categories.map(function (cat) {
+                const isChecked = activeList.indexOf(cat) !== -1;
+                const safeCat = escapeHtml(cat);
+                return (
+                    '<label class="multi-category-chip' + (isChecked ? ' is-selected' : '') + '">' +
+                    '<input type="checkbox" class="edit-cat-checkbox" value="' + safeCat + '"' +
+                    (isChecked ? ' checked' : '') +
+                    ' onchange="toggleCategoryChipState(this)" />' +
+                    '<span>' + safeCat + '</span>' +
+                    '</label>'
+                );
             }).join('');
 
-            if (currentVal && appState.categories.indexOf(currentVal) !== -1) {
-                selectEl.value = currentVal;
-            }
+            updateSelectedCategoriesHint();
         }
 
         function toggleNewCategoryBox() {
@@ -3740,7 +3905,15 @@
                 }
             }
 
-            populateCategorySelect(opts.selectInEditor ? finalCategoryName : undefined);
+            if (opts.selectInEditor) {
+                const currentSelected = getSelectedEditorCategories();
+                if (currentSelected.indexOf(finalCategoryName) === -1) {
+                    currentSelected.push(finalCategoryName);
+                }
+                populateCategorySelect(currentSelected);
+            } else {
+                populateCategorySelect();
+            }
             renderCategoryPills();
             renderSettingsCategoriesList();
             return finalCategoryName;
@@ -3776,7 +3949,7 @@
             }
 
             container.innerHTML = appState.categories.map(function (cat) {
-                const count = appState.products.filter(function (p) { return p.category === cat; }).length;
+                const count = appState.products.filter(function (p) { return productHasCategory(p, cat); }).length;
                 const countLabel = count === 1 ? '1 produto' : count + ' produtos';
                 const safeCatAttr = escapeHtml(cat);
                 return (
@@ -3800,17 +3973,29 @@
             }
 
             const affectedProducts = appState.products.filter(function (p) {
-                return p.category === categoryToDelete;
+                return productHasCategory(p, categoryToDelete);
+            });
+            const movedOnlyProducts = affectedProducts.filter(function (p) {
+                return getProductCategories(p).length === 1;
             });
             const fallbackCategory = appState.categories.find(function (c) {
                 return c !== categoryToDelete;
             });
 
             document.getElementById('confirm-modal-title').textContent = 'Excluir Categoria';
-            document.getElementById('confirm-modal-text').textContent =
-                affectedProducts.length > 0
-                    ? 'Deseja excluir a categoria "' + categoryToDelete + '"? Os ' + affectedProducts.length + ' perfume(s) dela serão movidos para "' + fallbackCategory + '".'
-                    : 'Deseja excluir a categoria "' + categoryToDelete + '" permanentemente?';
+            if (affectedProducts.length === 0) {
+                document.getElementById('confirm-modal-text').textContent =
+                    'Deseja excluir a categoria "' + categoryToDelete + '" permanentemente?';
+            } else if (movedOnlyProducts.length > 0 && movedOnlyProducts.length === affectedProducts.length) {
+                document.getElementById('confirm-modal-text').textContent =
+                    'Deseja excluir a categoria "' + categoryToDelete + '"? Os ' + movedOnlyProducts.length + ' perfume(s) exclusivos dela serão movidos para "' + fallbackCategory + '".';
+            } else if (movedOnlyProducts.length > 0) {
+                document.getElementById('confirm-modal-text').textContent =
+                    'Deseja excluir a categoria "' + categoryToDelete + '"? Ela será removida de ' + affectedProducts.length + ' perfume(s), e os ' + movedOnlyProducts.length + ' que tinham apenas ela serão movidos para "' + fallbackCategory + '".';
+            } else {
+                document.getElementById('confirm-modal-text').textContent =
+                    'Deseja excluir a categoria "' + categoryToDelete + '"? Ela será removida de ' + affectedProducts.length + ' perfume(s) (que continuarão nas demais categorias).';
+            }
 
             const actionBtn = document.getElementById('confirm-modal-action-btn');
             actionBtn.onclick = async function () {
@@ -3822,8 +4007,15 @@
                     appState.selectedCategory = 'Todos';
                 }
 
+                const updatedProducts = [];
                 affectedProducts.forEach(function (prod) {
-                    prod.category = fallbackCategory;
+                    const remaining = getProductCategories(prod).filter(function (c) {
+                        return c !== categoryToDelete;
+                    });
+                    const nextCategories = remaining.length > 0 ? remaining : [fallbackCategory];
+                    prod.categories = nextCategories;
+                    prod.category = nextCategories[0];
+                    updatedProducts.push({ id: prod.id, category: nextCategories[0], categories: nextCategories });
                 });
 
                 saveLocalStoreSnapshot();
@@ -3831,17 +4023,24 @@
                 if (db && currentUser && !isLocalAdminSession) {
                     try {
                         await setDoc(getPublicDoc('settings', 'main'), { categories: appState.categories }, { merge: true });
-                        for (const prod of affectedProducts) {
-                            await setDoc(getPublicDoc('products', prod.id), { category: fallbackCategory }, { merge: true });
+                        for (const upd of updatedProducts) {
+                            await setDoc(getPublicDoc('products', upd.id), {
+                                category: upd.category,
+                                categories: upd.categories
+                            }, { merge: true });
                         }
                     } catch (err) {
                         console.warn('Categoria atualizada localmente:', err);
                     }
                 }
 
-                populateCategorySelect(fallbackCategory);
+                const currentEditorSelected = getSelectedEditorCategories().filter(function (c) {
+                    return c !== categoryToDelete;
+                });
+                populateCategorySelect(currentEditorSelected);
                 renderCategoryPills();
                 renderSettingsCategoriesList();
+                renderPromoProducts();
                 filterAndRenderProducts();
                 renderAdminProductsList();
                 closeModal('confirm-modal');
@@ -3852,9 +4051,12 @@
         }
 
         function confirmDeleteSelectedCategory() {
-            const selectEl = document.getElementById('edit-prod-category');
-            if (!selectEl) return;
-            confirmDeleteCategoryByName(selectEl.value);
+            const selected = getSelectedEditorCategories();
+            if (selected.length !== 1) {
+                showToast('Selecione apenas 1 categoria para excluir por aqui ou use Configurações da Loja.');
+                return;
+            }
+            confirmDeleteCategoryByName(selected[0]);
         }
 
         function renderCategoryPills() {
@@ -3889,6 +4091,16 @@
         function loadAllCatalogProducts() {
             appState.showAllCatalog = true;
             filterAndRenderProducts();
+
+            /* Aplica animação suave apenas nos cards recém-carregados (a partir do 6º) */
+            const cards = document.querySelectorAll('#products-grid .product-card');
+            cards.forEach(function (card, index) {
+                if (index >= INITIAL_CATALOG_LIMIT) {
+                    const staggerDelay = Math.min((index - INITIAL_CATALOG_LIMIT) * 60, 420);
+                    card.classList.add('is-entering');
+                    card.style.animationDelay = staggerDelay + 'ms';
+                }
+            });
         }
 
         function buildProductCardHtml(prod) {
@@ -3906,7 +4118,7 @@
                 concBadge +
                 '</div>' +
                 '<div class="product-body">' +
-                '<span class="product-cat">' + escapeHtml(prod.category) + '</span>' +
+                '<span class="product-cat">' + escapeHtml(formatProductCategories(prod)) + '</span>' +
                 '<h3 class="product-title">' + escapeHtml(prod.name) + '</h3>' +
                 '<p class="product-specs-pill">' + escapeHtml(prod.specs || '') + '</p>' +
                 '<p class="product-desc">' + escapeHtml(prod.description) + '</p>' +
@@ -3998,11 +4210,12 @@
             const readyOnly = document.getElementById('filter-ready-only').checked;
 
             const filteredProducts = appState.products.filter(function (prod) {
-                const matchCategory = appState.selectedCategory === 'Todos' || prod.category === appState.selectedCategory;
+                const prodCategories = getProductCategories(prod);
+                const matchCategory = appState.selectedCategory === 'Todos' || prodCategories.indexOf(appState.selectedCategory) !== -1;
                 const matchReady = !readyOnly || prod.readyToShip;
                 const matchSearch = !searchText ||
                     prod.name.toLowerCase().includes(searchText) ||
-                    prod.category.toLowerCase().includes(searchText) ||
+                    prodCategories.some(function (cat) { return cat.toLowerCase().includes(searchText); }) ||
                     (prod.specs || '').toLowerCase().includes(searchText) ||
                     (prod.material || '').toLowerCase().includes(searchText) ||
                     prod.description.toLowerCase().includes(searchText);
@@ -4147,7 +4360,7 @@
                 '<div class="modal-body" style="display: flex; flex-direction: column; justify-content: space-between; gap: 16px;">' +
                 '<div>' +
                 '<div style="display: flex; justify-content: space-between; align-items: center;">' +
-                '<span class="font-mono" style="font-size: 0.7rem; color: var(--text-soft); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;">' + escapeHtml(prod.category) + '</span>' +
+                '<span class="font-mono" style="font-size: 0.7rem; color: var(--text-soft); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;">' + escapeHtml(formatProductCategories(prod)) + '</span>' +
                 '<button type="button" onclick="closeModal(\'product-detail-modal\')" class="icon-btn" style="width: 30px; height: 30px;">✕</button>' +
                 '</div>' +
                 '<h3 style="font-family: var(--font-serif); font-size: 1.65rem; font-weight: 600; line-height: 1.16; margin: 6px 0;">' + escapeHtml(prod.name) + '</h3>' +
@@ -4669,7 +4882,8 @@
             form.reset();
             appState.uploadedProductImages = ['', '', ''];
             document.getElementById('new-category-box').classList.add('hidden');
-            populateCategorySelect();
+            syncCategoriesFromProducts();
+            populateCategorySelect([]);
 
             for (let i = 0; i < 3; i++) {
                 document.getElementById('edit-prod-preview-' + i).src = 'https://placehold.co/400x500/f4f4f5/09090b?text=Foto+' + (i + 1);
@@ -4683,7 +4897,7 @@
                 document.getElementById('editor-modal-title').textContent = 'Editar Perfume';
                 document.getElementById('edit-prod-id').value = prod.id;
                 document.getElementById('edit-prod-name').value = prod.name;
-                populateCategorySelect(prod.category);
+                populateCategorySelect(getProductCategories(prod));
                 document.getElementById('edit-prod-price').value = prod.price;
                 document.getElementById('edit-prod-material').value = prod.material;
                 document.getElementById('edit-prod-specs').value = prod.specs;
@@ -4754,7 +4968,12 @@
             event.preventDefault();
             const id = document.getElementById('edit-prod-id').value || ('perf-' + Date.now());
             const name = document.getElementById('edit-prod-name').value.trim();
-            const category = document.getElementById('edit-prod-category').value;
+            const selectedCategories = getSelectedEditorCategories();
+            if (selectedCategories.length === 0) {
+                showToast('Selecione pelo menos uma categoria para o perfume.');
+                return;
+            }
+            const category = selectedCategories[0];
             const price = parseFloat(document.getElementById('edit-prod-price').value);
             const material = document.getElementById('edit-prod-material').value.trim() || 'Eau de Parfum (EDP)';
             const specs = document.getElementById('edit-prod-specs').value.trim() || '100ml • Fragrância Importada Original';
@@ -4776,6 +4995,7 @@
                 id: id,
                 name: name,
                 category: category,
+                categories: selectedCategories,
                 price: price,
                 material: material,
                 specs: specs,
@@ -4892,9 +5112,10 @@
 
             const filtered = appState.products.filter(function (prod) {
                 if (!query) return true;
+                const prodCategories = getProductCategories(prod);
                 return (
                     (prod.name || '').toLowerCase().includes(query) ||
-                    (prod.category || '').toLowerCase().includes(query) ||
+                    prodCategories.some(function (cat) { return cat.toLowerCase().includes(query); }) ||
                     (prod.material || '').toLowerCase().includes(query) ||
                     (prod.specs || '').toLowerCase().includes(query)
                 );
@@ -4940,7 +5161,7 @@
                     promoBadgeHtml +
                     '</div>' +
                     '<p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;">' +
-                    escapeHtml(prod.category) + ' • ' + escapeHtml(prod.material) + ' • <strong class="font-mono" style="color: var(--text-main);">R$ ' + formattedPrice + '</strong>' +
+                    escapeHtml(formatProductCategories(prod)) + ' • ' + escapeHtml(prod.material) + ' • <strong class="font-mono" style="color: var(--text-main);">R$ ' + formattedPrice + '</strong>' +
                     '</p>' +
                     '</div>' +
                     '</div>' +
@@ -5314,6 +5535,7 @@
         window.createCategoryFromSettings = createCategoryFromSettings;
         window.confirmDeleteSelectedCategory = confirmDeleteSelectedCategory;
         window.confirmDeleteCategoryByName = confirmDeleteCategoryByName;
+        window.toggleCategoryChipState = toggleCategoryChipState;
         window.switchDetailImage = switchDetailImage;
         window.stepDetailImage = stepDetailImage;
         window.selectCategory = selectCategory;
