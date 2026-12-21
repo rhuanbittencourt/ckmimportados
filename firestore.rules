@@ -1,0 +1,108 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Aceita UID fixo do lojista ou Custom Claim admin=true (atribuída somente via Admin SDK)
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider != 'anonymous'
+        && (
+          request.auth.uid == 'YeS4dP0YEdOUc1kWLWEeXaxz7yO2'
+          || request.auth.token.admin == true
+        );
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidProductWrite() {
+      let data = request.resource.data;
+      return data.keys().hasAll([
+          'id', 'name', 'category', 'categories', 'price',
+          'material', 'specs', 'readyToShip', 'isPromo',
+          'image', 'images', 'description', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'name', 'category', 'categories', 'price',
+          'material', 'specs', 'readyToShip', 'isPromo',
+          'image', 'images', 'description', 'createdAt'
+        ])
+        && isValidString(data.id, 1, 80)
+        && isValidString(data.name, 2, 120)
+        && isValidString(data.category, 1, 50)
+        && data.categories is list && data.categories.size() >= 1 && data.categories.size() <= 10
+        && data.price is number && data.price >= 1 && data.price <= 100000
+        && isValidString(data.material, 0, 80)
+        && isValidString(data.specs, 0, 160)
+        && data.readyToShip is bool
+        && data.isPromo is bool
+        && isValidString(data.image, 1, 500000)
+        && data.images is list && data.images.size() >= 1 && data.images.size() <= 3
+        && isValidString(data.description, 0, 1500)
+        && (data.createdAt is number || data.createdAt is timestamp);
+    }
+
+    // 1. Catálogo público (leitura pública, escrita somente admin)
+    match /artifacts/{appId}/public/data/products/{productId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidProductWrite();
+      allow delete: if isAdmin();
+    }
+
+    // 2. Configurações públicas (sem chave Pix/CPF!)
+    match /artifacts/{appId}/public/data/settings/main {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly([
+          'whatsapp', 'promoTitle', 'promoBannerImage', 'categories'
+        ]);
+      allow delete: if false;
+    }
+
+    // 3. Configurações privadas do lojista (chave Pix, nome favorecido, banco)
+    match /artifacts/{appId}/private/settings {
+      allow read, write: if isAdmin();
+    }
+
+    // 4. Inbox privado de pedidos e encomendas (ID aleatório via addDoc)
+    match /artifacts/{appId}/private/data/inbox/{orderId} {
+      allow read, update, delete: if isAdmin();
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasAll([
+          'type', 'customer', 'summary', 'total',
+          'status', 'time', 'createdAt', 'ownerUid'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'type', 'customer', 'customerName', 'customerWhatsapp',
+          'summary', 'items', 'estimatedTotal', 'total',
+          'status', 'time', 'createdAt', 'ownerUid'
+        ])
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.type in ['SACOLA', 'ATACADO', 'ENCOMENDA']
+        && request.resource.data.status in ['Nova Solicitação', 'Aguardando conferência']
+        && isValidString(request.resource.data.customer, 2, 140)
+        && isValidString(request.resource.data.summary, 1, 1500)
+        && isValidString(request.resource.data.total, 1, 80)
+        && isValidString(request.resource.data.time, 4, 10)
+        && (!('customerName' in request.resource.data) || isValidString(request.resource.data.customerName, 1, 100))
+        && (!('customerWhatsapp' in request.resource.data) || isValidString(request.resource.data.customerWhatsapp, 10, 20))
+        && (!('estimatedTotal' in request.resource.data) || (
+          request.resource.data.estimatedTotal is number
+          && request.resource.data.estimatedTotal >= 0
+          && request.resource.data.estimatedTotal <= 1000000
+        ))
+        && (!('items' in request.resource.data) || (
+          request.resource.data.items is list
+          && request.resource.data.items.size() >= 1
+          && request.resource.data.items.size() <= 50
+        ));
+    }
+
+    // 5. Bloqueio padrão total (inclui o caminho antigo public/data/inbox)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
