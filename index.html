@@ -1564,6 +1564,11 @@
             padding: 16px;
         }
 
+        /* Pop-up sobreposto acima de outros modais (ex.: identificação sobre a sacola) */
+        .modal-backdrop-top {
+            z-index: 55;
+        }
+
         .modal-card {
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
@@ -1620,6 +1625,44 @@
             font-size: 0.68rem;
             font-weight: 700;
             letter-spacing: 0.06em;
+        }
+
+        /* Resumo rápido e ações do modal de identificação no checkout */
+        .checkout-order-summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 11px 14px;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            margin-bottom: 16px;
+            font-size: 0.78rem;
+        }
+
+        .checkout-order-summary-label {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .checkout-order-summary-value {
+            color: var(--text-main);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .checkout-error-msg {
+            font-size: 0.76rem;
+            color: var(--danger);
+            font-weight: 600;
+            margin-top: -4px;
+        }
+
+        .checkout-modal-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 4px;
         }
 
         .product-detail-grid {
@@ -2409,7 +2452,7 @@
                         <div>
                             <span class="highlight-label">Vendas no Atacado</span>
                             <p id="wholesale-highlight-title" class="highlight-title">Valores diferenciados no atacado a
-                                partir de 10 perfumes.</p>
+                                partir de 5 perfumes.</p>
                             <p class="highlight-note">Condições especiais para pedidos em quantidade.</p>
                         </div>
                     </div>
@@ -2505,12 +2548,12 @@
                 <!-- Grade de Cartões de Perfumes -->
                 <div id="products-grid" class="products-grid"></div>
 
-                <!-- Botão "Ver mais produtos" (exibido quando há mais de 5 produtos) -->
+                <!-- Botão "Ver mais produtos" (paginação progressiva de 5 em 5) -->
                 <div id="load-more-container" class="load-more-wrap hidden">
                     <button type="button" id="load-more-btn" class="btn btn-secondary">
                         Ver mais produtos
                     </button>
-                    <span id="load-more-info" class="load-more-info font-mono"></span>
+                    <span id="load-more-info" class="load-more-info font-mono" aria-live="polite"></span>
                 </div>
 
                 <!-- Estado vazio -->
@@ -2910,6 +2953,50 @@
         </div>
     </div>
 
+    <!-- Modal de identificação do cliente ao finalizar pedido no WhatsApp -->
+    <div id="checkout-name-modal" class="modal-backdrop modal-backdrop-top hidden" role="dialog" aria-modal="true"
+        aria-labelledby="checkout-name-modal-title">
+        <div class="modal-card modal-card-sm animate-fade-up">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                <span class="modal-pill font-mono">IDENTIFICAÇÃO</span>
+                <button type="button" id="close-checkout-name-modal-btn" class="icon-btn"
+                    aria-label="Fechar identificação do pedido" style="width: 30px; height: 30px;">✕</button>
+            </div>
+
+            <h3 id="checkout-name-modal-title"
+                style="font-family: var(--font-serif); font-size: 1.38rem; font-weight: 600; margin-bottom: 6px;">
+                Qual é o seu nome?
+            </h3>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 14px;">
+                Informe seu nome para enviarmos junto com os itens do seu pedido e facilitar seu atendimento no WhatsApp.
+            </p>
+
+            <div class="checkout-order-summary">
+                <span id="checkout-modal-summary-label" class="checkout-order-summary-label">0 itens na sacola</span>
+                <span id="checkout-modal-summary-total" class="checkout-order-summary-value font-mono">R$ 0,00</span>
+            </div>
+
+            <form id="checkout-name-form" novalidate style="display: flex; flex-direction: column; gap: 12px;">
+                <div>
+                    <label for="checkout-customer-name"
+                        style="display: block; font-size: 0.76rem; font-weight: 600; margin-bottom: 5px;">
+                        Seu nome completo *
+                    </label>
+                    <input type="text" id="checkout-customer-name" required minlength="2" maxlength="100"
+                        autocomplete="name" placeholder="Ex.: Maria Silva" class="input-field" />
+                </div>
+
+                <p id="checkout-name-error" class="checkout-error-msg hidden" role="alert"></p>
+
+                <div class="checkout-modal-actions">
+                    <button type="button" id="cancel-checkout-name-btn" class="btn btn-sm btn-secondary">Voltar</button>
+                    <button type="submit" id="checkout-name-submit-btn" class="btn btn-sm btn-primary"
+                        style="flex: 1;">Enviar no WhatsApp</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <div id="admin-login-modal" class="modal-backdrop hidden">
         <div class="modal-card modal-card-sm animate-fade-up">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
@@ -3240,7 +3327,8 @@
         // Parâmetros de negócio e limites de segurança
         const CASH_DISCOUNT_RATE = 0.05;
         const WHOLESALE_MIN_QTY = 5; // Ajuste para 5 se desejar atacado a partir de 5 perfumes
-        const INITIAL_CATALOG_LIMIT = 5;
+        const INITIAL_CATALOG_LIMIT = 5; // Quantidade inicial exibida no catálogo
+        const CATALOG_LOAD_STEP = 5; // Quantidade adicional carregada a cada clique em "Ver mais"
         const MAX_ITEM_QTY = 100;
         const MAX_CART_DISTINCT_ITEMS = 50;
         const MIN_PRODUCT_PRICE = 1;
@@ -3288,6 +3376,18 @@
 
         function clampString(val, maxLen) {
             return String(val ?? '').trim().slice(0, maxLen);
+        }
+
+        /**
+         * Remove quebras de linha e caracteres de controle do nome do cliente
+         * para evitar injeção de linhas falsas na mensagem do WhatsApp.
+         */
+        function sanitizeSingleLineName(rawName, maxLen) {
+            const cleaned = String(rawName ?? '')
+                .replace(/[\r\n\t\x00-\x1F\x7F]+/g, ' ')
+                .replace(/\s{2,}/g, ' ')
+                .trim();
+            return cleaned.slice(0, maxLen || 100);
         }
 
         function roundCurrency(val) {
@@ -3538,7 +3638,8 @@
             isAdminAuthenticated: false,
             currentAdminSubTab: 'products',
             selectedCategory: 'Todos',
-            showAllCatalog: false,
+            // Quantidade máxima de perfumes renderizados no catálogo atual (inicia em 5 e cresce +5 por clique)
+            visibleCatalogCount: INITIAL_CATALOG_LIMIT,
             categories: ['Masculinos', 'Femininos', 'Perfumes Árabes', 'Nicho & Compartilháveis', 'Body Splash & Kits'],
             // Carrinho armazena somente { productId, qty } — preços sempre relidos do catálogo
             cart: [],
@@ -3857,6 +3958,13 @@
             if (modal) modal.classList.add('hidden');
             if (modalId === 'confirm-modal') {
                 pendingConfirmAction = null;
+            }
+            if (modalId === 'checkout-name-modal') {
+                const errEl = document.getElementById('checkout-name-error');
+                if (errEl) {
+                    errEl.textContent = '';
+                    errEl.classList.add('hidden');
+                }
             }
         }
 
@@ -4461,7 +4569,7 @@
 
         function selectCategory(category) {
             appState.selectedCategory = category;
-            appState.showAllCatalog = false;
+            appState.visibleCatalogCount = INITIAL_CATALOG_LIMIT;
             renderCategoryPills();
             filterAndRenderProducts();
         }
@@ -4470,14 +4578,22 @@
             document.getElementById('search-input').value = '';
             document.getElementById('filter-ready-only').checked = false;
             appState.selectedCategory = 'Todos';
-            appState.showAllCatalog = false;
+            appState.visibleCatalogCount = INITIAL_CATALOG_LIMIT;
             renderCategoryPills();
             filterAndRenderProducts();
         }
 
-        function loadAllCatalogProducts() {
-            appState.showAllCatalog = true;
-            filterAndRenderProducts(true);
+        /**
+         * Avança a exibição do catálogo em lotes de 5 produtos por clique,
+         * preservando os cartões já renderizados no DOM para manter o carregamento leve.
+         */
+        function loadMoreCatalogProducts() {
+            const grid = document.getElementById('products-grid');
+            const previousCount = grid
+                ? grid.querySelectorAll(':scope > .product-card').length
+                : appState.visibleCatalogCount;
+            appState.visibleCatalogCount = previousCount + CATALOG_LOAD_STEP;
+            filterAndRenderProducts(previousCount);
         }
 
         function buildProductCardHtml(prod, options) {
@@ -4659,7 +4775,7 @@
             });
         }
 
-        function filterAndRenderProducts(animateNew) {
+        function filterAndRenderProducts(animateFromIndex) {
             const searchQuery = (document.getElementById('search-input').value || '').toLowerCase().trim();
             const readyOnly = document.getElementById('filter-ready-only').checked;
 
@@ -4695,22 +4811,45 @@
 
             emptyState.classList.add('hidden');
 
-            const isFiltering = Boolean(searchQuery) || readyOnly || appState.selectedCategory !== 'Todos';
-            const shouldLimit = !isFiltering && !appState.showAllCatalog && filtered.length > INITIAL_CATALOG_LIMIT;
-            const visibleProducts = shouldLimit ? filtered.slice(0, INITIAL_CATALOG_LIMIT) : filtered;
+            // Paginação aplicada sempre que o total filtrado ultrapassar o limite visível atual
+            const shouldLimit = filtered.length > appState.visibleCatalogCount;
+            const visibleProducts = shouldLimit ? filtered.slice(0, appState.visibleCatalogCount) : filtered;
 
-            grid.innerHTML = visibleProducts.map(function (prod, idx) {
-                const options = (animateNew === true && idx >= INITIAL_CATALOG_LIMIT)
-                    ? { animateDelayMs: Math.min((idx - INITIAL_CATALOG_LIMIT) * 60, 480) }
-                    : undefined;
-                return buildProductCardHtml(prod, options);
-            }).join('');
+            // Anexa apenas os novos cartões quando o usuário clica em "Ver mais" (evita recriar os já visíveis)
+            const existingCards = grid.querySelectorAll(':scope > .product-card');
+            const canAppendIncrementally =
+                typeof animateFromIndex === 'number' &&
+                animateFromIndex > 0 &&
+                animateFromIndex < visibleProducts.length &&
+                existingCards.length === animateFromIndex &&
+                Array.prototype.every.call(existingCards, function (card, idx) {
+                    return card.dataset.id === visibleProducts[idx].id;
+                });
+
+            if (canAppendIncrementally) {
+                const newCardsHtml = visibleProducts.slice(animateFromIndex).map(function (prod, offset) {
+                    return buildProductCardHtml(prod, {
+                        animateDelayMs: Math.min(offset * 60, 480)
+                    });
+                }).join('');
+                grid.insertAdjacentHTML('beforeend', newCardsHtml);
+            } else {
+                grid.innerHTML = visibleProducts.map(function (prod, idx) {
+                    const options = (typeof animateFromIndex === 'number' && idx >= animateFromIndex)
+                        ? { animateDelayMs: Math.min((idx - animateFromIndex) * 60, 480) }
+                        : undefined;
+                    return buildProductCardHtml(prod, options);
+                }).join('');
+            }
 
             if (loadMoreContainer && loadMoreBtn && loadMoreInfo) {
                 if (shouldLimit) {
-                    const remaining = filtered.length - INITIAL_CATALOG_LIMIT;
-                    loadMoreBtn.textContent = remaining === 1 ? 'Ver mais 1 produto' : 'Ver mais ' + remaining + ' produtos';
-                    loadMoreInfo.textContent = 'Mostrando ' + INITIAL_CATALOG_LIMIT + ' de ' + filtered.length + ' fragrâncias';
+                    const remaining = filtered.length - visibleProducts.length;
+                    const nextBatchCount = Math.min(CATALOG_LOAD_STEP, remaining);
+                    loadMoreBtn.textContent = nextBatchCount === 1
+                        ? 'Ver mais 1 produto'
+                        : 'Ver mais ' + nextBatchCount + ' produtos';
+                    loadMoreInfo.textContent = 'Mostrando ' + visibleProducts.length + ' de ' + filtered.length + ' fragrâncias';
                     loadMoreContainer.classList.remove('hidden');
                 } else {
                     loadMoreContainer.classList.add('hidden');
@@ -4830,7 +4969,7 @@
         }
 
         // ---------------------------------------------------------------------
-        // 6.11. SACOLA COM VALIDAÇÃO RÍGIDA DE QUANTIDADE E RELEITURA DE PREÇO
+        // 6.11. SACOLA COM VALIDAÇÃO RÍGIDA DE QUANTIDADE E IDENTIFICAÇÃO
         // ---------------------------------------------------------------------
         function getValidatedCartEntries() {
             const validEntries = [];
@@ -4978,33 +5117,149 @@
             document.getElementById('cart-cash-price').textContent = 'R$ ' + formatBRL(getCashPrice(total));
         }
 
-        async function checkoutViaWhatsApp() {
+        /**
+         * Abre o pop-up solicitando o nome do cliente antes de concluir o envio
+         * do pedido para o WhatsApp e registrar no painel do lojista.
+         */
+        function openCheckoutNameModal() {
             const entries = getValidatedCartEntries();
-            if (entries.length === 0) return;
+            if (entries.length === 0) {
+                showToast('Sua sacola está vazia.');
+                return;
+            }
 
-            const btn = document.getElementById('checkout-whatsapp-btn');
-            if (btn) btn.disabled = true;
+            const totalQty = entries.reduce(function (sum, entry) { return sum + entry.qty; }, 0);
+            const totalVal = entries.reduce(function (sum, entry) { return sum + entry.subtotal; }, 0);
+
+            const summaryLabel = document.getElementById('checkout-modal-summary-label');
+            const summaryTotal = document.getElementById('checkout-modal-summary-total');
+            if (summaryLabel) {
+                summaryLabel.textContent = totalQty === 1 ? '1 perfume na sacola' : totalQty + ' perfumes na sacola';
+            }
+            if (summaryTotal) {
+                summaryTotal.textContent = 'R$ ' + formatBRL(totalVal);
+            }
+
+            const errEl = document.getElementById('checkout-name-error');
+            if (errEl) {
+                errEl.textContent = '';
+                errEl.classList.add('hidden');
+            }
+
+            const modal = document.getElementById('checkout-name-modal');
+            if (modal) modal.classList.remove('hidden');
+
+            const nameInput = document.getElementById('checkout-customer-name');
+            if (nameInput) {
+                requestAnimationFrame(function () {
+                    nameInput.focus();
+                });
+            }
+        }
+
+        /**
+         * Valida o nome informado no modal, registra o pré-pedido no Firestore
+         * e direciona o cliente ao WhatsApp com o nome destacado junto aos itens.
+         */
+        async function checkoutViaWhatsApp(event) {
+            if (event && typeof event.preventDefault === 'function') {
+                event.preventDefault();
+            }
+
+            const entries = getValidatedCartEntries();
+            if (entries.length === 0) {
+                closeModal('checkout-name-modal');
+                showToast('Sua sacola está vazia.');
+                return;
+            }
+
+            const nameInput = document.getElementById('checkout-customer-name');
+            const errorEl = document.getElementById('checkout-name-error');
+            const submitBtn = document.getElementById('checkout-name-submit-btn');
+
+            const customerName = sanitizeSingleLineName(nameInput ? nameInput.value : '', 100);
+            if (customerName.length < 2) {
+                if (errorEl) {
+                    errorEl.textContent = 'Por favor, informe seu nome (mínimo 2 caracteres) para continuar.';
+                    errorEl.classList.remove('hidden');
+                }
+                if (nameInput) nameInput.focus();
+                return;
+            }
+
+            if (errorEl) {
+                errorEl.textContent = '';
+                errorEl.classList.add('hidden');
+            }
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Enviando...';
+            }
 
             try {
                 let total = 0;
                 let totalQty = 0;
-                const lines = ['Olá! Gostaria de finalizar meu pedido na CKM Importados (Clisse Martins Perfumes):', ''];
+                const now = new Date();
+                const dateStr = now.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+                const timeStr = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+                const cashDiscountPct = Math.round(CASH_DISCOUNT_RATE * 100);
+                // Remove marcadores de formatação do WhatsApp no nome para não quebrar negrito/itálico
+                const waCustomerName = customerName.replace(/[*_~`]/g, '').trim() || customerName;
+                const divider = '────────────────────';
                 const structuredItems = [];
+                const itemLines = [];
 
-                entries.forEach(function (entry) {
+                entries.forEach(function (entry, index) {
                     total = roundCurrency(total + entry.subtotal);
                     totalQty += entry.qty;
                     structuredItems.push({ productId: entry.product.id, qty: entry.qty });
-                    lines.push('- ' + entry.qty + 'x ' + entry.product.name + ' (est.: R$ ' + formatBRL(entry.subtotal) + ')');
+
+                    const availability = entry.product.readyToShip ? 'Pronta entrega' : 'Sob encomenda';
+                    const itemName = sanitizeSingleLineName(entry.product.name || '', 120).replace(/[*_~`]/g, '').trim() || 'Perfume';
+                    const qtyDetails = entry.qty > 1
+                        ? entry.qty + ' un. (R$ ' + formatBRL(entry.product.price) + ' cada)'
+                        : '1 un.';
+
+                    if (index > 0) {
+                        itemLines.push('');
+                    }
+                    itemLines.push((index + 1) + '. *' + itemName + '*');
+                    itemLines.push('   Qtd.: ' + qtyDetails + ' • ' + availability + ' • *R$ ' + formatBRL(entry.subtotal) + '*');
                 });
 
-                lines.push('');
-                lines.push('Total estimado: R$ ' + formatBRL(total));
-                lines.push('À vista (5% off estimado): R$ ' + formatBRL(getCashPrice(total)));
-                lines.push('(Valores sujeitos à conferência do catálogo pelo atendimento.)');
+                const qtyLabel = totalQty === 1 ? '1 perfume' : totalQty + ' perfumes';
+                const lines = [
+                    '*NOVO PEDIDO — CKM IMPORTADOS*',
+                    '_Clisse Martins Perfumes_',
+                    '',
+                    'Olá! Montei meu pedido pelo catálogo online e gostaria de finalizar o atendimento.',
+                    '',
+                    '*Cliente:* ' + waCustomerName,
+                    '*Data:* ' + dateStr + ' às ' + timeStr,
+                    '*Quantidade:* ' + qtyLabel,
+                    '',
+                    divider,
+                    '*ITENS DO PEDIDO*',
+                    ''
+                ].concat(itemLines, [
+                    '',
+                    divider,
+                    '*RESUMO DO PEDIDO (estimativa)*',
+                    '',
+                    '• *Total:* R$ ' + formatBRL(total),
+                    '• *À vista (' + cashDiscountPct + '% off):* R$ ' + formatBRL(getCashPrice(total)),
+                    '• *Cartão:* em até 10x.'
+                ]);
+
                 if (totalQty >= WHOLESALE_MIN_QTY) {
-                    lines.push('Quantidade de atacado: ' + totalQty + ' perfumes (solicito cotação diferenciada).');
+                    lines.push('• *Atacado:* pedido com ' + totalQty + ' perfumes _(solicito valores diferenciados)_');
                 }
+
+                lines.push('');
+                lines.push('_Valores e disponibilidade sujeitos à confirmação._');
+                lines.push('');
+                lines.push('Aguardo o retorno para combinarmos o pagamento e a entrega.');
 
                 const summaryText = entries.map(function (e) {
                     return e.qty + 'x ' + e.product.name;
@@ -5013,7 +5268,8 @@
                 if (db && currentUser) {
                     const orderRecord = {
                         type: totalQty >= WHOLESALE_MIN_QTY ? 'ATACADO' : 'SACOLA',
-                        customer: 'Cliente (via WhatsApp)',
+                        customer: (customerName + ' (via WhatsApp)').slice(0, 140),
+                        customerName: customerName,
                         summary: summaryText,
                         items: structuredItems,
                         estimatedTotal: total,
@@ -5034,12 +5290,17 @@
                 const opened = openDirectWhatsApp(lines.join('\n'));
                 if (opened) {
                     appState.cart = [];
+                    if (nameInput) nameInput.value = '';
                     updateCartBadge();
+                    closeModal('checkout-name-modal');
                     closeModal('cart-modal');
                     showToast('Redirecionando ao WhatsApp...');
                 }
             } finally {
-                if (btn) btn.disabled = false;
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Enviar no WhatsApp';
+                }
             }
         }
 
@@ -5055,7 +5316,7 @@
                 return;
             }
 
-            const name = clampString(document.getElementById('quote-name').value, 100);
+            const name = sanitizeSingleLineName(document.getElementById('quote-name').value, 100);
             const rawWhatsapp = clampString(document.getElementById('quote-whatsapp').value, 25);
             const cleanWhatsapp = normalizeBrazilWhatsApp(rawWhatsapp);
             const notes = clampString(document.getElementById('quote-notes').value, 1000);
@@ -5345,7 +5606,10 @@
         }
 
         async function handleProductImageUpload(event, slotIndex) {
-            if (!requireAdminSession('enviar imagens')) return;
+            if (!requireAdminSession('enviar fotos')) {
+                event.target.value = '';
+                return;
+            }
             const file = event.target.files && event.target.files[0];
             if (!file) return;
 
@@ -5353,14 +5617,13 @@
             statusEl.textContent = 'Validando e otimizando foto ' + (slotIndex + 1) + '...';
 
             try {
-                const result = await validateAndCompressImage(file, 900, 0.80, MAX_PRODUCT_DATA_URL_LEN);
-                appState.uploadedProductImages[slotIndex] = result.dataUrl;
+                const compressed = await validateAndCompressImage(file, 960, 0.80, MAX_PRODUCT_DATA_URL_LEN);
+                appState.uploadedProductImages[slotIndex] = compressed.dataUrl;
                 const urlInput = document.getElementById('edit-prod-url-' + slotIndex);
                 if (urlInput) urlInput.value = '';
-                updateProductImageSlotPreview(slotIndex, result.dataUrl, 'Foto ' + (slotIndex + 1));
+                updateProductImageSlotPreview(slotIndex, compressed.dataUrl, 'Foto ' + (slotIndex + 1));
                 statusEl.textContent =
-                    'Foto ' + (slotIndex + 1) + ' otimizada: ' + result.originalKb + ' KB → ' + result.compressedKb + ' KB (' + result.width + '×' + result.height + 'px).';
-                showToast('Foto ' + (slotIndex + 1) + ' carregada.');
+                    'Foto ' + (slotIndex + 1) + ' pronta: ' + compressed.originalKb + ' KB → ' + compressed.compressedKb + ' KB (' + compressed.width + '×' + compressed.height + 'px).';
             } catch (err) {
                 event.target.value = '';
                 statusEl.textContent = err.message || 'Erro ao processar imagem.';
@@ -5368,88 +5631,76 @@
             }
         }
 
-        function handleProductImageUrlInput(event, slotIndex) {
-            if (!requireAdminSession('alterar imagens')) return;
-            const rawUrl = event.target.value.trim();
-            if (!rawUrl) {
-                appState.uploadedProductImages[slotIndex] = '';
-                updateProductImageSlotPreview(slotIndex, '', 'Foto ' + (slotIndex + 1));
+        function handleProductImageUrlInput(slotIndex, rawVal) {
+            const val = clampString(rawVal, 500);
+            if (!val) {
+                if (appState.uploadedProductImages[slotIndex].startsWith('https://')) {
+                    appState.uploadedProductImages[slotIndex] = '';
+                    updateProductImageSlotPreview(slotIndex, '', 'Foto ' + (slotIndex + 1));
+                }
                 return;
             }
-            if (!isValidHttpsOrDataImageUrl(rawUrl)) {
-                appState.uploadedProductImages[slotIndex] = '';
-                updateProductImageSlotPreview(slotIndex, '', 'Foto ' + (slotIndex + 1));
-                document.getElementById('edit-prod-img-status').textContent = 'Use apenas links HTTPS válidos (https://...).';
-                return;
+            if (val.startsWith('https://') && isValidHttpsOrDataImageUrl(val)) {
+                appState.uploadedProductImages[slotIndex] = val;
+                updateProductImageSlotPreview(slotIndex, val, 'Foto ' + (slotIndex + 1));
             }
-            appState.uploadedProductImages[slotIndex] = sanitizeImageUrl(rawUrl, '');
-            updateProductImageSlotPreview(slotIndex, appState.uploadedProductImages[slotIndex], 'Foto ' + (slotIndex + 1));
         }
 
-        async function saveProductFromEditor(event) {
+        async function saveProductFromModal(event) {
             event.preventDefault();
-            if (!requireAdminSession('salvar produtos')) return;
-            if (!db) {
-                showToast('Sem conexão com o banco de dados.');
-                return;
-            }
+            if (!requireAdminSession('salvar produtos') || !db) return;
 
-            const existingId = document.getElementById('edit-prod-id').value.trim();
-            if (existingId && !isSafeId(existingId)) {
-                showToast('ID do produto inválido.');
+            const rawId = document.getElementById('edit-prod-id').value;
+            if (rawId && !isSafeId(rawId)) {
+                showToast('Identificador de produto inválido.');
                 return;
             }
-            const id = existingId || generateSafeProductId();
+            const id = rawId || generateSafeProductId();
 
             const name = clampString(document.getElementById('edit-prod-name').value, 120);
-            if (name.length < 2) {
-                showToast('Informe um nome válido para o perfume.');
-                return;
-            }
-
             const selectedCategories = getSelectedEditorCategories();
-            if (selectedCategories.length === 0) {
-                showToast('Selecione pelo menos uma categoria para o perfume.');
-                return;
-            }
-
-            const rawPrice = parseFloat(document.getElementById('edit-prod-price').value);
-            if (!Number.isFinite(rawPrice) || rawPrice < MIN_PRODUCT_PRICE || rawPrice > MAX_PRODUCT_PRICE) {
-                showToast('Informe um preço válido entre R$ ' + MIN_PRODUCT_PRICE + ' e R$ ' + MAX_PRODUCT_PRICE + '.');
-                return;
-            }
-            const price = roundCurrency(rawPrice);
-
+            const price = roundCurrency(parseFloat(document.getElementById('edit-prod-price').value));
             const material = clampString(document.getElementById('edit-prod-material').value, 80) || 'Eau de Parfum (EDP)';
             const specs = clampString(document.getElementById('edit-prod-specs').value, 160);
             const description = clampString(document.getElementById('edit-prod-desc').value, 1500);
             const readyToShip = document.getElementById('edit-prod-ready').checked;
             const isPromo = document.getElementById('edit-prod-promo').checked;
 
+            if (name.length < 2) {
+                showToast('Informe um nome válido para o perfume.');
+                return;
+            }
+            if (selectedCategories.length === 0) {
+                showToast('Selecione pelo menos uma categoria.');
+                return;
+            }
+            if (!Number.isFinite(price) || price < MIN_PRODUCT_PRICE || price > MAX_PRODUCT_PRICE) {
+                showToast('Informe um preço válido entre R$ ' + MIN_PRODUCT_PRICE + ' e R$ ' + MAX_PRODUCT_PRICE + '.');
+                return;
+            }
+
             const finalImages = [];
             for (let i = 0; i < 3; i++) {
-                const slotVal = appState.uploadedProductImages[i];
-                const urlInput = document.getElementById('edit-prod-url-' + i);
-                const rawUrl = urlInput ? urlInput.value.trim() : '';
-
-                if (rawUrl) {
-                    const safeExternal = sanitizeImageUrl(rawUrl, '');
-                    if (!safeExternal) {
-                        showToast('URL da Foto ' + (i + 1) + ' inválida. Use apenas https://.');
+                const urlInputVal = clampString((document.getElementById('edit-prod-url-' + i) || {}).value || '', 500);
+                const uploadedVal = appState.uploadedProductImages[i] || '';
+                const candidate = uploadedVal || urlInputVal;
+                if (urlInputVal && !uploadedVal.startsWith('data:image/')) {
+                    if (!urlInputVal.startsWith('https://') || !isValidHttpsOrDataImageUrl(urlInputVal)) {
+                        showToast('A URL da Foto ' + (i + 1) + ' deve começar com https://.');
                         return;
                     }
-                    finalImages.push(safeExternal);
-                } else if (slotVal) {
-                    const safeSlot = sanitizeImageUrl(slotVal, '');
-                    if (safeSlot) finalImages.push(safeSlot);
+                    finalImages.push(sanitizeImageUrl(urlInputVal, ''));
+                } else if (candidate) {
+                    const safeUrl = sanitizeImageUrl(candidate, '');
+                    if (safeUrl) finalImages.push(safeUrl);
                 }
             }
             if (finalImages.length === 0) {
                 finalImages.push(DEFAULT_PLACEHOLDER_IMG);
             }
 
-            const existingProduct = appState.products.find(function (p) { return p.id === id; });
-            const productData = {
+            const existingProd = rawId ? appState.products.find(function (p) { return p.id === rawId; }) : null;
+            const productPayload = {
                 id: id,
                 name: name,
                 category: selectedCategories[0],
@@ -5462,96 +5713,115 @@
                 image: finalImages[0],
                 images: finalImages,
                 description: description,
-                createdAt: existingProduct ? (existingProduct.createdAt || Date.now()) : Date.now()
+                createdAt: existingProd && existingProd.createdAt ? existingProd.createdAt : Date.now()
             };
 
-            const saveBtn = document.getElementById('save-prod-submit-btn');
-            if (saveBtn) saveBtn.disabled = true;
+            const submitBtn = document.getElementById('save-prod-submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Salvando...';
 
             try {
-                await setDoc(getPublicDoc('products', id), productData);
+                await setDoc(getPublicDoc('products', id), productPayload);
+                const idx = appState.products.findIndex(function (p) { return p.id === id; });
+                if (idx >= 0) {
+                    appState.products[idx] = productPayload;
+                } else {
+                    appState.products.unshift(productPayload);
+                }
+                savePublicCatalogCache();
+                syncCategoriesFromProducts();
+                renderCategoryPills();
+                populateCategorySelect();
+                renderSettingsCategoriesList();
+                renderPromoProducts();
+                filterAndRenderProducts();
+                renderAdminProductsList();
                 closeModal('product-editor-modal');
-                showToast(existingId ? 'Perfume atualizado na nuvem.' : 'Novo perfume publicado.');
+                showToast('Perfume salvo no catálogo!');
             } catch (err) {
                 console.error('Erro ao salvar perfume:', err);
-                showToast('Falha ao salvar no Firestore. Verifique conexão e permissões.');
+                showToast('Não foi possível salvar na nuvem. Verifique sua permissão de administrador.');
             } finally {
-                if (saveBtn) saveBtn.disabled = false;
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Salvar Perfume';
             }
         }
 
-        function clearAdminProductSearch() {
+        function clearAdminSearch() {
             const input = document.getElementById('admin-search-input');
-            if (!input) return;
-            input.value = '';
+            if (input) {
+                input.value = '';
+                input.focus();
+            }
             renderAdminProductsList();
-            input.focus();
         }
 
         function renderAdminProductsList() {
-            if (!appState.isAdminAuthenticated || !isAdminUser(currentUser)) return;
-            const totalCount = appState.products.length;
-            document.getElementById('admin-prod-count').textContent = String(totalCount);
-
+            if (!appState.isAdminAuthenticated) return;
+            document.getElementById('admin-prod-count').textContent = String(appState.products.length);
             const container = document.getElementById('admin-products-list');
             const searchInput = document.getElementById('admin-search-input');
             const clearBtn = document.getElementById('admin-search-clear-btn');
             const metaEl = document.getElementById('admin-search-meta');
-            const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+            if (!container) return;
 
+            const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
             if (clearBtn) clearBtn.classList.toggle('hidden', !query);
 
-            const filteredProducts = query
+            const filtered = query
                 ? appState.products.filter(function (prod) {
-                    const name = (prod.name || '').toLowerCase();
-                    const cats = formatProductCategories(prod).toLowerCase();
-                    const specs = (prod.specs || '').toLowerCase();
-                    return name.includes(query) || cats.includes(query) || specs.includes(query);
+                    const catsText = formatProductCategories(prod).toLowerCase();
+                    return (
+                        (prod.name && prod.name.toLowerCase().includes(query)) ||
+                        (prod.material && prod.material.toLowerCase().includes(query)) ||
+                        (prod.specs && prod.specs.toLowerCase().includes(query)) ||
+                        catsText.includes(query)
+                    );
                 })
                 : appState.products;
 
             if (metaEl) {
-                if (!query) {
-                    metaEl.textContent = totalCount === 1 ? '1 cadastrado' : totalCount + ' cadastrados';
-                } else {
-                    metaEl.textContent = filteredProducts.length + ' de ' + totalCount + ' encontrados';
-                }
+                metaEl.textContent = query
+                    ? (filtered.length === 1 ? '1 encontrado' : filtered.length + ' encontrados')
+                    : (appState.products.length === 1 ? '1 cadastrado' : appState.products.length + ' cadastrados');
             }
 
-            if (filteredProducts.length === 0) {
-                if (query) {
-                    container.innerHTML =
-                        '<div style="text-align: center; padding: 28px 12px; color: var(--text-muted); font-size: 0.84rem;">' +
-                        '<p style="margin-bottom: 10px;">Nenhum perfume encontrado para "' + escapeHtml(searchInput.value.trim()) + '".</p>' +
-                        '<button type="button" data-action="clear-admin-search" class="btn btn-sm btn-secondary">Limpar pesquisa</button>' +
-                        '</div>';
-                } else {
-                    container.innerHTML = '<p style="text-align: center; padding: 28px 0; color: var(--text-muted); font-size: 0.84rem;">Nenhum perfume cadastrado.</p>';
-                }
+            if (appState.products.length === 0) {
+                container.innerHTML = '<p style="font-size: 0.84rem; color: var(--text-muted); padding: 18px 0;">Nenhum perfume cadastrado ainda.</p>';
                 return;
             }
 
-            const safeFallback = escapeHtml(DEFAULT_THUMB_PLACEHOLDER_IMG);
-            container.innerHTML = filteredProducts.map(function (prod) {
+            if (filtered.length === 0) {
+                container.innerHTML =
+                    '<div style="text-align: center; padding: 28px 16px;">' +
+                    '<p style="font-size: 0.88rem; font-weight: 600; margin-bottom: 6px;">Nenhum perfume encontrado para "' + escapeHtml(query) + '"</p>' +
+                    '<p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 14px;">Verifique a ortografia ou limpe a busca para visualizar todo o catálogo.</p>' +
+                    '<button type="button" data-action="clear-admin-search" class="btn btn-sm btn-secondary">Limpar pesquisa</button>' +
+                    '</div>';
+                return;
+            }
+
+            const safeThumbFallback = escapeHtml(DEFAULT_THUMB_PLACEHOLDER_IMG);
+
+            container.innerHTML = filtered.map(function (prod) {
                 const imgs = getProductImages(prod);
+                const imgCountLabel = imgs.length > 1 ? ' • ' + imgs.length + ' fotos' : '';
+                const statusLabel = prod.readyToShip ? 'Pronta Entrega' : 'Sob Encomenda';
+                const promoActive = Boolean(prod.isPromo);
                 const safeId = escapeHtml(prod.id);
                 const safeImg = escapeHtml(sanitizeImageUrl(prod.image, DEFAULT_THUMB_PLACEHOLDER_IMG));
-                const promoBtnClass = prod.isPromo ? 'btn btn-sm promo-toggle-btn is-active' : 'btn btn-sm promo-toggle-btn';
-                const promoBtnText = prod.isPromo ? 'Na Promoção' : 'Promoção';
+
                 return (
                     '<div class="admin-product-row">' +
                     '<div class="admin-product-info">' +
-                    '<img src="' + safeImg + '" data-fallback-src="' + safeFallback + '" alt="' + escapeHtml(prod.name) + '" class="admin-product-thumb" />' +
+                    '<img src="' + safeImg + '" data-fallback-src="' + safeThumbFallback + '" alt="' + escapeHtml(prod.name) + '" class="admin-product-thumb" />' +
                     '<div style="min-width: 0;">' +
-                    '<p style="font-size: 0.88rem; font-weight: 700;">' + escapeHtml(prod.name) + '</p>' +
-                    '<p class="font-mono" style="font-size: 0.72rem; color: var(--text-muted);">' +
-                    escapeHtml(formatProductCategories(prod)) + ' • ' + (prod.readyToShip ? 'Pronta Entrega' : 'Encomenda') + ' • ' + imgs.length + ' foto(s)' +
-                    '</p>' +
-                    '<p class="font-mono" style="font-size: 0.84rem; font-weight: 700; margin-top: 2px;">R$ ' + formatBRL(prod.price) + '</p>' +
+                    '<p style="font-size: 0.88rem; font-weight: 700;">' + escapeHtml(prod.name) + (promoActive ? ' <span class="badge-concentration font-mono" style="position: static; margin-left: 6px;">PROMO</span>' : '') + '</p>' +
+                    '<p class="font-mono" style="font-size: 0.74rem; color: var(--text-muted);">' + escapeHtml(formatProductCategories(prod)) + ' • R$ ' + formatBRL(prod.price) + ' • ' + statusLabel + imgCountLabel + '</p>' +
                     '</div>' +
                     '</div>' +
-                    '<div style="display: flex; gap: 6px; flex-wrap: wrap;">' +
-                    '<button type="button" data-action="toggle-promo" data-id="' + safeId + '" class="' + promoBtnClass + '" title="Ativar ou remover da categoria de Promoções">' + promoBtnText + '</button>' +
+                    '<div style="display: flex; gap: 8px; flex-wrap: wrap;">' +
+                    '<button type="button" data-action="toggle-promo" data-id="' + safeId + '" class="btn btn-sm promo-toggle-btn' + (promoActive ? ' is-active' : '') + '">' + (promoActive ? 'Remover Promoção' : 'Promoção') + '</button>' +
                     '<button type="button" data-action="edit-product" data-id="' + safeId + '" class="btn btn-sm btn-secondary">Editar</button>' +
                     '<button type="button" data-action="delete-product" data-id="' + safeId + '" class="btn btn-sm btn-danger">Excluir</button>' +
                     '</div>' +
@@ -5560,19 +5830,48 @@
             }).join('');
         }
 
+        async function toggleProductPromo(productId) {
+            if (!requireAdminSession('alterar promoções') || !db || !isSafeId(productId)) return;
+            const prod = appState.products.find(function (p) { return p.id === productId; });
+            if (!prod) return;
+
+            const nextPromoState = !Boolean(prod.isPromo);
+            try {
+                await setDoc(getPublicDoc('products', prod.id), { isPromo: nextPromoState }, { merge: true });
+                prod.isPromo = nextPromoState;
+                savePublicCatalogCache();
+                renderPromoProducts();
+                filterAndRenderProducts();
+                renderAdminProductsList();
+                showToast(nextPromoState ? '"' + prod.name + '" adicionado às Promoções!' : '"' + prod.name + '" removido das Promoções.');
+            } catch (err) {
+                console.error('Erro ao atualizar promoção:', err);
+                showToast('Não foi possível atualizar a promoção na nuvem.');
+            }
+        }
+
         function confirmDeleteProduct(productId) {
-            if (!requireAdminSession('excluir produtos')) return;
-            if (!isSafeId(productId)) return;
+            if (!requireAdminSession('excluir produtos') || !isSafeId(productId)) return;
+            const prod = appState.products.find(function (p) { return p.id === productId; });
+            const prodName = prod ? prod.name : 'este perfume';
+
             openConfirmModal({
                 title: 'Excluir Perfume',
-                text: 'Deseja remover esta fragrância permanentemente do catálogo?',
+                text: 'Tem certeza que deseja excluir "' + prodName + '" permanentemente do catálogo?',
                 confirmLabel: 'Excluir',
                 onConfirm: async function () {
                     if (!requireAdminSession('excluir produtos') || !db) return;
                     try {
                         await deleteDoc(getPublicDoc('products', productId));
+                        appState.products = appState.products.filter(function (p) { return p.id !== productId; });
+                        savePublicCatalogCache();
+                        renderCategoryPills();
+                        renderPromoProducts();
+                        filterAndRenderProducts();
+                        renderAdminProductsList();
+                        updateCartBadge();
                         closeModal('confirm-modal');
-                        showToast('Perfume excluído.');
+                        showToast('Perfume excluído do catálogo.');
                     } catch (err) {
                         console.error('Erro ao excluir perfume:', err);
                         closeModal('confirm-modal');
@@ -5582,116 +5881,64 @@
             });
         }
 
-        async function toggleProductPromo(productId) {
-            if (!requireAdminSession('alterar promoções')) return;
-            if (!isSafeId(productId) || !db) return;
-            const prod = appState.products.find(function (p) { return p.id === productId; });
-            if (!prod) return;
-
-            const nextPromo = !Boolean(prod.isPromo);
-            try {
-                await setDoc(getPublicDoc('products', productId), { isPromo: nextPromo }, { merge: true });
-                showToast(nextPromo ? 'Adicionado à categoria de Promoções.' : 'Removido da categoria de Promoções.');
-            } catch (err) {
-                console.error('Erro ao atualizar promoção:', err);
-                showToast('Não foi possível atualizar a promoção na nuvem.');
-            }
-        }
-
         // ---------------------------------------------------------------------
-        // 6.15. INBOX DE PEDIDOS E ENCOMENDAS (ADMIN)
+        // 6.15. PEDIDOS / ENCOMENDAS, PROMOÇÃO, CONFIGURAÇÕES E SENHA
         // ---------------------------------------------------------------------
         function renderAdminInbox() {
-            if (!appState.isAdminAuthenticated || !isAdminUser(currentUser)) return;
+            if (!appState.isAdminAuthenticated) return;
             document.getElementById('admin-inbox-count').textContent = String(appState.inboxItems.length);
             const container = document.getElementById('admin-orders-quotes-list');
+            if (!container) return;
 
             if (appState.inboxItems.length === 0) {
-                container.innerHTML = '<p style="grid-column: 1 / -1; text-align: center; padding: 28px 0; color: var(--text-muted); font-size: 0.84rem;">Nenhum pedido ou encomenda registrada ainda.</p>';
+                container.innerHTML = '<p style="font-size: 0.84rem; color: var(--text-muted); padding: 12px 0;">Nenhum pedido ou encomenda registrado ainda.</p>';
                 return;
             }
 
             container.innerHTML = appState.inboxItems.map(function (item) {
                 const safeId = escapeHtml(item.id);
-                const customerName = escapeHtml(item.customerName || '');
-                const waDigits = normalizeBrazilWhatsApp(item.customerWhatsapp || '');
-                const waButton = waDigits
-                    ? '<button type="button" data-action="open-customer-wa" data-id="' + safeId + '" class="btn btn-sm btn-primary" style="flex: 1;">Chamar no WhatsApp</button>'
-                    : '';
-
-                const itemsBreakdown = Array.isArray(item.items) && item.items.length > 0
-                    ? '<p class="font-mono" style="font-size: 0.68rem; color: var(--text-soft);">IDs: ' +
-                        escapeHtml(item.items.map(function (it) { return String(it.qty) + '× ' + String(it.productId); }).join(', ')) +
-                        '</p>'
-                    : '';
-
                 return (
-                    '<article class="inbox-card">' +
-                    '<div style="display: flex; justify-content: space-between; align-items: center;">' +
-                    '<span class="modal-pill font-mono">' + escapeHtml(item.type || 'SOLICITAÇÃO') + '</span>' +
+                    '<div class="inbox-card">' +
+                    '<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px;">' +
+                    '<span class="admin-badge font-mono">' + escapeHtml(item.type || 'PEDIDO') + '</span>' +
                     '<span class="font-mono" style="font-size: 0.7rem; color: var(--text-soft);">' + escapeHtml(item.time || '') + '</span>' +
                     '</div>' +
-                    '<p style="font-size: 0.82rem; font-weight: 700; margin-top: 4px;">' + escapeHtml(item.customer || '') + '</p>' +
-                    (customerName && !waDigits ? '<p style="font-size: 0.72rem; color: var(--text-soft);">' + customerName + '</p>' : '') +
-                    '<p style="font-size: 0.78rem; color: var(--text-muted); flex: 1;">' + escapeHtml(item.summary || '') + '</p>' +
-                    itemsBreakdown +
-                    '<div style="padding-top: 8px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; gap: 8px;">' +
-                    '<span class="font-mono" style="font-size: 0.82rem; font-weight: 700;">' + escapeHtml(item.total || 'Sob consulta') + '</span>' +
-                    '<span style="font-size: 0.7rem; color: var(--text-soft);">' + escapeHtml(item.status || '') + '</span>' +
+                    '<p style="font-size: 0.86rem; font-weight: 700;">' + escapeHtml(item.customer || '') + '</p>' +
+                    '<p style="font-size: 0.78rem; color: var(--text-muted);">' + escapeHtml(item.summary || '') + '</p>' +
+                    '<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border-color);">' +
+                    '<span class="font-mono" style="font-size: 0.78rem; font-weight: 700;">' + escapeHtml(item.total || '') + '</span>' +
+                    '<button type="button" data-action="delete-inbox" data-id="' + safeId + '" style="font-size: 0.74rem; color: var(--danger); font-weight: 700;">Excluir</button>' +
                     '</div>' +
-                    '<div style="display: flex; gap: 6px; margin-top: 8px;">' +
-                    waButton +
-                    '<button type="button" data-action="delete-inbox" data-id="' + safeId + '" class="btn btn-sm btn-danger"' + (waDigits ? '' : ' style="flex: 1;"') + '>Excluir</button>' +
-                    '</div>' +
-                    '</article>'
+                    '</div>'
                 );
             }).join('');
         }
 
-        function openCustomerWhatsApp(itemId) {
-            if (!requireAdminSession('contatar clientes')) return;
-            if (!isSafeId(itemId)) return;
-            const item = appState.inboxItems.find(function (x) { return x.id === itemId; });
-            if (!item) return;
-
-            const digits = normalizeBrazilWhatsApp(item.customerWhatsapp || '');
-            if (!digits) {
-                showToast('Número de WhatsApp inválido para este cliente.');
-                return;
-            }
-            const name = clampString(item.customerName || 'cliente', 100);
-            const message = 'Olá, ' + name + '! Recebemos sua solicitação na CKM Importados (Clisse Martins Perfumes) e já vamos atender você.';
-            const url = buildWhatsAppUrl(digits, message);
-            if (url) {
-                window.open(url, '_blank', 'noopener,noreferrer');
-            }
-        }
-
         function confirmDeleteInboxItem(itemId) {
-            if (!requireAdminSession('excluir registros')) return;
-            if (!isSafeId(itemId)) return;
+            if (!requireAdminSession('excluir registros') || !isSafeId(itemId)) return;
             openConfirmModal({
                 title: 'Excluir Registro',
-                text: 'Deseja remover este pedido/encomenda do histórico?',
+                text: 'Deseja remover este pedido/encomenda da sua caixa de entrada?',
                 confirmLabel: 'Excluir',
                 onConfirm: async function () {
                     if (!requireAdminSession('excluir registros') || !db) return;
                     try {
                         await deleteDoc(getInboxDoc(itemId));
+                        appState.inboxItems = appState.inboxItems.filter(function (i) { return i.id !== itemId; });
+                        renderAdminInbox();
                         closeModal('confirm-modal');
                         showToast('Registro removido.');
                     } catch (err) {
                         console.error('Erro ao excluir registro:', err);
                         closeModal('confirm-modal');
-                        showToast('Não foi possível excluir na nuvem.');
+                        showToast('Não foi possível excluir da nuvem.');
                     }
                 }
             });
         }
 
-        // ---------------------------------------------------------------------
-        // 6.16. CONFIGURAÇÕES DE PROMOÇÃO, LOJA, PIX PRIVADO E SENHA
-        // ---------------------------------------------------------------------
+        let pendingPromoBannerImage = '';
+
         function updatePromoBannerPreview(src) {
             const img = document.getElementById('cfg-promo-banner-preview');
             const placeholder = document.getElementById('cfg-promo-banner-placeholder');
@@ -5717,20 +5964,24 @@
             const urlEl = document.getElementById('cfg-promo-banner-url');
             const fileEl = document.getElementById('cfg-promo-banner-file');
             const statusEl = document.getElementById('cfg-promo-banner-status');
+
             if (titleEl) titleEl.value = appState.settings.promoTitle || 'Promoções';
+            pendingPromoBannerImage = sanitizeImageUrl(appState.settings.promoBannerImage, '');
             if (fileEl) fileEl.value = '';
-            const banner = sanitizeImageUrl(appState.settings.promoBannerImage, '');
-            if (urlEl) urlEl.value = banner.startsWith('https://') ? banner : '';
-            updatePromoBannerPreview(banner);
+            if (urlEl) urlEl.value = pendingPromoBannerImage.startsWith('https://') ? pendingPromoBannerImage : '';
+            updatePromoBannerPreview(pendingPromoBannerImage);
             if (statusEl) {
-                statusEl.textContent = banner
-                    ? 'Banner configurado. Você pode substituir ou remover quando desejar.'
+                statusEl.textContent = pendingPromoBannerImage
+                    ? 'Banner configurado. Envie outra imagem ou remova quando quiser.'
                     : 'Permitido: JPEG, PNG ou WebP (máx. 5 MB). Recomendado: imagem horizontal (1200×360px).';
             }
         }
 
         async function handlePromoBannerUpload(event) {
-            if (!requireAdminSession('enviar banner')) return;
+            if (!requireAdminSession('enviar banner')) {
+                event.target.value = '';
+                return;
+            }
             const file = event.target.files && event.target.files[0];
             if (!file) return;
 
@@ -5738,15 +5989,14 @@
             if (statusEl) statusEl.textContent = 'Validando e otimizando banner...';
 
             try {
-                const result = await validateAndCompressImage(file, 1400, 0.82, MAX_BANNER_DATA_URL_LEN);
-                appState.settings.promoBannerImage = result.dataUrl;
+                const compressed = await validateAndCompressImage(file, 1400, 0.80, MAX_BANNER_DATA_URL_LEN);
+                pendingPromoBannerImage = compressed.dataUrl;
                 const urlEl = document.getElementById('cfg-promo-banner-url');
                 if (urlEl) urlEl.value = '';
-                updatePromoBannerPreview(result.dataUrl);
+                updatePromoBannerPreview(pendingPromoBannerImage);
                 if (statusEl) {
-                    statusEl.textContent = 'Banner otimizado: ' + result.originalKb + ' KB → ' + result.compressedKb + ' KB. Clique em "Salvar Promoção".';
+                    statusEl.textContent = 'Banner pronto: ' + compressed.originalKb + ' KB → ' + compressed.compressedKb + ' KB (' + compressed.width + '×' + compressed.height + 'px). Clique em "Salvar Promoção".';
                 }
-                showToast('Banner carregado. Clique em Salvar Promoção.');
             } catch (err) {
                 event.target.value = '';
                 if (statusEl) statusEl.textContent = err.message || 'Erro ao processar banner.';
@@ -5754,75 +6004,79 @@
             }
         }
 
-        function handlePromoBannerUrlInput(event) {
-            if (!requireAdminSession('alterar banner')) return;
-            const rawUrl = event.target.value.trim();
-            const statusEl = document.getElementById('cfg-promo-banner-status');
-            if (!rawUrl) {
-                appState.settings.promoBannerImage = '';
-                updatePromoBannerPreview('');
+        function handlePromoBannerUrlInput(rawVal) {
+            const val = clampString(rawVal, 500);
+            if (!val) {
+                if (pendingPromoBannerImage.startsWith('https://')) {
+                    pendingPromoBannerImage = '';
+                    updatePromoBannerPreview('');
+                }
                 return;
             }
-            const safeUrl = sanitizeImageUrl(rawUrl, '');
-            if (!safeUrl) {
-                updatePromoBannerPreview('');
-                if (statusEl) statusEl.textContent = 'Use apenas URL HTTPS válida (https://...).';
-                return;
+            if (val.startsWith('https://') && isValidHttpsOrDataImageUrl(val)) {
+                pendingPromoBannerImage = val;
+                updatePromoBannerPreview(val);
             }
-            appState.settings.promoBannerImage = safeUrl;
-            updatePromoBannerPreview(safeUrl);
         }
 
-        function clearPromoBanner() {
+        function clearPromoBannerSlot() {
             if (!requireAdminSession('remover banner')) return;
-            appState.settings.promoBannerImage = '';
+            pendingPromoBannerImage = '';
             const fileEl = document.getElementById('cfg-promo-banner-file');
             const urlEl = document.getElementById('cfg-promo-banner-url');
             const statusEl = document.getElementById('cfg-promo-banner-status');
             if (fileEl) fileEl.value = '';
             if (urlEl) urlEl.value = '';
             updatePromoBannerPreview('');
-            if (statusEl) statusEl.textContent = 'Banner removido. Clique em "Salvar Promoção" para confirmar.';
+            if (statusEl) statusEl.textContent = 'Banner removido. Clique em "Salvar Promoção" para aplicar na loja.';
         }
 
         async function savePromoSettings(event) {
             event.preventDefault();
             if (!requireAdminSession('salvar promoções') || !db) return;
 
-            const titleInput = document.getElementById('cfg-promo-title');
-            const urlInput = document.getElementById('cfg-promo-banner-url');
-            const newTitle = clampString(titleInput ? titleInput.value : '', 100) || 'Promoções';
-            const rawUrl = urlInput ? urlInput.value.trim() : '';
+            const titleVal = clampString(document.getElementById('cfg-promo-title').value, 100) || 'Promoções';
+            const urlVal = clampString(document.getElementById('cfg-promo-banner-url').value, 500);
+            let bannerToSave = pendingPromoBannerImage || '';
 
-            let finalBanner = '';
-            if (rawUrl) {
-                finalBanner = sanitizeImageUrl(rawUrl, '');
-                if (!finalBanner) {
-                    showToast('URL do banner inválida. Use apenas https://.');
+            if (urlVal && !pendingPromoBannerImage.startsWith('data:image/')) {
+                if (!urlVal.startsWith('https://') || !isValidHttpsOrDataImageUrl(urlVal)) {
+                    showToast('A URL do banner deve começar com https://.');
                     return;
                 }
+                bannerToSave = sanitizeImageUrl(urlVal, '');
             } else {
-                finalBanner = sanitizeImageUrl(appState.settings.promoBannerImage, '');
+                bannerToSave = sanitizeImageUrl(bannerToSave, '');
             }
 
             const btn = document.getElementById('save-promo-btn');
-            if (btn) btn.disabled = true;
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = 'Salvando...';
+            }
+
             try {
                 await setDoc(
                     getPublicDoc('settings', 'main'),
-                    { promoTitle: newTitle, promoBannerImage: finalBanner },
+                    {
+                        promoTitle: titleVal,
+                        promoBannerImage: bannerToSave
+                    },
                     { merge: true }
                 );
-                appState.settings.promoTitle = newTitle;
-                appState.settings.promoBannerImage = finalBanner;
+                appState.settings.promoTitle = titleVal;
+                appState.settings.promoBannerImage = bannerToSave;
                 savePublicCatalogCache();
                 renderPromoProducts();
-                showToast('Configurações de promoção salvas.');
+                showToast('Promoção atualizada na tela inicial!');
             } catch (err) {
                 console.error('Erro ao salvar promoção:', err);
                 showToast('Não foi possível salvar a promoção na nuvem.');
             } finally {
-                if (btn) btn.disabled = false;
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = 'Salvar Promoção';
+                }
             }
         }
 
@@ -5830,10 +6084,10 @@
             event.preventDefault();
             if (!requireAdminSession('salvar configurações') || !db) return;
 
-            const rawWhatsapp = document.getElementById('cfg-whatsapp').value;
-            const cleanWhatsapp = normalizeBrazilWhatsApp(rawWhatsapp);
-            if (!cleanWhatsapp) {
-                showToast('Informe um WhatsApp comercial válido com DDI + DDD + número.');
+            const rawWa = document.getElementById('cfg-whatsapp').value;
+            const normalizedWa = normalizeBrazilWhatsApp(rawWa);
+            if (!normalizedWa) {
+                showToast('Informe um WhatsApp válido com DDI + DDD + número (ex.: 5522999999999).');
                 return;
             }
 
@@ -5841,17 +6095,19 @@
             const pixName = clampString(document.getElementById('cfg-pix-name').value, 100);
             const pixBank = clampString(document.getElementById('cfg-pix-bank').value, 80);
 
-            const btn = document.getElementById('save-settings-btn');
-            if (btn) btn.disabled = true;
+            const saveBtn = document.getElementById('save-settings-btn');
+            if (saveBtn) {
+                saveBtn.disabled = true;
+                saveBtn.textContent = 'Salvando...';
+            }
 
             try {
-                // Config pública (vitrine)
+                // WhatsApp comercial vai para o documento público; dados Pix ficam restritos ao documento privado admin
                 await setDoc(
                     getPublicDoc('settings', 'main'),
-                    { whatsapp: cleanWhatsapp },
+                    { whatsapp: normalizedWa },
                     { merge: true }
                 );
-                // Config privada (somente admin)
                 await setDoc(
                     getPrivateSettingsDoc(),
                     {
@@ -5863,15 +6119,19 @@
                     { merge: true }
                 );
 
-                appState.settings.whatsapp = cleanWhatsapp;
+                appState.settings.whatsapp = normalizedWa;
                 appState.privateSettings = { pixKey: pixKey, pixName: pixName, pixBank: pixBank };
                 savePublicCatalogCache();
-                showToast('Configurações da loja salvas com segurança.');
+                document.getElementById('cfg-whatsapp').value = normalizedWa;
+                showToast('Configurações salvas com segurança (Pix mantido em área privada).');
             } catch (err) {
                 console.error('Erro ao salvar configurações:', err);
-                showToast('Não foi possível salvar as configurações na nuvem.');
+                showToast('Não foi possível salvar na nuvem. Verifique sua permissão de administrador.');
             } finally {
-                if (btn) btn.disabled = false;
+                if (saveBtn) {
+                    saveBtn.disabled = false;
+                    saveBtn.textContent = 'Salvar Configurações';
+                }
             }
         }
 
@@ -5879,37 +6139,36 @@
             event.preventDefault();
             if (!requireAdminSession('alterar a senha')) return;
 
-            const currentInput = document.getElementById('current-admin-password');
-            const newInput = document.getElementById('new-admin-password');
-            const confirmInput = document.getElementById('confirm-admin-password');
+            const currentPwd = document.getElementById('current-admin-password').value;
+            const newPwd = document.getElementById('new-admin-password').value;
+            const confirmPwd = document.getElementById('confirm-admin-password').value;
             const errorEl = document.getElementById('password-change-error');
             const submitBtn = document.getElementById('change-password-btn');
 
-            const currentPassword = currentInput.value;
-            const newPassword = newInput.value;
-            const confirmPassword = confirmInput.value;
-
             errorEl.classList.add('hidden');
-            errorEl.textContent = '';
 
-            if (newPassword.length < 8) {
+            if (!currentPwd) {
+                errorEl.textContent = 'Digite sua senha atual.';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+            if (newPwd.length < 8) {
                 errorEl.textContent = 'A nova senha deve ter pelo menos 8 caracteres.';
                 errorEl.classList.remove('hidden');
                 return;
             }
-            if (newPassword !== confirmPassword) {
-                errorEl.textContent = 'A confirmação não confere com a nova senha.';
+            if (newPwd === currentPwd) {
+                errorEl.textContent = 'A nova senha deve ser diferente da senha atual.';
                 errorEl.classList.remove('hidden');
                 return;
             }
-            if (currentPassword === newPassword) {
-                errorEl.textContent = 'A nova senha precisa ser diferente da senha atual.';
+            if (newPwd !== confirmPwd) {
+                errorEl.textContent = 'As senhas não coincidem.';
                 errorEl.classList.remove('hidden');
                 return;
             }
-
-            if (!auth || !currentUser || !isAdminUser(currentUser) || !currentUser.email) {
-                errorEl.textContent = 'Faça login com sua conta administrativa para alterar a senha.';
+            if (!auth || !auth.currentUser || !auth.currentUser.email) {
+                errorEl.textContent = 'Não foi possível validar sua sessão atual. Faça login novamente.';
                 errorEl.classList.remove('hidden');
                 return;
             }
@@ -5918,21 +6177,19 @@
             submitBtn.textContent = 'Atualizando...';
 
             try {
-                const credential = EmailAuthProvider.credential(currentUser.email, currentPassword);
-                await reauthenticateWithCredential(currentUser, credential);
-                await updatePassword(currentUser, newPassword);
+                const credential = EmailAuthProvider.credential(auth.currentUser.email, currentPwd);
+                await reauthenticateWithCredential(auth.currentUser, credential);
+                await updatePassword(auth.currentUser, newPwd);
                 event.target.reset();
-                showToast('Senha atualizada com sucesso.');
+                showToast('Senha atualizada com sucesso!');
             } catch (err) {
                 const code = err && err.code;
                 if (code === 'auth/wrong-password' || code === 'auth/invalid-credential') {
-                    errorEl.textContent = 'A senha atual informada está incorreta.';
+                    errorEl.textContent = 'Senha atual incorreta.';
                 } else if (code === 'auth/weak-password') {
-                    errorEl.textContent = 'Escolha uma senha mais forte (mínimo 8 caracteres, misturando letras e números).';
+                    errorEl.textContent = 'Escolha uma senha mais forte.';
                 } else if (code === 'auth/too-many-requests') {
-                    errorEl.textContent = 'Muitas tentativas. Aguarde alguns minutos e tente novamente.';
-                } else if (code === 'auth/requires-recent-login') {
-                    errorEl.textContent = 'Por segurança, saia e entre novamente antes de trocar a senha.';
+                    errorEl.textContent = 'Muitas tentativas. Aguarde alguns minutos.';
                 } else {
                     errorEl.textContent = 'Não foi possível atualizar a senha agora. Tente novamente.';
                 }
@@ -5944,264 +6201,251 @@
         }
 
         // ---------------------------------------------------------------------
-        // 6.17. VINCULAÇÃO SEGURA DE EVENTOS (ZERO INLINE HANDLERS)
+        // 6.16. DELEGAÇÃO CENTRAL DE EVENTOS (ZERO ONCLICK / ZERO ONERROR)
         // ---------------------------------------------------------------------
         function bindStaticEvents() {
-            // Tratamento seguro de falhas de imagem (substitui qualquer onerror inline)
+            // Fallbacks de imagem via capture phase (evento "error" não borbulha)
             document.addEventListener('error', function (event) {
-                const target = event.target;
-                if (!target || target.tagName !== 'IMG') return;
+                const img = event.target;
+                if (!img || img.tagName !== 'IMG') return;
 
-                if (target.id === 'brand-logo-img') {
+                if (img.id === 'brand-logo-img') {
                     handleLogoError();
                     return;
                 }
-                if (target.id === 'hero-banner-img') {
+                if (img.id === 'hero-banner-img') {
                     handleHeroBannerError();
                     return;
                 }
-                if (target.id === 'promo-banner-img') {
-                    const wrap = document.getElementById('promo-banner-wrap');
-                    if (wrap) wrap.classList.add('hidden');
+                if (img.dataset.fallbackHide === '1') {
+                    img.classList.add('hidden');
+                    const fallbackIcon = document.getElementById('floating-wa-fallback-icon');
+                    if (fallbackIcon) fallbackIcon.classList.remove('hidden');
                     return;
                 }
-                if (target.dataset.fallbackHide === '1') {
-                    target.classList.add('hidden');
-                    const waIcon = document.getElementById('floating-wa-fallback-icon');
-                    if (waIcon) waIcon.classList.remove('hidden');
-                    return;
-                }
-                const fallbackSrc = target.dataset.fallbackSrc;
-                if (fallbackSrc && target.dataset.fallbackApplied !== '1') {
-                    target.dataset.fallbackApplied = '1';
-                    target.src = fallbackSrc;
+                if (img.dataset.fallbackSrc && !img.dataset.fallbackApplied) {
+                    img.dataset.fallbackApplied = '1';
+                    img.src = sanitizeImageUrl(img.dataset.fallbackSrc, DEFAULT_PLACEHOLDER_IMG);
                 }
             }, true);
 
-            // Fechar modal com tecla Escape
-            document.addEventListener('keydown', function (event) {
-                if (event.key !== 'Escape') return;
-                const modalOrder = [
-                    'confirm-modal',
-                    'product-editor-modal',
-                    'admin-login-modal',
-                    'cart-modal',
-                    'product-detail-modal',
-                    'privacy-modal'
-                ];
-                for (const id of modalOrder) {
-                    const el = document.getElementById(id);
-                    if (el && !el.classList.contains('hidden')) {
-                        closeModal(id);
-                        break;
-                    }
-                }
-            });
-
-            // Header e controles principais da vitrine
-            document.getElementById('toggle-theme-btn').addEventListener('click', toggleDarkMode);
-            document.getElementById('open-cart-btn').addEventListener('click', openCartModal);
-            document.getElementById('promo-prev-btn').addEventListener('click', function () { scrollPromoCarousel(-1); });
-            document.getElementById('promo-next-btn').addEventListener('click', function () { scrollPromoCarousel(1); });
-            document.getElementById('promo-products-grid').addEventListener('scroll', updatePromoCarouselArrows, { passive: true });
-            document.getElementById('search-input').addEventListener('input', function () { filterAndRenderProducts(); });
-            document.getElementById('filter-ready-only').addEventListener('change', function () { filterAndRenderProducts(); });
-            document.getElementById('load-more-btn').addEventListener('click', loadAllCatalogProducts);
-            document.getElementById('reset-filters-btn').addEventListener('click', resetFilters);
-            document.getElementById('quote-form').addEventListener('submit', submitCustomQuote);
-            document.getElementById('open-privacy-footer-btn').addEventListener('click', openPrivacyModal);
-            document.getElementById('open-admin-btn').addEventListener('click', handleAdminAccess);
-            document.getElementById('floating-checkout-bar').addEventListener('click', openCartModal);
-            document.getElementById('floating-whatsapp-btn').addEventListener('click', function () {
-                openDirectWhatsApp('Olá! Vim pelo catálogo da CKM Importados (Clisse Martins Perfumes) e gostaria de atendimento.');
-            });
-
-            // Delegação de categorias na vitrine
-            document.getElementById('category-pills').addEventListener('click', function (event) {
-                const btn = event.target.closest('[data-action="select-category"]');
-                if (!btn) return;
-                selectCategory(btn.dataset.category || 'Todos');
-            });
-
-            // Delegação dos cards de produto (promoções + catálogo)
-            ['promo-products-grid', 'products-grid'].forEach(function (gridId) {
-                const grid = document.getElementById(gridId);
-                if (!grid) return;
-                grid.addEventListener('click', function (event) {
-                    const addBtn = event.target.closest('[data-action="add-to-cart"]');
-                    if (addBtn) {
-                        event.stopPropagation();
-                        addToCart(addBtn.dataset.id);
-                        return;
-                    }
-                    const card = event.target.closest('[data-action="open-product"]');
-                    if (card) {
-                        openProductDetail(card.dataset.id);
-                    }
-                });
-            });
-
-            // Delegação dentro do modal de detalhes do perfume
-            document.getElementById('product-detail-content').addEventListener('click', function (event) {
+            // Delegação de cliques para elementos dinâmicos
+            document.addEventListener('click', function (event) {
                 const target = event.target.closest('[data-action]');
                 if (!target) return;
+
                 const action = target.dataset.action;
+
+                if (action === 'select-category') {
+                    selectCategory(target.dataset.category || 'Todos');
+                    return;
+                }
+                if (action === 'add-to-cart') {
+                    event.stopPropagation();
+                    addToCart(target.dataset.id);
+                    return;
+                }
+                if (action === 'open-product') {
+                    openProductDetail(target.dataset.id);
+                    return;
+                }
                 if (action === 'close-modal') {
                     closeModal(target.dataset.modal);
-                } else if (action === 'step-detail-img') {
-                    stepDetailImage(Number(target.dataset.delta));
-                } else if (action === 'switch-detail-img') {
-                    switchDetailImage(Number(target.dataset.index));
-                } else if (action === 'add-and-open-cart') {
+                    return;
+                }
+                if (action === 'add-and-open-cart') {
                     addToCart(target.dataset.id);
                     closeModal('product-detail-modal');
                     openCartModal();
+                    return;
+                }
+                if (action === 'step-detail-img') {
+                    stepDetailImage(parseInt(target.dataset.delta, 10));
+                    return;
+                }
+                if (action === 'switch-detail-img') {
+                    switchDetailImage(parseInt(target.dataset.index, 10));
+                    return;
+                }
+                if (action === 'cart-qty') {
+                    updateCartItemQty(target.dataset.id, parseInt(target.dataset.delta, 10));
+                    return;
+                }
+                if (action === 'delete-category') {
+                    confirmDeleteCategoryByName(target.dataset.category);
+                    return;
+                }
+                if (action === 'clear-admin-search') {
+                    clearAdminSearch();
+                    return;
+                }
+                if (action === 'toggle-promo') {
+                    toggleProductPromo(target.dataset.id);
+                    return;
+                }
+                if (action === 'edit-product') {
+                    openProductEditorModal(target.dataset.id);
+                    return;
+                }
+                if (action === 'delete-product') {
+                    confirmDeleteProduct(target.dataset.id);
+                    return;
+                }
+                if (action === 'delete-inbox') {
+                    confirmDeleteInboxItem(target.dataset.id);
+                    return;
                 }
             });
 
-            // Modal da sacola
+            // Delegação para checkboxes de categoria no editor de produto
+            const editorCatContainer = document.getElementById('edit-prod-categories-container');
+            if (editorCatContainer) {
+                editorCatContainer.addEventListener('change', function (event) {
+                    if (event.target && event.target.classList.contains('edit-cat-checkbox')) {
+                        toggleCategoryChipState(event.target);
+                    }
+                });
+            }
+
+            // Botões fixos da vitrine
+            document.getElementById('toggle-theme-btn').addEventListener('click', toggleDarkMode);
+            document.getElementById('open-cart-btn').addEventListener('click', openCartModal);
+            document.getElementById('floating-checkout-bar').addEventListener('click', openCartModal);
+            document.getElementById('floating-whatsapp-btn').addEventListener('click', function () {
+                openDirectWhatsApp();
+            });
+            document.getElementById('promo-prev-btn').addEventListener('click', function () { scrollPromoCarousel(-1); });
+            document.getElementById('promo-next-btn').addEventListener('click', function () { scrollPromoCarousel(1); });
+            document.getElementById('promo-products-grid').addEventListener('scroll', updatePromoCarouselArrows);
+
+            // Controles do catálogo (resetando a paginação para 5 ao filtrar ou buscar)
+            document.getElementById('search-input').addEventListener('input', function () {
+                appState.visibleCatalogCount = INITIAL_CATALOG_LIMIT;
+                filterAndRenderProducts();
+            });
+            document.getElementById('filter-ready-only').addEventListener('change', function () {
+                appState.visibleCatalogCount = INITIAL_CATALOG_LIMIT;
+                filterAndRenderProducts();
+            });
+            document.getElementById('load-more-btn').addEventListener('click', loadMoreCatalogProducts);
+            document.getElementById('reset-filters-btn').addEventListener('click', resetFilters);
+            document.getElementById('quote-form').addEventListener('submit', submitCustomQuote);
+
+            // Rodapé / LGPD
+            document.getElementById('open-privacy-footer-btn').addEventListener('click', openPrivacyModal);
+            document.getElementById('open-admin-btn').addEventListener('click', handleAdminAccess);
+            document.getElementById('lgpd-accept-btn').addEventListener('click', acceptLgpd);
+            document.getElementById('lgpd-learn-more-btn').addEventListener('click', openPrivacyModal);
+            document.getElementById('close-privacy-modal-btn').addEventListener('click', function () { closeModal('privacy-modal'); });
+            document.getElementById('accept-privacy-modal-btn').addEventListener('click', function () { closeModal('privacy-modal'); });
+
+            // Modais de sacola, identificação do cliente e confirmação
             document.getElementById('close-cart-modal-btn').addEventListener('click', function () { closeModal('cart-modal'); });
-            document.getElementById('checkout-whatsapp-btn').addEventListener('click', checkoutViaWhatsApp);
-            document.getElementById('cart-items-container').addEventListener('click', function (event) {
-                const btn = event.target.closest('[data-action="cart-qty"]');
-                if (!btn) return;
-                updateCartItemQty(btn.dataset.id, Number(btn.dataset.delta));
+            document.getElementById('checkout-whatsapp-btn').addEventListener('click', openCheckoutNameModal);
+            document.getElementById('close-checkout-name-modal-btn').addEventListener('click', function () { closeModal('checkout-name-modal'); });
+            document.getElementById('cancel-checkout-name-btn').addEventListener('click', function () { closeModal('checkout-name-modal'); });
+            document.getElementById('checkout-name-form').addEventListener('submit', checkoutViaWhatsApp);
+            document.getElementById('cancel-confirm-modal-btn').addEventListener('click', function () { closeModal('confirm-modal'); });
+            document.getElementById('confirm-modal-action-btn').addEventListener('click', function () {
+                if (typeof pendingConfirmAction === 'function') {
+                    const actionFn = pendingConfirmAction;
+                    pendingConfirmAction = null;
+                    actionFn();
+                }
             });
 
-            // Painel administrativo
-            document.getElementById('admin-new-prod-header-btn').addEventListener('click', function () { openProductEditorModal(); });
+            // Login & navegação admin
+            document.getElementById('close-login-modal-btn').addEventListener('click', function () { closeModal('admin-login-modal'); });
+            document.getElementById('admin-login-form').addEventListener('submit', submitAdminLogin);
+            document.getElementById('admin-new-prod-header-btn').addEventListener('click', function () { openProductEditorModal(null); });
+            document.getElementById('admin-new-prod-panel-btn').addEventListener('click', function () { openProductEditorModal(null); });
             document.getElementById('admin-logout-btn').addEventListener('click', logoutAdmin);
             document.getElementById('admin-sub-btn-products').addEventListener('click', function () { switchAdminSubTab('products'); });
             document.getElementById('admin-sub-btn-inbox').addEventListener('click', function () { switchAdminSubTab('inbox'); });
             document.getElementById('admin-sub-btn-settings').addEventListener('click', function () { switchAdminSubTab('settings'); });
-            document.getElementById('admin-new-prod-panel-btn').addEventListener('click', function () { openProductEditorModal(); });
             document.getElementById('admin-search-input').addEventListener('input', renderAdminProductsList);
-            document.getElementById('admin-search-clear-btn').addEventListener('click', clearAdminProductSearch);
+            document.getElementById('admin-search-clear-btn').addEventListener('click', clearAdminSearch);
 
-            // Delegação da lista de produtos no admin
-            document.getElementById('admin-products-list').addEventListener('click', function (event) {
-                const btn = event.target.closest('[data-action]');
-                if (!btn) return;
-                const action = btn.dataset.action;
-                if (action === 'clear-admin-search') {
-                    clearAdminProductSearch();
-                } else if (action === 'toggle-promo') {
-                    toggleProductPromo(btn.dataset.id);
-                } else if (action === 'edit-product') {
-                    openProductEditorModal(btn.dataset.id);
-                } else if (action === 'delete-product') {
-                    confirmDeleteProduct(btn.dataset.id);
-                }
-            });
-
-            // Delegação do inbox no admin
-            document.getElementById('admin-orders-quotes-list').addEventListener('click', function (event) {
-                const btn = event.target.closest('[data-action]');
-                if (!btn) return;
-                if (btn.dataset.action === 'open-customer-wa') {
-                    openCustomerWhatsApp(btn.dataset.id);
-                } else if (btn.dataset.action === 'delete-inbox') {
-                    confirmDeleteInboxItem(btn.dataset.id);
-                }
-            });
-
-            // Configurações do admin
+            // Configurações & promoção
             document.getElementById('store-settings-form').addEventListener('submit', saveStoreSettings);
             document.getElementById('promo-settings-form').addEventListener('submit', savePromoSettings);
-            document.getElementById('cfg-promo-banner-clear').addEventListener('click', clearPromoBanner);
+            document.getElementById('cfg-promo-banner-clear').addEventListener('click', clearPromoBannerSlot);
             document.getElementById('cfg-promo-banner-file').addEventListener('change', handlePromoBannerUpload);
-            document.getElementById('cfg-promo-banner-url').addEventListener('input', handlePromoBannerUrlInput);
-            document.getElementById('create-category-settings-form').addEventListener('submit', createCategoryFromSettings);
-            document.getElementById('settings-categories-list').addEventListener('click', function (event) {
-                const btn = event.target.closest('[data-action="delete-category"]');
-                if (!btn) return;
-                confirmDeleteCategoryByName(btn.dataset.category);
+            document.getElementById('cfg-promo-banner-url').addEventListener('input', function (event) {
+                handlePromoBannerUrlInput(event.target.value);
             });
+            document.getElementById('create-category-settings-form').addEventListener('submit', createCategoryFromSettings);
             document.getElementById('change-password-form').addEventListener('submit', changeAdminPassword);
 
-            // Login admin
-            document.getElementById('close-login-modal-btn').addEventListener('click', function () { closeModal('admin-login-modal'); });
-            document.getElementById('admin-login-form').addEventListener('submit', submitAdminLogin);
-
-            // Editor de produtos
+            // Editor de produto
             document.getElementById('close-editor-modal-btn').addEventListener('click', function () { closeModal('product-editor-modal'); });
             document.getElementById('cancel-editor-btn').addEventListener('click', function () { closeModal('product-editor-modal'); });
-            document.getElementById('product-editor-form').addEventListener('submit', saveProductFromEditor);
+            document.getElementById('product-editor-form').addEventListener('submit', saveProductFromModal);
             document.getElementById('toggle-new-cat-btn').addEventListener('click', toggleNewCategoryBox);
             document.getElementById('delete-selected-cat-btn').addEventListener('click', confirmDeleteSelectedCategory);
             document.getElementById('create-new-cat-btn').addEventListener('click', createNewCategory);
-            document.getElementById('edit-prod-categories-container').addEventListener('change', function (event) {
-                const cb = event.target;
-                if (cb && cb.matches('input.edit-cat-checkbox')) {
-                    toggleCategoryChipState(cb);
-                }
-            });
 
-            for (let i = 0; i < 3; i++) {
+            for (let slot = 0; slot < 3; slot++) {
                 (function (slotIndex) {
                     document.getElementById('edit-prod-clear-' + slotIndex).addEventListener('click', function () {
                         clearProductImageSlot(slotIndex);
                     });
-                    document.getElementById('edit-prod-file-' + slotIndex).addEventListener('change', function (e) {
-                        handleProductImageUpload(e, slotIndex);
+                    document.getElementById('edit-prod-file-' + slotIndex).addEventListener('change', function (event) {
+                        handleProductImageUpload(event, slotIndex);
                     });
-                    document.getElementById('edit-prod-url-' + slotIndex).addEventListener('input', function (e) {
-                        handleProductImageUrlInput(e, slotIndex);
+                    document.getElementById('edit-prod-url-' + slotIndex).addEventListener('input', function (event) {
+                        handleProductImageUrlInput(slotIndex, event.target.value);
                     });
-                })(i);
+                })(slot);
             }
 
-            // Modal de confirmação
-            document.getElementById('cancel-confirm-modal-btn').addEventListener('click', function () { closeModal('confirm-modal'); });
-            document.getElementById('confirm-modal-action-btn').addEventListener('click', async function () {
-                if (typeof pendingConfirmAction === 'function') {
-                    const fn = pendingConfirmAction;
-                    pendingConfirmAction = null;
-                    await fn();
+            // Redimensionamento e atalho de teclado na galeria de detalhes
+            window.addEventListener('resize', updatePromoCarouselArrows);
+            document.addEventListener('keydown', function (event) {
+                const detailModal = document.getElementById('product-detail-modal');
+                if (detailModal && !detailModal.classList.contains('hidden')) {
+                    if (event.key === 'ArrowLeft') stepDetailImage(-1);
+                    if (event.key === 'ArrowRight') stepDetailImage(1);
+                    if (event.key === 'Escape') closeModal('product-detail-modal');
+                    return;
+                }
+                if (event.key === 'Escape') {
+                    // Fecha primeiro o modal de identificação caso esteja sobreposto à sacola
+                    const checkoutModal = document.getElementById('checkout-name-modal');
+                    if (checkoutModal && !checkoutModal.classList.contains('hidden')) {
+                        closeModal('checkout-name-modal');
+                        return;
+                    }
+                    ['confirm-modal', 'product-editor-modal', 'cart-modal', 'admin-login-modal', 'privacy-modal'].forEach(function (id) {
+                        const modal = document.getElementById(id);
+                        if (modal && !modal.classList.contains('hidden')) {
+                            closeModal(id);
+                        }
+                    });
                 }
             });
-
-            // Privacidade & LGPD
-            document.getElementById('close-privacy-modal-btn').addEventListener('click', function () { closeModal('privacy-modal'); });
-            document.getElementById('accept-privacy-modal-btn').addEventListener('click', function () { closeModal('privacy-modal'); });
-            document.getElementById('lgpd-accept-btn').addEventListener('click', acceptLgpd);
-            document.getElementById('lgpd-learn-more-btn').addEventListener('click', openPrivacyModal);
-
-            window.addEventListener('resize', updatePromoCarouselArrows);
         }
 
         // ---------------------------------------------------------------------
-        // 6.18. INICIALIZAÇÃO DO SITE
+        // 6.17. INICIALIZAÇÃO
         // ---------------------------------------------------------------------
         function initApp() {
-            // Remove legado com PII que eventualmente existia no localStorage antigo
-            removeLegacyLocalSnapshot();
-            loadPublicCatalogCache();
-            bindStaticEvents();
-
-            // Sincroniza aviso de atacado com a constante única
             const wholesaleEl = document.getElementById('wholesale-highlight-title');
             if (wholesaleEl) {
                 wholesaleEl.textContent = 'Valores diferenciados no atacado a partir de ' + WHOLESALE_MIN_QTY + ' perfumes.';
             }
 
-            const logoImg = document.getElementById('brand-logo-img');
-            if (logoImg && logoImg.complete && logoImg.naturalWidth === 0) {
-                handleLogoError();
-            }
-
-            const heroImg = document.getElementById('hero-banner-img');
-            if (heroImg && heroImg.complete && heroImg.naturalWidth === 0) {
-                handleHeroBannerError();
-            }
-
+            removeLegacyLocalSnapshot();
+            loadPublicCatalogCache();
+            checkLgpdConsent();
+            bindStaticEvents();
+            syncCategoriesFromProducts();
             renderCategoryPills();
             populateCategorySelect();
             renderSettingsCategoriesList();
             renderPromoProducts();
             filterAndRenderProducts();
             updateCartBadge();
-            checkLgpdConsent();
             initCloudDatabase();
         }
 
